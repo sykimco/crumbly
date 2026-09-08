@@ -1,0 +1,262 @@
+# Contributing Guide
+
+Crumbly 프로젝트의 개발 환경과 협업 규칙을 정리합니다.
+
+## Development Environment
+
+- Node.js 22.x
+- npm 10.x
+- Java 17
+- MySQL 8.0.x
+
+패치 버전까지 완전히 같을 필요는 없지만, 위의 메이저 버전을 기준으로 개발합니다.
+
+## Project Setup
+
+### Frontend
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+사용 가능한 명령어:
+
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run preview
+```
+
+변경사항을 PR로 올리기 전에 다음 명령이 모두 성공해야 합니다.
+
+```bash
+npm run lint
+npm run build
+```
+
+### Backend
+
+Windows:
+
+```bash
+cd backend
+.\gradlew.bat bootRun
+```
+
+macOS 또는 Linux:
+
+```bash
+cd backend
+./gradlew bootRun
+```
+
+테스트:
+
+```bash
+.\gradlew.bat test
+```
+
+## Database Setup
+
+로컬 MySQL에 `crumbly` 데이터베이스를 생성합니다.
+
+```sql
+CREATE DATABASE IF NOT EXISTS crumbly
+CHARACTER SET utf8mb4;
+```
+
+다음 환경변수를 IDE 실행 설정 또는 운영체제 환경변수로 등록합니다.
+
+```text
+DB_MYSQL_URL=jdbc:mysql://127.0.0.1:3306/crumbly
+DB_MYSQL_USERNAME=root
+DB_MYSQL_PASSWORD=로컬_MySQL_비밀번호
+```
+
+비밀번호, 토큰, API 키는 Git에 커밋하지 않습니다.
+
+## Frontend Directory Convention
+
+```text
+src/
+├─ app/       # 앱 설정 및 라우팅
+├─ pages/     # URL 단위 페이지
+├─ features/  # 도메인별 기능
+├─ shared/    # 공통 컴포넌트 및 유틸
+├─ assets/    # 이미지 및 정적 리소스
+└─ main.tsx
+```
+
+### `app`
+
+애플리케이션 전체 설정을 관리합니다.
+
+예:
+
+- `App.tsx`
+- `main.tsx`
+- 전역 CSS
+- Router 및 Provider 설정
+
+### `pages`
+
+URL 하나에 대응하는 페이지 컴포넌트를 관리합니다.
+
+예:
+
+- `pages/home/HomePage.tsx`
+- `pages/bakery/BakeryDetailPage.tsx`
+- `pages/course/CourseCreatePage.tsx`
+
+특정 페이지에서만 사용하는 작은 컴포넌트는 해당 페이지 폴더 안에 둡니다.
+
+### `shared`
+
+두 개 이상의 페이지나 도메인에서 공통으로 사용하는 코드를 관리합니다.
+
+예:
+
+- 공통 Button, Input, Modal
+- 공통 Layout
+- Axios 기본 설정
+- 공통 Hook 및 Utility
+- 전역 스타일
+
+빵집, 코스, 회원처럼 특정 도메인에 종속된 코드를 무조건 `shared`에 넣지 않습니다.
+
+## Backend Package Convention
+
+백엔드는 도메인 기준으로 패키지를 구분합니다.
+
+```text
+com.crumbly.backend/
+├─ common/
+├─ config/
+├─ auth/
+├─ user/
+├─ bakery/
+├─ favorite/
+├─ course/
+├─ visit/
+├─ review/
+└─ stamp/
+```
+
+각 도메인에는 필요한 경우 다음 패키지를 추가합니다.
+
+```text
+bakery/
+├─ controller/
+├─ service/
+├─ repository/
+├─ entity/
+└─ dto/
+```
+
+사용하지 않는 빈 폴더는 미리 만들지 않습니다.
+
+## Database Migration
+
+데이터베이스 스키마 변경은 Flyway 마이그레이션으로 관리합니다.
+
+경로:
+
+```text
+backend/src/main/resources/db/migration/
+```
+
+파일명:
+
+```text
+V1__create_user_table.sql
+V2__create_bakery_table.sql
+V3__add_bakery_location.sql
+```
+
+이미 다른 환경에서 실행된 마이그레이션 파일은 수정하지 않습니다. 변경이 필요하면 다음 버전의 마이그레이션 파일을 추가합니다.
+
+## Branch Convention
+
+`main` 브랜치에 직접 작업하지 않습니다.
+
+브랜치 형식:
+
+```text
+<type>/<short-description>
+```
+
+예:
+
+```text
+feat/bakery-search
+feat/course-create
+fix/login-validation
+refactor/bakery-service
+docs/update-contributing-guide
+```
+
+브랜치는 최신 `main`에서 생성합니다.
+
+```bash
+git switch main
+git pull origin main
+git switch -c feat/bakery-search
+```
+
+## Commit Convention
+
+커밋 메시지는 영어로 작성합니다.
+
+형식:
+
+```text
+<type>: <description>
+```
+
+사용하는 타입:
+
+- `feat`: 새로운 기능
+- `fix`: 버그 수정
+- `refactor`: 기능 변경 없는 구조 개선
+- `style`: 코드 포맷 또는 스타일 변경
+- `docs`: 문서 변경
+- `test`: 테스트 추가 또는 수정
+- `chore`: 환경 설정, 의존성 및 기타 작업
+
+예:
+
+```text
+feat: add bakery search filters
+fix: handle invalid login credentials
+refactor: separate bakery API logic
+docs: update database setup guide
+chore: add React Router dependency
+```
+
+하나의 커밋에는 하나의 목적만 담습니다.
+
+## Pull Request Convention
+
+PR에는 다음 내용을 포함합니다.
+
+- 변경 목적
+- 주요 변경사항
+- 테스트 방법 및 결과
+- 관련 Issue
+- 화면 변경이 있다면 스크린샷
+- API 또는 DB 변경 여부
+
+PR을 올리기 전에 확인합니다.
+
+- [ ] 실행되지 않는 코드가 없는가?
+- [ ] 불필요한 로그와 주석을 제거했는가?
+- [ ] 비밀번호나 API 키가 포함되지 않았는가?
+- [ ] Frontend lint와 build가 성공하는가?
+- [ ] Backend test가 성공하는가?
+- [ ] DB 변경이 있다면 Flyway 파일을 추가했는가?
+- [ ] 담당자가 아닌 기능의 변경사항을 공유했는가?
+
+PR은 다른 팀원의 검토와 승인을 받은 뒤 `main`에 병합합니다.
