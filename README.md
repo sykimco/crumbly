@@ -27,10 +27,28 @@
 - Flyway
 
 ## Project Structure
-
+```text
 crumbly/
 ├─ frontend/
 └─ backend/
+```
+## Frontend Structure
+```text
+src/
+├─ app/       # 앱 설정 및 라우팅
+├─ pages/     # URL 단위 페이지
+├─ features/  # 도메인별 기능
+├─ shared/    # 공통 컴포넌트 및 유틸
+├─ assets/    # 이미지 및 정적 리소스
+└─ main.tsx
+```
+
+## Development Environment
+
+- Node.js 22.17.1
+- npm 10.9.2
+- Java 17.0.8 LTS
+- MySQL 8.0.x
 
 ## Team
 - 2인 팀 프로젝트

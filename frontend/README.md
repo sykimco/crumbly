@@ -12,3 +12,4 @@ npm run dev
 - `npm run build`: 프로덕션 빌드
 - `npm run lint`: ESLint 검사
 - `npm run preview`: 빌드 결과 확인
+- `npm ci`: lock 파일 기준 설치
