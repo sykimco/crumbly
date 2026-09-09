@@ -1,0 +1,56 @@
+import { Link, NavLink } from "react-router"
+import styles from "./Header.module.css"
+import profileIcon from "../../assets/icons/profile.png"
+
+import PrimaryButton from "../components/PrimaryButton/PrimaryButton"
+
+const menus = [
+    { label: 'Home', path: '/'},
+    { label: 'Explore', path: '/bakeries'},
+    { label: 'My Course', path: '/course/my'},
+]
+
+function Header() {
+    return(
+        <header className={styles.header}>
+            <div className={styles.inner}>
+                <Link
+                    to="/"
+                    className={`${styles.brand}`}
+                    aria-label="Crumbly 홈이동"
+                    >
+                        Crumbly
+                    </Link>
+
+                    <nav className={styles.navigation} aria-label="주요메뉴">
+                        {menus.map((menu)=>(
+                            <NavLink
+                                key={menu.path}
+                                to={menu.path}
+                                end={menu.path === '/'}
+                                className={({isActive})=>
+                                `${styles.navLink} ${isActive ? styles.active : ''}`}>
+                                    {menu.label}
+                                </NavLink>
+                        ))}
+                    </nav>
+
+                    <div className={styles.actions}>
+                        <PrimaryButton>Create Course +</PrimaryButton>
+                        <Link
+                            to="/mypage"
+                            className={`${styles.iconLink} flex-center`}
+                            aria-label="마이페이지"
+                            >
+                            <img
+                                src={profileIcon}
+                                className={styles.icon}
+                                alt=""
+                                />
+                            </Link>
+                    </div>
+            </div>
+        </header>
+    )
+}
+export default Header
