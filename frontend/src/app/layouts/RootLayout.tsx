@@ -1,15 +1,19 @@
 import { Outlet } from "react-router";
-
+import Header from '../../shared/layouts/Header'
+import Footer from '../../shared/layouts/Footer'
+import styles from './RootLayout.module.css'
 function RootLayout() {
     return(
         <>
-            <header>Crumbly</header>
+            <div className={styles.layout}>
+                <Header/>
 
-            <main>
+                <main className={styles.main}>
                 <Outlet/>
             </main>
-
-            <footer>footer</footer>
+            
+            <Footer/>
+            </div>
         </>
     )
 }
