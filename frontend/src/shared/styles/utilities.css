@@ -3,6 +3,12 @@
 
 /* ---------- Layout ---------- */
 
+/*전체 페이지 폭*/
+.container {
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
 .flex {
   display: flex;
 }
@@ -40,7 +46,6 @@
 .text-center {
   text-align: center;
 }
-
 
 /* ---------- Visibility ---------- */
 

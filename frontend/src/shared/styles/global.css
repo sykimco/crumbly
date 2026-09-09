@@ -1,2 +1,29 @@
 /* global.css
-body, *, a, button 같은 전역 기본 스타일 */
+전역 기본 스타일 */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 320px;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+}
+
+#root {
+    min-height: 100dvh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
