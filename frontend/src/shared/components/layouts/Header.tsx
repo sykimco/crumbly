@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router"
 import styles from "./Header.module.css"
 import profileIcon from "../../../assets/icons/profile.png"
-
+import searchIcon from '../../../assets/icons/search.png'
 import PrimaryButton from "../PrimaryButton/PrimaryButton"
 
 const menus = [
@@ -37,6 +37,17 @@ function Header() {
 
                     <div className={styles.actions}>
                         <PrimaryButton>Create Course +</PrimaryButton>
+                        <Link 
+                            to="search"
+                            className={`${styles.iconLink} flex-center`}
+                            aria-lavel='검색'
+                        >
+                            <img 
+                                src={searchIcon}
+                                className={styles.icon}
+                                alt=""
+                            />
+                        </Link>
                         <Link
                             to="/mypage"
                             className={`${styles.iconLink} flex-center`}
