@@ -1,8 +1,8 @@
 import { Link, NavLink } from "react-router"
 import styles from "./Header.module.css"
-import profileIcon from "../../assets/icons/profile.png"
+import profileIcon from "../../../assets/icons/profile.png"
 
-import PrimaryButton from "../components/PrimaryButton/PrimaryButton"
+import PrimaryButton from "../PrimaryButton/PrimaryButton"
 
 const menus = [
     { label: 'Home', path: '/'},
