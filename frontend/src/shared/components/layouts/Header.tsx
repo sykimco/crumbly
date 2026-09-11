@@ -1,8 +1,9 @@
-import { Link, NavLink } from "react-router"
+import { Link, NavLink, useNavigate } from "react-router"
 import styles from "./Header.module.css"
 import profileIcon from "../../../assets/icons/profile.png"
 import searchIcon from '../../../assets/icons/search.png'
 import PrimaryButton from "../PrimaryButton/PrimaryButton"
+import { useState } from "react"
 
 const menus = [
     { label: 'Home', path: '/'},
@@ -11,6 +12,13 @@ const menus = [
 ]
 
 function Header() {
+    const navigate = useNavigate()
+
+    const [isLoggedIn, setIsLoggedIn] = useState(false)
+
+    const handleMainAction = () => {
+        navigate(isLoggedIn ? '/course/create' : "/login")
+    }
     return(
         <header className={styles.header}>
             <div className={styles.inner}>
@@ -36,7 +44,9 @@ function Header() {
                     </nav>
 
                     <div className={styles.actions}>
-                        <PrimaryButton>Create Course +</PrimaryButton>
+                        <PrimaryButton
+                            onClick={handleMainAction}
+                        >{isLoggedIn?"Create Course +":"Sign In / Sign Up"}</PrimaryButton>
                         <Link 
                             to="search"
                             className={`${styles.iconLink} flex-center`}
@@ -48,7 +58,8 @@ function Header() {
                                 alt=""
                             />
                         </Link>
-                        <Link
+                        {isLoggedIn && (
+                             <Link
                             to="/mypage"
                             className={`${styles.iconLink} flex-center`}
                             aria-label="마이페이지"
@@ -59,6 +70,8 @@ function Header() {
                                 alt=""
                                 />
                             </Link>
+                        )}
+                       
                     </div>
             </div>
         </header>
