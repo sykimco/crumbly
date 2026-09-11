@@ -1,3 +1,4 @@
+/* 홈 전체 */
 .home-page {
   width: 100%;
 }
@@ -6,11 +7,15 @@
 .hero {
   position: relative;
   width: 100%;
+  min-height: 420px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .hero-image {
   width: 100%;
-  min-height: 420px;
+  height: 420px;
 }
 
 .hero-content {
@@ -28,19 +33,38 @@
   padding: 48px 32px;
 }
 
+.recommended h2 {
+  margin: 0 0 8px;
+}
+
+.recommended > p {
+  margin: 0 0 24px;
+}
+
 .bakery-list {
   display: flex;
   gap: 20px;
-  margin-top: 20px;
 }
 
 .bakery-card {
-  width: 32%;
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .bakery-image {
   width: 100%;
-  min-height: 220px;
+  height: 220px;
+  border-bottom: 1px solid #ddd;
+}
+
+.bakery-card h3 {
+  margin: 16px 16px 6px;
+}
+
+.bakery-card p {
+  margin: 0 16px 16px;
 }
 
 /* 인기 빵지순례 코스 */
@@ -49,21 +73,32 @@
   padding: 48px 32px;
 }
 
+.popular-courses h2 {
+  margin: 0 0 8px;
+}
+
+.popular-courses > p {
+  margin: 0 0 24px;
+}
+
 .course-list {
   display: flex;
   gap: 20px;
-  margin-top: 20px;
 }
 
-.course-card:first-child {
-  width: 68%;
-}
-
-.course-card:last-child {
-  width: 32%;
+.course-card {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .course-image {
   width: 100%;
-  min-height: 320px;
+  height: 320px;
+  border-bottom: 1px solid #ddd;
+}
+
+.course-card h3 {
+  margin: 16px;
 }
