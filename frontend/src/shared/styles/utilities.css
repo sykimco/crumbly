@@ -19,12 +19,37 @@
   justify-content: center;
 }
 
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+
 .flex-between {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.centered-page {
+  width: 100%;
+  flex: 1;
+  padding: 48px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* ---------- Spacing ---------- */
 
