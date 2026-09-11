@@ -18,8 +18,10 @@ function LoginPage() {
             className="centered-page"
             aria-labelledby='login-title'
             >
-                <div className={`${styles.loginContainer} flex-column w-full`}>
-                    <h1 id="login-title">로그인</h1>
+                <div className={`${styles.loginContainer} flex-column w-full text`}>
+                    <h1
+                      className='text-center'
+                      id="login-title">로그인</h1>
                     
                     <form 
                         className={`${styles.loginForm} flex-column`}
@@ -70,7 +72,7 @@ function LoginPage() {
                         <Link to="/password/reset">비밀번호 찾기</Link>
                         </div>
                         <button type="submit" className={`${styles.loginButton} w-full`}>
-                            로그인 →
+                            로그인
                         </button>
                     </form>
 
