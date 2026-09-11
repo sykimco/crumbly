@@ -18,6 +18,7 @@
   height: 420px;
 }
 
+/* 메인 배너 내용 */
 .hero-content {
   position: absolute;
   top: 50%;
@@ -27,10 +28,40 @@
   text-align: center;
 }
 
+/* 메인 로고 */
+.hero-logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background-color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.hero-content h1 {
+  margin: 0 0 16px;
+}
+
+.hero-content p {
+  margin: 0;
+}
+
+
 /* 오늘의 추천 빵집 */
 .recommended {
   width: 100%;
   padding: 48px 32px;
+  box-sizing: border-box;
 }
 
 .recommended h2 {
@@ -67,10 +98,12 @@
   margin: 0 16px 16px;
 }
 
+
 /* 인기 빵지순례 코스 */
 .popular-courses {
   width: 100%;
   padding: 48px 32px;
+  box-sizing: border-box;
 }
 
 .popular-courses h2 {
@@ -87,10 +120,19 @@
 }
 
 .course-card {
-  flex: 1;
   border: 1px solid #ddd;
   border-radius: 8px;
   overflow: hidden;
+}
+
+/* 왼쪽 큰 코스 */
+.course-main {
+  flex: 2;
+}
+
+/* 오른쪽 작은 코스 */
+.course-sub {
+  flex: 1;
 }
 
 .course-image {
@@ -99,6 +141,14 @@
   border-bottom: 1px solid #ddd;
 }
 
-.course-card h3 {
-  margin: 16px;
+.course-info {
+  padding: 16px;
+}
+
+.course-info h3 {
+  margin: 0 0 8px;
+}
+
+.course-info p {
+  margin: 0;
 }
