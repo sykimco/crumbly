@@ -11,8 +11,8 @@ function HomePage() {
         </div>
 
         <div className="hero-content">
-          <h1>대전의 가장 달콤한 비밀을 찾아보세요</h1>
-          <p>빵을 사랑하는 당신을 위한 큐레이션 투어</p>
+          <h1>작은 부스러기부터 시작해보세요</h1>
+          <p>대전의 빵집을 발견하고 나만의 코스를 만들어보세요.</p>
         </div>
       </section>
 
