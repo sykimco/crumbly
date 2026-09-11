@@ -38,9 +38,9 @@ function Header() {
                     <div className={styles.actions}>
                         <PrimaryButton>Create Course +</PrimaryButton>
                         <Link 
-                            to="search"
+                            to="/bakery-search"
                             className={`${styles.iconLink} flex-center`}
-                            aria-lavel='검색'
+                            aria-label='검색'
                         >
                             <img 
                                 src={searchIcon}
