@@ -1,5 +1,6 @@
 import styles from "./HomePage.module.css";
 import BakeryCard from "./components/BakeryCard/BakeryCard";
+import CourseCard from "./components/CourseCard/CourseCard";
 
 function HomePage() {
   return (
@@ -11,10 +12,7 @@ function HomePage() {
           <div className={styles.heroLogo}></div>
 
           <h1>작은 부스러기부터 시작해보세요</h1>
-
-          <p>
-            대전의 빵집을 발견하고 나만의 코스를 만들어보세요.
-          </p>
+          <p>대전의 빵집을 발견하고 나만의 코스를 만들어보세요.</p>
         </div>
       </section>
 
@@ -33,25 +31,8 @@ function HomePage() {
         <p>현지인들이 직접 구성한 검증된 코스들입니다.</p>
 
         <div className={styles.courseList}>
-          <article className={`${styles.courseCard} ${styles.courseMain}`}>
-            <div className={styles.courseImage}></div>
-
-            <div className={styles.courseInfo}>
-              <h3>코스 이름</h3>
-              <p>
-                대전의 인기 빵집을 둘러보는 추천 코스입니다.
-              </p>
-            </div>
-          </article>
-
-          <article className={`${styles.courseCard} ${styles.courseSub}`}>
-            <div className={styles.courseImage}></div>
-
-            <div className={styles.courseInfo}>
-              <h3>코스 이름</h3>
-              <p>3개 빵집 · 2시간 소요</p>
-            </div>
-          </article>
+          <CourseCard />
+          <CourseCard />
         </div>
       </section>
     </div>
