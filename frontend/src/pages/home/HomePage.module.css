@@ -1,0 +1,122 @@
+.homePage {
+  width: 100%;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 420px;
+}
+
+.heroContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+}
+
+.heroLogo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroLogo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.heroContent h1 {
+  margin: 0 0 16px;
+}
+
+.heroContent p {
+  margin: 0;
+}
+
+.recommended {
+  width: 100%;
+  padding: 48px 32px;
+  box-sizing: border-box;
+}
+
+.recommended h2 {
+  margin: 0 0 8px;
+}
+
+.recommended > p {
+  margin: 0 0 24px;
+}
+
+.bakeryList {
+  display: flex;
+  gap: 20px;
+}
+
+.popularCourses {
+  width: 100%;
+  padding: 48px 32px;
+  box-sizing: border-box;
+}
+
+.popularCourses h2 {
+  margin: 0 0 8px;
+}
+
+.popularCourses > p {
+  margin: 0 0 24px;
+}
+
+.courseList {
+  display: flex;
+  gap: 20px;
+}
+
+.courseCard {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.courseMain {
+  flex: 2;
+}
+
+.courseSub {
+  flex: 1;
+}
+
+.courseImage {
+  width: 100%;
+  height: 320px;
+  border-bottom: 1px solid #ddd;
+}
+
+.courseInfo {
+  padding: 16px;
+}
+
+.courseInfo h3 {
+  margin: 0 0 8px;
+}
+
+.courseInfo p {
+  margin: 0;
+}
