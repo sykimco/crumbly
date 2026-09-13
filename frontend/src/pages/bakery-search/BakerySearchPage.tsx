@@ -1,6 +1,7 @@
 import styles from "./BakerySearchPage.module.css";
 import RecentSearchItem from "./components/RecentSearchItem/RecentSearchItem";
 import SearchBakeryCard from "./components/SearchBakeryCard/SearchBakeryCard";
+import TrendingTag from "./components/TrendingTag/TrendingTag";
 
 function BakerySearchPage() {
   return (
@@ -49,10 +50,10 @@ function BakerySearchPage() {
           <h2>Trending Now</h2>
 
           <div className={styles.trendingList}>
-            <button type="button">#튀김소보로</button>
-            <button type="button">#비건빵</button>
-            <button type="button">#신상맛집</button>
-            <button type="button">#대덕구</button>
+            <TrendingTag keyword="튀김소보로" />
+            <TrendingTag keyword="비건빵" />
+            <TrendingTag keyword="신상맛집" />
+            <TrendingTag keyword="대덕구" />
           </div>
         </div>
       </section>
