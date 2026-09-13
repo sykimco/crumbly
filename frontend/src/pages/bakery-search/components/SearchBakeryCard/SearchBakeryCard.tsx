@@ -1,3 +1,5 @@
+import styles from "./SearchBakeryCard.module.css";
+
 type SearchBakeryCardProps = {
   name: string;
   rating: string;
@@ -12,12 +14,12 @@ function SearchBakeryCard({
   category,
 }: SearchBakeryCardProps) {
   return (
-    <article className="search-bakery-card">
-      <div className="search-bakery-image">
+    <article className={styles.searchBakeryCard}>
+      <div className={styles.searchBakeryImage}>
         이미지
       </div>
 
-      <div className="search-bakery-info">
+      <div className={styles.searchBakeryInfo}>
         <h3>{name}</h3>
         <p>☆ {rating} ({reviews})</p>
         <span>{category}</span>
