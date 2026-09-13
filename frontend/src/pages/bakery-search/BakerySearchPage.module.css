@@ -1,31 +1,28 @@
-/* 검색 페이지 */
-.search-page {
+.searchPage {
     width: 100%;
     padding: 40px 32px;
     box-sizing: border-box;
 }
 
-/* 검색 상단 */
-.search-header {
+.searchHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 28px;
 }
 
-.search-header h1 {
+.searchHeader h1 {
     margin: 0;
 }
 
-.close-button {
+.closeButton {
     border: none;
     background: none;
     font-size: 24px;
     cursor: pointer;
 }
 
-/* 검색창 */
-.search-bar {
+.searchBar {
     display: flex;
     align-items: center;
     width: 100%;
@@ -37,12 +34,12 @@
     box-sizing: border-box;
 }
 
-.search-icon {
+.searchIcon {
     margin-right: 14px;
     font-size: 20px;
 }
 
-.search-bar input {
+.searchBar input {
     flex: 1;
     height: 100%;
     border: none;
@@ -51,46 +48,43 @@
     font-size: 16px;
 }
 
-/* 검색어 영역 */
-.search-keywords {
+.searchKeywords {
     display: flex;
     gap: 32px;
     margin-bottom: 48px;
 }
 
-.recent-search,
-.trending-search {
+.recentSearch,
+.trendingSearch {
     flex: 1;
 }
 
-/* 섹션 제목 */
-.section-title {
+.sectionTitle {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
 }
 
-.section-title h2,
-.trending-search h2,
-.popular-bakery h2 {
+.sectionTitle h2,
+.trendingSearch h2,
+.popularBakery h2 {
     margin: 0;
 }
 
-.clear-button {
+.clearButton {
     border: none;
     background: none;
     cursor: pointer;
 }
 
-/* 최근 검색어 */
-.recent-list {
+.recentList {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.recent-item {
+.recentItem {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -99,18 +93,17 @@
     border-radius: 8px;
 }
 
-/* 인기 검색어 */
-.trending-search h2 {
+.trendingSearch h2 {
     margin-bottom: 16px;
 }
 
-.trending-list {
+.trendingList {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
-.trending-list button {
+.trendingList button {
     padding: 10px 16px;
     border: 1px solid #ddd;
     border-radius: 20px;
@@ -118,55 +111,15 @@
     cursor: pointer;
 }
 
-/* 인기 빵집 */
-.popular-bakery {
+.popularBakery {
     width: 100%;
 }
 
-.popular-bakery h2 {
+.popularBakery h2 {
     margin-bottom: 24px;
 }
 
-.search-bakery-list {
+.searchBakeryList {
     display: flex;
     gap: 24px;
-}
-
-/* 빵집 카드 */
-.search-bakery-card {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    box-sizing: border-box;
-}
-
-.search-bakery-image {
-    width: 120px;
-    height: 100px;
-    flex-shrink: 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.search-bakery-info {
-    flex: 1;
-}
-
-.search-bakery-info h3 {
-    margin: 0 0 8px;
-}
-
-.search-bakery-info p {
-    margin: 0 0 8px;
-}
-
-.search-bakery-info span {
-    display: inline-block;
 }
