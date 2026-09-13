@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import HomePage from '../pages/home/HomePage'
+import SignUpPage from '../pages/auth/SignUpPage'
+import LoginPage from '../pages/auth/LoginPage'
 import RootLayout from './layouts/RootLayout'
 
 export const router = createBrowserRouter([
@@ -10,6 +12,14 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 element: <HomePage/>
+            },
+            {
+                path: '/signup',
+                element: <SignUpPage/>
+            },
+            {
+                path: '/login',
+                element: <LoginPage/>
             }
         ]
     },

@@ -1,0 +1,24 @@
+.courseCard {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.courseImage {
+  width: 100%;
+  height: 320px;
+  border-bottom: 1px solid #ddd;
+}
+
+.courseInfo {
+  padding: 16px;
+}
+
+.courseInfo h3 {
+  margin: 0 0 8px;
+}
+
+.courseInfo p {
+  margin: 0;
+}
