@@ -1,4 +1,5 @@
 import styles from "./BakerySearchPage.module.css";
+import RecentSearchItem from "./components/RecentSearchItem/RecentSearchItem";
 import SearchBakeryCard from "./components/SearchBakeryCard/SearchBakeryCard";
 
 function BakerySearchPage() {
@@ -38,20 +39,9 @@ function BakerySearchPage() {
           </div>
 
           <div className={styles.recentList}>
-            <div className={styles.recentItem}>
-              <span>↶</span>
-              <span>소금빵</span>
-            </div>
-
-            <div className={styles.recentItem}>
-              <span>↶</span>
-              <span>성심당</span>
-            </div>
-
-            <div className={styles.recentItem}>
-              <span>↶</span>
-              <span>유성구 베이글</span>
-            </div>
+            <RecentSearchItem keyword="소금빵" />
+            <RecentSearchItem keyword="성심당" />
+            <RecentSearchItem keyword="유성구 베이글" />
           </div>
         </div>
 
