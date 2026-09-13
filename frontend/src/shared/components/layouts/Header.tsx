@@ -48,9 +48,9 @@ function Header() {
                             onClick={handleMainAction}
                         >{isLoggedIn?"Create Course +":"Sign In / Sign Up"}</PrimaryButton>
                         <Link 
-                            to="search"
+                            to="/bakery-search"
                             className={`${styles.iconLink} flex-center`}
-                            aria-lavel='검색'
+                            aria-label='검색'
                         >
                             <img 
                                 src={searchIcon}
