@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import HomePage from '../pages/home/HomePage'
 import SignUpPage from '../pages/auth/SignUpPage'
 import LoginPage from '../pages/auth/LoginPage'
+import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import RootLayout from './layouts/RootLayout'
 
 export const router = createBrowserRouter([
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
             {
                 path: '/login',
                 element: <LoginPage/>
+            },
+            {
+                path: 'bakery-search',
+                element: <BakerySearchPage/>
             }
         ]
     },
