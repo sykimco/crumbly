@@ -1,0 +1,152 @@
+.reviewPage {
+    width: 100%;
+    padding: 32px;
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.categoryText {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.reviewHeader h1 {
+    margin: 0 0 12px;
+}
+
+.summaryInfo {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.writeButton {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.photoArea {
+    margin-top: 32px;
+}
+
+.photoArea h2 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.photoList {
+    display: flex;
+    gap: 12px;
+}
+
+.photoItem {
+    flex: 1;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.tagArea {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.tagArea button {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.reviewList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.reviewCard {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.reviewTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.userInfo strong {
+    font-size: 14px;
+}
+
+.userInfo p {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.rating {
+    font-size: 14px;
+}
+
+.reviewText {
+    margin: 16px 0 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.reviewImage {
+    width: 100px;
+    height: 100px;
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.moreButtonArea {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.moreButton {
+    padding: 10px 20px;
+    border: 1px solid #aaa;
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+}
