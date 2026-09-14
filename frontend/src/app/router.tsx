@@ -6,6 +6,7 @@ import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
 import BakeryExplorePage from '../pages/bakery-explore/BakeryExplorePage'
 import ReviewPage from '../pages/review/ReviewPage'
+import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 
 export const router = createBrowserRouter([
@@ -40,6 +41,10 @@ export const router = createBrowserRouter([
             {
                 path: '/review',
                 element: <ReviewPage />
+            },
+            {
+                path: '/review-create',
+                element: <ReviewCreatePage />
             },
         ]
     },
