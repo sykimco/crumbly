@@ -1,4 +1,5 @@
 import styles from "./ReviewCreatePage.module.css";
+import ReviewPhoto from "./components/ReviewPhoto/ReviewPhoto";
 
 function ReviewCreatePage() {
   return (
@@ -38,8 +39,8 @@ function ReviewCreatePage() {
               <span>추가하기</span>
             </button>
 
-            <div className={styles.photoItem}>이미지</div>
-            <div className={styles.photoItem}>이미지</div>
+            <ReviewPhoto />
+            <ReviewPhoto />
           </div>
         </div>
 
