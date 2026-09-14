@@ -1,5 +1,6 @@
 import styles from "./ReviewPage.module.css";
 import ReviewCard from "./components/ReviewCard/ReviewCard";
+import ReviewPhotoGallery from "./components/ReviewPhotoGallery/ReviewPhotoGallery";
 
 function ReviewPage() {
   return (
@@ -20,16 +21,7 @@ function ReviewPage() {
         </button>
       </section>
 
-      <section className={styles.photoArea}>
-        <h2>방문자 사진 모아보기</h2>
-
-        <div className={styles.photoList}>
-          <div className={styles.photoItem}>이미지</div>
-          <div className={styles.photoItem}>이미지</div>
-          <div className={styles.photoItem}>이미지</div>
-          <div className={styles.photoItem}>이미지</div>
-        </div>
-      </section>
+      <ReviewPhotoGallery />
 
       <section className={styles.tagArea}>
         <button type="button">최신순</button>
