@@ -1,5 +1,6 @@
 import styles from "./ReviewCreatePage.module.css";
 import ReviewPhoto from "./components/ReviewPhoto/ReviewPhoto";
+import ReviewTag from "./components/ReviewTag/ReviewTag";
 
 function ReviewCreatePage() {
   return (
@@ -48,12 +49,12 @@ function ReviewCreatePage() {
           <h3>어떤 매력이 있나요? (다중 선택)</h3>
 
           <div className={styles.tagList}>
-            <button type="button">#맛있어요</button>
-            <button type="button">#친절해요</button>
-            <button type="button">#매장이넓어요</button>
-            <button type="button">#빵종류가다양해요</button>
-            <button type="button">#시그니처메뉴</button>
-            <button type="button">#포장이깔끔해요</button>
+            <ReviewTag label="#맛있어요" />
+            <ReviewTag label="#친절해요" />
+            <ReviewTag label="#매장이넓어요" />
+            <ReviewTag label="#빵종류가다양해요" />
+            <ReviewTag label="#시그니처메뉴" />
+            <ReviewTag label="#포장이깔끔해요" />
           </div>
         </div>
 
