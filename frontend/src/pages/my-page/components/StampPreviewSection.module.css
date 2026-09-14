@@ -1,0 +1,54 @@
+.progressArea {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.progressArea progress {
+  width: 100%;
+}
+
+.cardList {
+  margin: 0;
+  padding: 0 0 8px;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, 1fr);
+  gap: 16px;
+
+  overflow-x: auto;
+  list-style: none;
+}
+
+.stampImage {
+  aspect-ratio: 4 / 3;
+}
+
+.status {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+
+  padding: 6px;
+
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+@media (max-width: 600px) {
+  .progressArea {
+    grid-template-columns: 1fr auto;
+  }
+
+  .progressArea > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cardList {
+    grid-auto-columns: minmax(160px, 75%);
+  }
+}
