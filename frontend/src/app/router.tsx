@@ -4,6 +4,7 @@ import SignUpPage from '../pages/auth/SignUpPage'
 import LoginPage from '../pages/auth/LoginPage'
 import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
+import MyPage from '../pages/my-page/MyPage'
 import BakeryExplorePage from '../pages/bakery-explore/BakeryExplorePage'
 import RootLayout from './layouts/RootLayout'
 
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
             {
                 path: '/login',
                 element: <LoginPage/>
+            },
+            {
+                path: '/mypage',
+                element: <MyPage/>
             },
             {
                 path: '/bakery-search',
