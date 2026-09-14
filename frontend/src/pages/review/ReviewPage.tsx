@@ -1,4 +1,5 @@
 import styles from "./ReviewPage.module.css";
+import ReviewCard from "./components/ReviewCard/ReviewCard";
 
 function ReviewPage() {
   return (
@@ -37,47 +38,22 @@ function ReviewPage() {
       </section>
 
       <section className={styles.reviewList}>
-        <div className={styles.reviewCard}>
-          <div className={styles.reviewTop}>
-            <div className={styles.userInfo}>
-              <div className={styles.profile}>LE</div>
+        <ReviewCard
+          profile="LE"
+          name="이성연"
+          date="2026년 9월 12일"
+          rating="★★★★★"
+          content="리뷰 내용"
+          hasImage={true}
+        />
 
-              <div>
-                <strong>이성연</strong>
-                <p>2026년 9월 12일</p>
-              </div>
-            </div>
-
-            <span className={styles.rating}>★★★★★</span>
-          </div>
-
-          <p className={styles.reviewText}>
-            리뷰 내용
-          </p>
-
-          <div className={styles.reviewImage}>
-            이미지
-          </div>
-        </div>
-
-        <div className={styles.reviewCard}>
-          <div className={styles.reviewTop}>
-            <div className={styles.userInfo}>
-              <div className={styles.profile}>이</div>
-
-              <div>
-                <strong>이윤재</strong>
-                <p>2026년 9월 10일</p>
-              </div>
-            </div>
-
-            <span className={styles.rating}>★★★★☆</span>
-          </div>
-
-          <p className={styles.reviewText}>
-            리뷰 내용
-          </p>
-        </div>
+        <ReviewCard
+          profile="이"
+          name="이윤재"
+          date="2026년 9월 10일"
+          rating="★★★★☆"
+          content="리뷰 내용"
+        />
       </section>
 
       <div className={styles.moreButtonArea}>
