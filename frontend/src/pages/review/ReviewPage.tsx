@@ -40,10 +40,10 @@ function ReviewPage() {
         <div className={styles.reviewCard}>
           <div className={styles.reviewTop}>
             <div className={styles.userInfo}>
-              <div className={styles.profile}>JD</div>
+              <div className={styles.profile}>LE</div>
 
               <div>
-                <strong>김지수</strong>
+                <strong>이성연</strong>
                 <p>2026년 9월 12일</p>
               </div>
             </div>
@@ -52,8 +52,7 @@ function ReviewPage() {
           </div>
 
           <p className={styles.reviewText}>
-            빵이 정말 맛있고 매장 분위기도 좋았어요.
-            다음에 또 방문하고 싶어요.
+            리뷰 내용
           </p>
 
           <div className={styles.reviewImage}>
@@ -67,7 +66,7 @@ function ReviewPage() {
               <div className={styles.profile}>이</div>
 
               <div>
-                <strong>이태민</strong>
+                <strong>이윤재</strong>
                 <p>2026년 9월 10일</p>
               </div>
             </div>
@@ -76,8 +75,7 @@ function ReviewPage() {
           </div>
 
           <p className={styles.reviewText}>
-            빵 종류가 많고 맛있었어요.
-            직원분들도 친절해서 좋았습니다.
+            리뷰 내용
           </p>
         </div>
       </section>
