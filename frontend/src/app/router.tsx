@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
                 element: <LoginPage/>
             },
             {
-                path: 'bakery-search',
+                path: '/bakery-search',
                 element: <BakerySearchPage/>
             },
             {
