@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import ContentSection from '../../../shared/components/ContentSection/ContentSection'
-import ImageCard from './ImageCard/ImageCard'
+import ImageCard from '../../../shared/components/ImageCard/ImageCard'
 import styles from './MyCourseSection.module.css'
 import type { MyCourseCardItem } from '../types'
 

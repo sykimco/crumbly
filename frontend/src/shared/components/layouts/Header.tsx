@@ -14,7 +14,7 @@ const menus = [
 function Header() {
     const navigate = useNavigate()
 
-    const [isLoggedIn, setIsLoggedIn] = useState(false)
+    const [isLoggedIn] = useState(false)
 
     const handleMainAction = () => {
         navigate(isLoggedIn ? '/course/create' : "/login")
