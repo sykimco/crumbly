@@ -32,30 +32,6 @@
     cursor: pointer;
 }
 
-.photoArea {
-    margin-top: 32px;
-}
-
-.photoArea h2 {
-    margin: 0 0 16px;
-    font-size: 16px;
-}
-
-.photoList {
-    display: flex;
-    gap: 12px;
-}
-
-.photoItem {
-    flex: 1;
-    height: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
 .tagArea {
     display: flex;
     gap: 8px;
