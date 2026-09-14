@@ -8,18 +8,17 @@ function BakeryExplorePage() {
         <p>대전의 다양한 빵집을 찾아보세요.</p>
 
         <div className={styles.searchBox}>
-          <input
-            type="text"
-            placeholder="빵집 이름을 검색해보세요"
-          />
+          <input type="text" placeholder="빵집 이름을 검색해보세요" />
           <button type="button">검색</button>
         </div>
       </section>
 
       <section className={styles.filterArea}>
-        <button type="button">전체</button>
-        <button type="button">인기순</button>
-        <button type="button">거리순</button>
+        <button type="button">#유명한</button>
+        <button type="button">#신상</button>
+        <button type="button">#비건</button>
+        <button type="button">#로컬추천</button>
+        <button type="button">#단과자</button>
       </section>
 
       <section className={styles.contentArea}>
@@ -51,9 +50,7 @@ function BakeryExplorePage() {
           </div>
         </div>
 
-        <div className={styles.mapArea}>
-          지도 영역
-        </div>
+        <div className={styles.mapArea}>지도 영역</div>
       </section>
     </div>
   );
