@@ -6,6 +6,8 @@ import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
 import MyPage from '../pages/my-page/MyPage'
 import BakeryExplorePage from '../pages/bakery-explore/BakeryExplorePage'
+import ReviewPage from '../pages/review/ReviewPage'
+import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 
@@ -43,9 +45,17 @@ export const router = createBrowserRouter([
                 element: <BakeryExplorePage />
             },
             {
+                path: '/review',
+                element: <ReviewPage />
+            },
+            {
+                path: '/review-create',
+                element: <ReviewCreatePage />
+            },
+            {
                 path: '/mypage/edit',
                 element: <ProfileEditPage/>
-            }
+            },
         ]
     },
 ])
