@@ -1,5 +1,5 @@
 import ContentSection from '../../../shared/components/ContentSection/ContentSection'
-import ImageCard from './ImageCard/ImageCard'
+import ImageCard from '../../../shared/components/ImageCard/ImageCard'
 import styles from './StampPreviewSection.module.css'
 import type { StampPreviewItem } from '../types'
 

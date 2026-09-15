@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import ImageCard from "./ImageCard/ImageCard"
+import ImageCard from "../../../shared/components/ImageCard/ImageCard"
 import styles from './FavoriteBakerySection.module.css'
 import ContentSection from "../../../shared/components/ContentSection/ContentSection"
 import type { FavoriteBakeryCardItem } from "../types"
