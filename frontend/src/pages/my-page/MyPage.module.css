@@ -1,0 +1,18 @@
+.page {
+  width: 100%;
+  padding-block: 24px 48px;
+}
+
+.content {
+    gap:24px;
+}
+
+@media (max-width: 720px){
+    .page {
+        padding-block: 16px 32px;
+    }
+
+    .content {
+        gap: 16px;
+    }
+}
