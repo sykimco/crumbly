@@ -1,0 +1,11 @@
+.mapPanel {
+  position: relative;
+
+  width: 100%;
+  min-height: 290px;
+
+  overflow: hidden;
+  background-color: #e8eee4;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
