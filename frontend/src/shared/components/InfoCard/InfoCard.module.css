@@ -1,0 +1,32 @@
+.courseInfoCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: #fff7ef;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 12px;
+    color: #777;
+}
+
+.value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2f1b12;
+}
