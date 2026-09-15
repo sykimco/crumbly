@@ -11,7 +11,7 @@ import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 import TourPage from '../pages/tour/TourPage'
-import StampPage from '../pages/stamp'
+// import StampPage from '../pages/stamp'
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -63,7 +63,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/mypage/stamp",
-                element: <StampPage/>
+                // element: <StampPage/>
             }
         ]
     },
