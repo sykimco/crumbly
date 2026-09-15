@@ -12,6 +12,7 @@ import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 import TourPage from '../pages/tour/TourPage'
 // import StampPage from '../pages/stamp'
+import TourListPage from '../pages/tour-list/TourListPage'
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -64,6 +65,10 @@ export const router = createBrowserRouter([
             {
                 path: "/mypage/stamp",
                 // element: <StampPage/>
+            },
+            {
+                path: "/course/my",
+                element: <TourListPage/>
             }
         ]
     },
