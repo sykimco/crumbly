@@ -1,0 +1,113 @@
+.overview {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+
+  min-height: 280px;
+
+  overflow: hidden;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 48px;
+}
+
+.title {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin-top: 18px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.description p {
+  margin: 0;
+}
+
+.courseCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 24px;
+  padding: 12px 18px;
+
+  color: var(--color-text-primary);
+  background-color: rgb(255 255 255 / 80%);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.courseCount strong {
+  color: var(--color-primary);
+}
+
+.courseCountIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-primary);
+
+  font-size: 22px;
+}
+
+@media (max-width: 960px) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 40px;
+  }
+
+  .visual {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 720px) {
+  .overview {
+    min-height: auto;
+  }
+
+  .content {
+    padding: 32px 24px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .courseCount {
+    margin-top: 20px;
+  }
+}

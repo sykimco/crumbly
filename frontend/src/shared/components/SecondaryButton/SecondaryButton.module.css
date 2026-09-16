@@ -1,0 +1,33 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 10px 16px;
+
+    background: #fff;
+    color: #5b3a22;
+
+    border: 1px solid #d8c7b7;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #faf6f1;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+}
