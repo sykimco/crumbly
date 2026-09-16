@@ -1,0 +1,38 @@
+.page {
+  padding-top: 32px;
+  padding-bottom: 64px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.courseSection {
+  padding: 0;
+
+  background-color: transparent;
+  border: 0;
+}
+
+.courseSection > header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.courseSection > header h2 {
+  color: var(--color-text-primary);
+  font-size: 26px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    width: min(100% - 24px, 1200px);
+    padding-top: 20px;
+    padding-bottom: 40px;
+    gap: 36px;
+  }
+
+  .courseSection > header h2 {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,30 @@
+.card {
+    display: flex;
+    align-items: center;
+    gap:20px;
+
+    width: 100%;
+    padding:16px;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.image {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.content {
+    flex: 1;
+}

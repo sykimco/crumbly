@@ -1,16 +1,24 @@
-import { Link, NavLink } from "react-router"
+import { Link, NavLink, useNavigate } from "react-router"
 import styles from "./Header.module.css"
 import profileIcon from "../../../assets/icons/profile.png"
 import searchIcon from '../../../assets/icons/search.png'
 import PrimaryButton from "../PrimaryButton/PrimaryButton"
+import { useState } from "react"
 
 const menus = [
     { label: 'Home', path: '/'},
-    { label: 'Explore', path: '/bakeries'},
+    { label: 'Explore', path: '/course/explore'},
     { label: 'My Course', path: '/course/my'},
 ]
 
 function Header() {
+    const navigate = useNavigate()
+
+    const [isLoggedIn] = useState(false)
+
+    const handleMainAction = () => {
+        navigate(isLoggedIn ? '/course/create' : "/login")
+    }
     return(
         <header className={styles.header}>
             <div className={styles.inner}>
@@ -36,11 +44,13 @@ function Header() {
                     </nav>
 
                     <div className={styles.actions}>
-                        <PrimaryButton>Create Course +</PrimaryButton>
+                        <PrimaryButton
+                            onClick={handleMainAction}
+                        >{isLoggedIn?"Create Course +":"Sign In / Sign Up"}</PrimaryButton>
                         <Link 
-                            to="search"
+                            to="/bakery-search"
                             className={`${styles.iconLink} flex-center`}
-                            aria-lavel='검색'
+                            aria-label='검색'
                         >
                             <img 
                                 src={searchIcon}
@@ -48,7 +58,8 @@ function Header() {
                                 alt=""
                             />
                         </Link>
-                        <Link
+                        {isLoggedIn && (
+                             <Link
                             to="/mypage"
                             className={`${styles.iconLink} flex-center`}
                             aria-label="마이페이지"
@@ -59,6 +70,8 @@ function Header() {
                                 alt=""
                                 />
                             </Link>
+                        )}
+                       
                     </div>
             </div>
         </header>

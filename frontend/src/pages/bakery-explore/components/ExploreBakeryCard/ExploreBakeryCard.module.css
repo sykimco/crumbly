@@ -1,0 +1,36 @@
+.bakeryCard {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.bakeryImage {
+    width: 140px;
+    height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.bakeryInfo {
+    flex: 1;
+}
+
+.bakeryInfo h3 {
+    margin: 0 0 8px;
+}
+
+.bakeryInfo p {
+    margin: 0 0 12px;
+}
+
+.bakeryMeta {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+}
