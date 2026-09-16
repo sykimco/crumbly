@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import styles from './BakeryCard.module.css'
 
 type BakeryCardProps = {
-    image: string
+    image?: string
     name: string
     description: string
     address?: string
     openingHours?: string
 
     titleExtra?: ReactNode
-    children: ReactNode
+    meta?: ReactNode
+    children?: ReactNode
     className?: string
 }
 
@@ -21,15 +22,25 @@ function BakeryCard({
     openingHours,
     children,
     titleExtra,
+    meta,
     className
 }: BakeryCardProps){ 
     return(
         <article className={`${styles.card} ${className ?? ''}`}>
-            <img
-                className={styles.image}
-                src={image}
-                alt={name}
-            />
+            {
+                image ? (
+                    <img 
+                        className={styles.image}
+                        src={image}
+                        alt={name}
+                        />
+                        
+                ) : (
+                    <div className={styles.imagePlaceholder}>
+                        이미지
+                    </div>
+                )
+            }
 
             
             <div className={styles.content}>
@@ -44,16 +55,11 @@ function BakeryCard({
                 </p>
 
                 <div className={styles.info}>
-                    {address && (
-                        <span>
-                            {address}
-                        </span>
-                    )}
-
-                    {openingHours && (
-                        <span>
-                            {openingHours}
-                        </span>
+                    {meta ?? (
+                        <>
+                            {address &&<span>{address}</span>}
+                            {openingHours &&<span>{openingHours}</span>}
+                        </>
                     )}
                 </div>
             </div>
