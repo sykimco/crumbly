@@ -7,7 +7,7 @@ import { useState } from "react"
 
 const menus = [
     { label: 'Home', path: '/'},
-    { label: 'Explore', path: '/bakery-explore'},
+    { label: 'Explore', path: '/course/explore'},
     { label: 'My Course', path: '/course/my'},
 ]
 
