@@ -1,5 +1,6 @@
 import styles from "./StampBookPage.module.css";
 import StampItem from "./components/StampItem/StampItem";
+import RegionFilter from "./components/RegionFilter/RegionFilter";
 
 function StampBookPage() {
   return (
@@ -26,12 +27,12 @@ function StampBookPage() {
 
       <section className={styles.filterArea}>
         <div className={styles.regionList}>
-          <button type="button">전체 (45)</button>
-          <button type="button">중구 (8)</button>
-          <button type="button">서구 (7)</button>
-          <button type="button">유성구 (6)</button>
-          <button type="button">동구 (5)</button>
-          <button type="button">대덕구 (4)</button>
+          <RegionFilter name="전체" count={45} />
+          <RegionFilter name="중구" count={8} />
+          <RegionFilter name="서구" count={7} />
+          <RegionFilter name="유성구" count={6} />
+          <RegionFilter name="동구" count={5} />
+          <RegionFilter name="대덕구" count={4} />
         </div>
 
         <select>
