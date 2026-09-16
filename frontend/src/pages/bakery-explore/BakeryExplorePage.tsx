@@ -1,5 +1,5 @@
 import styles from "./BakeryExplorePage.module.css";
-
+import BakeryCard from "../../shared/components/BakeryCard/BakeryCard";
 function BakeryExplorePage() {
   return (
     <div className={styles.explorePage}>
@@ -26,27 +26,27 @@ function BakeryExplorePage() {
           <h2>빵집 목록</h2>
 
           <div className={styles.bakeryList}>
-            <div className={styles.bakeryCard}>
-              <div className={styles.bakeryImage}>이미지</div>
+               <BakeryCard
+                  name="빵집 이름"
+                  description="빵집 설명"
+                  meta={
+                    <>
+                      <span>1.2km</span>
+                      <span>★ 4.9</span>
+                    </>
+                  }
+                />
 
-              <div>
-                <h3>빵집 이름</h3>
-                <p>빵집 설명</p>
-                <span>1.2km</span>
-                <span>★ 4.9</span>
-              </div>
-            </div>
-
-            <div className={styles.bakeryCard}>
-              <div className={styles.bakeryImage}>이미지</div>
-
-              <div>
-                <h3>빵집 이름</h3>
-                <p>빵집 설명</p>
-                <span>3.5km</span>
-                <span>★ 4.7</span>
-              </div>
-            </div>
+                <BakeryCard
+                  name="다른 빵집"
+                  description="다른 빵집 설명"
+                  meta={
+                    <>
+                      <span>3.5km</span>
+                      <span>★ 4.7</span>
+                    </>
+                  }
+                />
           </div>
         </div>
 
