@@ -1,0 +1,9 @@
+.stampItem {
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    background: transparent;
+    cursor: pointer;
+}

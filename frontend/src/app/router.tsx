@@ -11,7 +11,7 @@ import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 import TourPage from '../pages/tour/TourPage'
-// import StampPage from '../pages/stamp'
+import StampBookPage from "../pages/stamp-book/StampBookPage";
 import TourListPage from '../pages/tour-list/TourListPage'
 import CourseCreatePage from '../pages/course/course-create/CourseCreatePage'
 import CourseExplorePage from '../pages/course/course-explore/CourseExplorePage'
@@ -66,7 +66,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/mypage/stamp",
-                // element: <StampPage/>
+                element: <StampBookPage/>
             },
             {
                 path: "/course/my",
