@@ -1,0 +1,238 @@
+.section {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.mapPanel {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height:calc(100dvh - 76px);
+
+  border-radius: 0;
+
+  background-color: #eee9dc;
+  background-image:
+    linear-gradient(
+      rgb(255 255 255 / 55%) 2px,
+      transparent 2px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 55%) 2px,
+      transparent 2px
+    ),
+    linear-gradient(
+      35deg,
+      transparent 48%,
+      #d7cbae 49%,
+      #d7cbae 51%,
+      transparent 52%
+    );
+  background-size:
+    80px 80px,
+    80px 80px,
+    180px 140px;
+}
+
+.mapTypeButtons {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  padding: 4px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(59 42 35 / 10%);
+}
+
+.mapTypeButtons button {
+  min-width: 72px;
+  padding: 10px 16px;
+
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 0;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.mapTypeButtons .activeMapType {
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
+}
+
+.routeLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.routeLine {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.markerPosition {
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+
+  transform: translate(-50%, -50%);
+}
+
+.markerLabel {
+  margin-left: 8px;
+  padding: 8px 12px;
+
+  white-space: nowrap;
+
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgb(59 42 35 / 12%);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zoomControls {
+  position: absolute;
+  right: 24px;
+  bottom: 88px;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.zoomControls button {
+  width: 44px;
+  height: 44px;
+
+  background-color: transparent;
+  border: 0;
+
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.zoomControls button + button {
+  border-top: 1px solid var(--color-border);
+}
+
+.courseSummary {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px 20px;
+
+  background-color: rgb(255 255 255 / 92%);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(59 42 35 / 10%);
+}
+
+.courseSummary span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--color-text-secondary);
+}
+
+.courseSummary strong {
+  color: var(--color-primary);
+}
+
+.courseSummary .divider {
+  width: 1px;
+  height: 20px;
+
+  background-color: var(--color-border);
+}
+
+.emptyMessage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 960px) {
+  .mapPanel {
+    min-height: 520px;
+    border-radius: 0px;
+  }
+}
+
+@media (max-width: 720px) {
+  .mapPanel {
+    min-height: 420px;
+  }
+
+  .mapTypeButtons {
+    top: 16px;
+    right: 16px;
+  }
+
+  .mapTypeButtons button {
+    min-width: 60px;
+    padding: 8px 12px;
+  }
+
+  .courseSummary {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+
+    justify-content: center;
+  }
+
+  .zoomControls {
+    right: 16px;
+    bottom: 90px;
+  }
+
+  .markerLabel {
+    display: none;
+  }
+}
