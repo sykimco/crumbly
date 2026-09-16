@@ -37,6 +37,70 @@
   line-height: 1.6;
 }
 
+.courseSetting {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3b2517;
+}
+
+.field input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 14px;
+
+    border: 1px solid #ddd0c5;
+    border-radius: 10px;
+
+    font-size: 14px;
+    background: #fff;
+}
+
+.field input:focus{
+    outline: none;
+    border-color: #9a5a22;
+}
+
+.visibility{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding:16px;
+
+    background: #fffaf6;
+    border: 1px solid #eee2d8;
+    border-radius: 12px;   
+}
+
+.visibility strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 14px;
+    color: #3b2517;
+}
+
+.visibility p {
+    margin: 0;
+
+    font-size: 13px;
+    color: #8b7a6d;
+}
+
 @media (max-width: 960px) {
   .panel {
     height: auto;

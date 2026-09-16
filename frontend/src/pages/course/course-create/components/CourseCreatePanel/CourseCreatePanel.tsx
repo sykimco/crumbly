@@ -1,4 +1,3 @@
-
 import type { TransportType } from '../../types'
 import BakerySearchSection from '../BakerySearchSection/BakerySearchSection'
 import SelectedBakeryList from '../SelectedBakeryList/SelectedBakeryList'
@@ -6,6 +5,7 @@ import TransportSelector from '../TransportSelector/TransportSelector'
 import { useState } from 'react'
 import styles from './CourseCreatePanel.module.css'
 import PrimaryButton from '../../../../../shared/components/PrimaryButton/PrimaryButton'
+import ToggleSwitch from '../../../../../shared/components/ToggleSwitch/ToggleSwitch'
 
 const selectedBakeryList = [
   {
@@ -40,6 +40,7 @@ function handleResetBakeries() {
 }
 function CourseCreatePanel() {
     const [transport, setTransport] = useState<TransportType>('TRANSIT')
+    const [isPublic,setIsPublic] = useState(true)
     return(
     <aside className={styles.panel}>
         <header className={styles.header}>
@@ -57,10 +58,34 @@ function CourseCreatePanel() {
             onReset={handleResetBakeries}
         />
          
-         <div>
-            <label>코스이름</label>
-            <input/>
-         </div>
+         <div className={styles.courseSetting}>
+            <div className={styles.field}>
+                <label htmlFor="courseName">
+                    코스 이름
+                </label>
+
+                <input
+                    id="courseName"
+                    type="text"
+                    placeholder="나만의 코스 이름을 입력해주세요"
+                />
+            </div>
+
+            <div className={styles.visibility}>
+                <div>
+                    <strong>공개 설정</strong>
+                    <p>
+                        다른 사용자들이 이 코스를 볼 수 있어요.
+                    </p>
+                </div>
+
+                <ToggleSwitch
+                    checked={isPublic}
+                    onChange={setIsPublic}
+                    ariaLabel="코스 공개 여부"
+                />
+            </div>
+        </div>
 
          <PrimaryButton>코스 저장하기</PrimaryButton>
          
