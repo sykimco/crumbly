@@ -133,16 +133,10 @@
 .stampGrid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 100px;
     gap: 12px;
     margin-top: 20px;
-}
 
-.stampGrid button {
-    min-height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #ddd;
-    background: transparent;
-    cursor: pointer;
+    max-height: 436px;
+    overflow-y: auto;
 }
