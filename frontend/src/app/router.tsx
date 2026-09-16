@@ -13,6 +13,7 @@ import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 import TourPage from '../pages/tour/TourPage'
 // import StampPage from '../pages/stamp'
 import TourListPage from '../pages/tour-list/TourListPage'
+import CourseCreatePage from '../pages/course/course-create/CourseCreatePage'
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -69,6 +70,10 @@ export const router = createBrowserRouter([
             {
                 path: "/course/my",
                 element: <TourListPage/>
+            },
+            {
+                path: "/course/create",
+                element: <CourseCreatePage/>
             }
         ]
     },
