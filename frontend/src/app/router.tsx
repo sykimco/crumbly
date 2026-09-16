@@ -10,8 +10,8 @@ import ReviewPage from '../pages/review/ReviewPage'
 import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
-import TourPage from '../pages/tour/TourPage'
-import StampPage from '../pages/stamp'
+//import TourPage from '../pages/tour/TourPage'
+import StampBookPage from '../pages/stamp-book/StampBookPage'
 export const router = createBrowserRouter([
     {
         path: '/',
@@ -57,13 +57,13 @@ export const router = createBrowserRouter([
                 path: '/mypage/edit',
                 element: <ProfileEditPage/>
             },
+           // {
+           //     path: "/tour",
+           //     element: <TourPage/>
+           // },
             {
-                path: "/tour",
-                element: <TourPage/>
-            },
-            {
-                path: "/mypage/stamp",
-                element: <StampPage/>
+                path: "/stamp-book",
+                element: <StampBookPage/>
             }
         ]
     },
