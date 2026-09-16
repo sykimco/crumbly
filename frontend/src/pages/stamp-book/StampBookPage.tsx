@@ -1,6 +1,7 @@
 import styles from "./StampBookPage.module.css";
 import StampItem from "./components/StampItem/StampItem";
 import RegionFilter from "./components/RegionFilter/RegionFilter";
+import StampDetail from "./components/StampDetail/StampDetail";
 
 function StampBookPage() {
   return (
@@ -21,7 +22,9 @@ function StampBookPage() {
             <span> 개 수집 중</span>
           </div>
 
-          <div className={styles.progressBar}>진행률 66%</div>
+          <div className={styles.progressBar}>
+            진행률 66%
+          </div>
         </div>
       </section>
 
@@ -41,30 +44,7 @@ function StampBookPage() {
       </section>
 
       <section className={styles.stampContent}>
-        <div className={styles.bakeryInfo}>
-          <div className={styles.selectedStamp}>
-            선택한 도감 PNG
-          </div>
-
-          <h2>성심당 본점</h2>
-
-          <div className={styles.bakeryTags}>
-            <span>중구</span>
-            <span>대표 빵집</span>
-            <span>방문일 2026.08.10</span>
-          </div>
-
-          <p className={styles.bakeryDescription}>
-            대전을 대표하는 빵집!
-          </p>
-
-          <button
-            type="button"
-            className={styles.completeButton}
-          >
-            스탬프 획득 완료!
-          </button>
-        </div>
+        <StampDetail />
 
         <div className={styles.stampCollection}>
           <div className={styles.collectionHeader}>
