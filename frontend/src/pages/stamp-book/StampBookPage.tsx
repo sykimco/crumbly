@@ -1,4 +1,5 @@
 import styles from "./StampBookPage.module.css";
+import StampItem from "./components/StampItem/StampItem";
 
 function StampBookPage() {
   return (
@@ -13,10 +14,12 @@ function StampBookPage() {
 
         <div className={styles.statusArea}>
           <h2>나의 수집 현황</h2>
+
           <div>
             <strong>18 / 45</strong>
             <span> 개 수집 중</span>
           </div>
+
           <div className={styles.progressBar}>진행률 66%</div>
         </div>
       </section>
@@ -38,7 +41,9 @@ function StampBookPage() {
 
       <section className={styles.stampContent}>
         <div className={styles.bakeryInfo}>
-          <div className={styles.selectedStamp}>선택한 도감 PNG</div>
+          <div className={styles.selectedStamp}>
+            선택한 도감 PNG
+          </div>
 
           <h2>성심당 본점</h2>
 
@@ -48,9 +53,14 @@ function StampBookPage() {
             <span>방문일 2026.08.10</span>
           </div>
 
-          <p className={styles.bakeryDescription}>대전을 대표하는 빵집!</p>
+          <p className={styles.bakeryDescription}>
+            대전을 대표하는 빵집!
+          </p>
 
-          <button type="button" className={styles.completeButton}>
+          <button
+            type="button"
+            className={styles.completeButton}
+          >
             스탬프 획득 완료!
           </button>
         </div>
@@ -62,29 +72,12 @@ function StampBookPage() {
           </div>
 
           <div className={styles.stampGrid}>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-            <button type="button">PNG</button>
-
-            <button type="button">?</button>
-            <button type="button">?</button>
-            <button type="button">?</button>
-            <button type="button">?</button>
-            <button type="button">?</button>
+            {Array.from({ length: 45 }, (_, index) => (
+              <StampItem
+                key={index}
+                collected={index < 18}
+              />
+            ))}
           </div>
         </div>
       </section>
