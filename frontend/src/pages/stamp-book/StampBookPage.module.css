@@ -54,14 +54,6 @@
     gap: 12px;
 }
 
-.regionList button {
-    padding: 10px 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: transparent;
-    cursor: pointer;
-}
-
 .filterArea select {
     padding: 10px 20px;
     border: 1px solid #ddd;
@@ -136,7 +128,6 @@
     grid-auto-rows: 100px;
     gap: 12px;
     margin-top: 20px;
-
     max-height: 436px;
     overflow-y: auto;
 }
