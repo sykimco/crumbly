@@ -54,3 +54,82 @@ VALUES
     127.4400000,
     '매일 즐길 수 있는 다양한 빵을 판매하는 베이커리입니다.'
 );
+
+
+INSERT INTO bakery_business_hour (
+    bakery_id,
+    day_of_week,
+    open_time,
+    close_time,
+    is_closed
+)
+VALUES
+(1, 'MONDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'TUESDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'WEDNESDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'THURSDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'FRIDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'SATURDAY', '09:00:00', '21:00:00', FALSE),
+(1, 'SUNDAY', NULL, NULL, TRUE),
+
+(2, 'MONDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'TUESDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'WEDNESDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'THURSDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'FRIDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'SATURDAY', '10:00:00', '20:00:00', FALSE),
+(2, 'SUNDAY', '10:00:00', '18:00:00', FALSE),
+
+(3, 'MONDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'TUESDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'WEDNESDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'THURSDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'FRIDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'SATURDAY', '09:30:00', '21:00:00', FALSE),
+(3, 'SUNDAY', NULL, NULL, TRUE),
+
+(4, 'MONDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'TUESDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'WEDNESDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'THURSDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'FRIDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'SATURDAY', '08:00:00', '20:00:00', FALSE),
+(4, 'SUNDAY', '08:00:00', '18:00:00', FALSE);
+
+
+INSERT INTO bakery_features (
+    bakery_id,
+    bakery_type
+)
+VALUES
+(1, 'CAFE'),
+(1, 'TAKEOUT'),
+(2, 'DESSERT'),
+(2, 'TAKEOUT'),
+(3, 'CAFE'),
+(3, 'DESSERT'),
+(4, 'TAKEOUT');
+
+
+INSERT INTO bread (
+    name,
+    category,
+    bakery_id,
+    image_url
+)
+VALUES
+('소금빵', 'SALT_BREAD', 1, NULL),
+('크루아상', 'CROISSANT', 1, NULL),
+('식빵', 'BREAD', 1, NULL),
+
+('소금빵', 'SALT_BREAD', 2, NULL),
+('마들렌', 'DESSERT', 2, NULL),
+('휘낭시에', 'DESSERT', 2, NULL),
+
+('크루아상', 'CROISSANT', 3, NULL),
+('케이크', 'DESSERT', 3, NULL),
+('식빵', 'BREAD', 3, NULL),
+
+('소금빵', 'SALT_BREAD', 4, NULL),
+('크루아상', 'CROISSANT', 4, NULL),
+('마들렌', 'DESSERT', 4, NULL);
