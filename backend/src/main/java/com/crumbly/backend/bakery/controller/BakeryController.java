@@ -1,8 +1,10 @@
 package com.crumbly.backend.bakery.controller;
 
+import com.crumbly.backend.bakery.dto.BakeryDetailResponse;
 import com.crumbly.backend.bakery.dto.BakeryListResponse;
 import com.crumbly.backend.bakery.service.BakeryService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,5 +23,12 @@ public class BakeryController {
     @GetMapping
     public List<BakeryListResponse> getBakeries() {
         return bakeryService.getBakeries();
+    }
+
+    @GetMapping("/{bakeryId}")
+    public BakeryDetailResponse getBakeryDetail(
+            @PathVariable Long bakeryId
+    ) {
+        return bakeryService.getBakeryDetail(bakeryId);
     }
 }
