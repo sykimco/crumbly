@@ -23,12 +23,14 @@ public class SecurityConfig {
             HttpSecurity http
     )throws Exception {
         http.cors(Customizer.withDefaults())
-                .csrf(csrf -> csrf.spa())
+                .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/auth/signup",
                                 "/api/auth/login",
                                 "/api/auth/csrf",
+                                "/api/auth/email-availability",
+                                "/api/auth/nickname-availability",
                                 "/api/bakeries/**"
                         ).permitAll()
                         .anyRequest().authenticated()
