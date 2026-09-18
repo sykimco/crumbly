@@ -1,12 +1,25 @@
 import styles from "./BakeryCard.module.css";
 
-function BakeryCard() {
+type BakeryCardProps = {
+  name: string;
+  address: string;
+  imageUrl: string | null;
+};
+
+function BakeryCard({ name, address, imageUrl }: BakeryCardProps) {
   return (
     <article className={styles.bakeryCard}>
-      <div className={styles.bakeryImage}></div>
+      <div
+        className={styles.bakeryImage}
+        style={
+          imageUrl
+            ? { backgroundImage: `url(${imageUrl})` }
+            : undefined
+        }
+      ></div>
 
-      <h3>빵집 이름</h3>
-      <p>빵집 위치</p>
+      <h3>{name}</h3>
+      <p>{address}</p>
     </article>
   );
 }
