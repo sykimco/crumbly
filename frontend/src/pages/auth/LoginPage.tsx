@@ -1,18 +1,46 @@
-import { Link } from 'react-router'
+import { useState, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router'
 import styles from './LoginPage.module.css'
-import { useState, type FormEvent, } from 'react'
+
+import { useAppDispatch, useAppSelector } from '../../app/hooks'
+import { loginUser } from '../../features/auth/authSlice'
 
 function LoginPage() {
+    const dispatch = useAppDispatch()
+
+    const {
+        status,
+        error: loginError,
+
+    } = useAppSelector((state)=>state.auth)
+
+    const isSubmitting = status === 'loading'
+    const navigate = useNavigate()
+
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [keepLoggedIn, setKeepLoggedIn] = useState(false)
 
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
 
-        // TODO: 로그인 API 연결
-    }
+        try {
+            await dispatch(
+                loginUser({
+                    email,
+                    password
+                }),
+            ).unwrap()
+            navigate('/', {
+                replace: true,
+            })
+        } catch{
+            // 로그인 오류는 authSlice에서 처리
+        }
+        }
+    
+
     return(
         <section
             className="centered-page"
@@ -69,10 +97,26 @@ function LoginPage() {
                             />
                             로그인 상태 유지
                         </label>
+
                         <Link to="/password/reset">비밀번호 찾기</Link>
                         </div>
-                        <button type="submit" className={`${styles.loginButton} w-full`}>
-                            로그인
+
+                        {loginError && (
+                            <p role="alert"
+                               className={styles.errorMessage}>
+                                {loginError}
+                               </p>
+                        )}
+
+                        <button 
+                            type="submit" 
+                            className={`${styles.loginButton} w-full`}
+                            disabled={
+                                isSubmitting ||
+                                !email.trim() ||
+                                !password
+                            }>
+                            {isSubmitting ? '로그인 중...' : '로그인'}
                         </button>
                     </form>
 

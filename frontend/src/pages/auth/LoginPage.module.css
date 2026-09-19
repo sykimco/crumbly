@@ -29,6 +29,11 @@
   min-height: 48px;
 }
 
+.errorMessage {
+  margin: 0;
+  color: red;
+}
+
 @media (max-width: 480px) {
   .loginContainer {
     max-width: 100%;

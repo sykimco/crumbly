@@ -11,75 +11,111 @@ import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
 import RootLayout from './layouts/RootLayout'
 import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
 import TourPage from '../pages/tour/TourPage'
-import StampBookPage from "../pages/stamp-book/StampBookPage";
+import StampBookPage from '../pages/stamp-book/StampBookPage'
 import TourListPage from '../pages/tour-list/TourListPage'
 import CourseCreatePage from '../pages/course/course-create/CourseCreatePage'
 import CourseExplorePage from '../pages/course/course-explore/CourseExplorePage'
+import RequireAuth from './guards/RequireAuth'
+
 export const router = createBrowserRouter([
     {
         path: '/',
-        element: <RootLayout/>,
+        element: <RootLayout />,
         children: [
+            // 공개
             {
                 index: true,
-                element: <HomePage/>
+                element: <HomePage />,
             },
             {
-                path: '/signup',
-                element: <SignUpPage/>
+                path: 'signup',
+                element: <SignUpPage />,
             },
             {
-                path: '/login',
-                element: <LoginPage/>
+                path: 'login',
+                element: <LoginPage />,
             },
+
             {
-                path: '/mypage',
-                element: <MyPage/>
+                path: 'bakery',
+                children: [
+                    {
+                        path: 'search',
+                        element: <BakerySearchPage />,
+                    },
+                    {
+                        path: ':bakeryId',
+                        element: <BakeryDetailPage />,
+                    },
+                    {
+                        path: 'explore',
+                        element: <BakeryExplorePage />,
+                    },
+                ],
             },
+
             {
-                path: '/bakery-search',
-                element: <BakerySearchPage/>
+                path: 'course',
+                children: [
+                    {
+                        path: 'explore',
+                        element: <CourseExplorePage />,
+                    },
+                ],
             },
+
             {
-                path: 'bakery-detail/:bakeryId',
-                element: <BakeryDetailPage />
+                path: 'review',
+                element: <ReviewPage />,
             },
+
             {
-                path: 'bakery-explore',
-                element: <BakeryExplorePage />
+                path: 'tour',
+                element: <TourPage />,
             },
+
+            // 로그인 필요
             {
-                path: '/review',
-                element: <ReviewPage />
+                element: <RequireAuth />,
+                children: [
+                    {
+                        path: 'mypage',
+                        children: [
+                            {
+                                index: true,
+                                element: <MyPage />,
+                            },
+                            {
+                                path: 'edit',
+                                element: <ProfileEditPage />,
+                            },
+                            {
+                                path: 'stamp',
+                                element: <StampBookPage />,
+                            },
+                        ],
+                    },
+
+                    {
+                        path: 'course',
+                        children: [
+                            {
+                                path: 'my',
+                                element: <TourListPage />,
+                            },
+                            {
+                                path: 'create',
+                                element: <CourseCreatePage />,
+                            },
+                        ],
+                    },
+
+                    {
+                        path: 'review-create',
+                        element: <ReviewCreatePage />,
+                    },
+                ],
             },
-            {
-                path: '/review-create',
-                element: <ReviewCreatePage />
-            },
-            {
-                path: '/mypage/edit',
-                element: <ProfileEditPage/>
-            },
-            {
-                path: "/tour",
-                element: <TourPage/>
-            },
-            {
-                path: "/mypage/stamp",
-                element: <StampBookPage/>
-            },
-            {
-                path: "/course/my",
-                element: <TourListPage/>
-            },
-            {
-                path: "/course/create",
-                element: <CourseCreatePage/>
-            },
-            {
-                path: '/course/explore',
-                element:<CourseExplorePage/>
-            }
-        ]
+        ],
     },
 ])
