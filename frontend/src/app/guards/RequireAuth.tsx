@@ -4,12 +4,15 @@ import { useAppSelector } from '../hooks'
 function RequireAuth() {
     const location = useLocation()
 
-    const isLoggedIn = useAppSelector(
-        (state) =>
-            state.auth.status === 'authenticated',
+    const status = useAppSelector(
+        (state) => state.auth.status,
     )
 
-    if (!isLoggedIn) {
+    if (status === 'checking') {
+        return <div>로그인 상태 확인 중...</div>
+    }
+
+    if (status !== 'authenticated') {
         return (
             <Navigate
                 to="/login"
@@ -18,7 +21,6 @@ function RequireAuth() {
             />
         )
     }
-
     return <Outlet />
 }
 

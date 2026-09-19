@@ -3,13 +3,14 @@ import {
     createAsyncThunk,
     createSlice,
 } from '@reduxjs/toolkit'
-import { login, logout } from './api'
+import { getCurrentUser, login, logout } from './api'
 import type {
     LoginRequest,
     LoginResponse,
 } from './types'
 
 type AuthStatus =
+    | 'checking'
     | 'unauthenticated'
     | 'loading'
     | 'authenticated'
@@ -22,9 +23,18 @@ type AuthState = {
 
 const initialState: AuthState = {
     user: null,
-    status: 'unauthenticated',
+    status: 'checking',
     error: null,
 }
+
+export const fetchCurrentUser = createAsyncThunk<
+    LoginResponse
+>(
+    'auth/fetchCurrentUser',
+    async () => {
+        return await getCurrentUser()
+    }
+)
 
 export const loginUser = createAsyncThunk<
     LoginResponse,
@@ -102,6 +112,20 @@ const authSlice = createSlice({
             })
             .addCase(logoutUser.rejected, (state,action)=> {
                 state.error = action.payload ?? "로그아웃에 실패했습니다."
+            })
+            .addCase(fetchCurrentUser.pending, (state)=>{
+                state.status = 'checking'
+                state.error = null
+            })
+            .addCase(fetchCurrentUser.fulfilled,(state,action)=>{
+                state.status = 'authenticated'
+                state.error = null
+                state.user = action.payload
+            })
+            .addCase(fetchCurrentUser.rejected, (state)=>{
+                state.status = 'unauthenticated'
+                state.user = null
+                state.error = null
             })
     },
 })

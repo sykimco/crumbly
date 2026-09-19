@@ -83,3 +83,11 @@ export async function logout() {
         },
     )
 }
+
+export async function getCurrentUser() {
+    const response = await http.get<LoginResponse>(
+        '/api/auth/me',
+    )
+
+    return response.data
+}
