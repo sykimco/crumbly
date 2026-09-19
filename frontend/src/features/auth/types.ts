@@ -23,3 +23,14 @@ export type CsrfTokenResponse = {
 export type AvailabilityResponse = {
     available: boolean
 }
+
+export type LoginRequest = {
+    email: string
+    password: string
+}
+
+export type LoginResponse = {
+    userId: number
+    email: string
+    nickname: string
+}
