@@ -9,6 +9,8 @@ import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.security.core.Authentication;
+
 import com.crumbly.backend.auth.service.AuthService;
 
 import org.springframework.security.web.csrf.CsrfToken;
@@ -45,6 +47,15 @@ public class AuthController {
                 request,
                 httpRequest,
                 httpResponse
+        );
+    }
+
+    @GetMapping("/me")
+    public LoginResponse me(
+        Authentication authentication
+    ){
+        return authService.getCurrentUser(
+            authentication.getName()
         );
     }
 

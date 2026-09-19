@@ -146,6 +146,18 @@ public class AuthService {
         return LoginResponse.from(user);
     }
 
+    public LoginResponse getCurrentUser(String email){
+        User user = userRepository.findByEmail(email)
+        .orElseThrow(()->
+                new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "로그인 정보가 유효하지 않습니다."
+                )
+        );
+
+        return LoginResponse.from(user);
+    }
+
     public AvailabilityResponse checkEmailAvailability(
             String requestedEmail
     ){
