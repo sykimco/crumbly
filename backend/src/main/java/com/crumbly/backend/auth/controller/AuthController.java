@@ -1,14 +1,14 @@
 package com.crumbly.backend.auth.controller;
 
-import com.crumbly.backend.auth.dto.AvailabilityResponse;
+import com.crumbly.backend.auth.dto.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import com.crumbly.backend.auth.dto.SignUpRequest;
-import com.crumbly.backend.auth.dto.SignUpResponse;
 import com.crumbly.backend.auth.service.AuthService;
 
 import org.springframework.security.web.csrf.CsrfToken;
@@ -33,6 +33,19 @@ public class AuthController {
             @Valid @RequestBody SignUpRequest request
     ){
         return authService.signUp(request);
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse
+    ) {
+        return authService.login(
+                request,
+                httpRequest,
+                httpResponse
+        );
     }
 
     @GetMapping("/email-availability")

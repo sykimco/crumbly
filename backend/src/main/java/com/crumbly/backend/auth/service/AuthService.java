@@ -2,15 +2,27 @@ package com.crumbly.backend.auth.service;
 
 import java.util.Locale;
 
-import com.crumbly.backend.auth.dto.AvailabilityResponse;
+import com.crumbly.backend.auth.dto.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.authentication.BadCredentialsException;
+import com.crumbly.backend.auth.dto.LoginRequest;
+import com.crumbly.backend.auth.dto.LoginResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.crumbly.backend.auth.dto.SignUpRequest;
-import com.crumbly.backend.auth.dto.SignUpResponse;
 import com.crumbly.backend.user.entity.User;
 import com.crumbly.backend.user.repository.UserRepository;
 
@@ -20,13 +32,20 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final SecurityContextRepository securityContextRepository;
 
     public AuthService(
             UserRepository userRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager,
+            SecurityContextRepository securityContextRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+        this.securityContextRepository = securityContextRepository;
+
     }
 
     @Transactional
@@ -77,6 +96,54 @@ public class AuthService {
         User savedUser = userRepository.save(user);
 
         return SignUpResponse.from(savedUser);
+    }
+
+    @Transactional(readOnly = true)
+    public LoginResponse login(
+            LoginRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse
+    ) {
+        String email = request.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        try {
+            Authentication authentication =
+                    authenticationManager.authenticate(
+                            new UsernamePasswordAuthenticationToken(
+                                    email,
+                                    request.password()
+                            )
+                    );
+
+            SecurityContext context =
+                    SecurityContextHolder.createEmptyContext();
+
+            context.setAuthentication(authentication);
+            SecurityContextHolder.setContext(context);
+
+            securityContextRepository.saveContext(
+                    context,
+                    httpRequest,
+                    httpResponse
+            );
+        } catch (AuthenticationException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "이메일 또는 비밀번호가 올바르지 않습니다."
+            );
+        }
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.UNAUTHORIZED,
+                                "이메일 또는 비밀번호가 올바르지 않습니다."
+                        )
+                );
+
+        return LoginResponse.from(user);
     }
 
     public AvailabilityResponse checkEmailAvailability(
