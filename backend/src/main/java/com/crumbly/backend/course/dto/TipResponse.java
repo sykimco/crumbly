@@ -1,5 +1,7 @@
 package com.crumbly.backend.course.dto;
 
+import com.crumbly.backend.user.AuthorResponse;
+
 import java.time.LocalDate;
 
 public record TipResponse(

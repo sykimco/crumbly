@@ -150,9 +150,7 @@ public class CourseService {
     }
 
     private void requireVisible(long courseId, long userId) {
-        courses.findById(courseId)
-            .filter(course -> course.isPublic() || course.isOwnedBy(userId))
-            .orElseThrow(CourseReader::notFound);
+        courses.findVisible(courseId, userId).orElseThrow(CourseReader::notFound);
     }
 
     private static void requirePublishable(Course course, boolean wantsPublic) {

@@ -2,7 +2,7 @@ package com.crumbly.backend.auth;
 
 import java.sql.Statement;
 import java.util.Optional;
-import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
@@ -65,7 +65,7 @@ public class GoogleAccountService {
             .map(value -> value.codePoints().limit(50).collect(
                 StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString())
             .orElse("Crumbly");
-        String nickname = "crumbly-" + UUID.randomUUID();
+        String nickname = pickNickname();
         var keys = new GeneratedKeyHolder();
 
         jdbc.update(connection -> {
@@ -82,6 +82,15 @@ public class GoogleAccountService {
             INSERT INTO user_social_account (provider, provider_user_id, user_id)
             VALUES ('google', ?, ?)
             """, user.getSubject(), keys.getKey());
+    }
+
+    /** 가입할 때 임시로 붙이는 이름. 프로필에서 바꿀 수 있다. */
+    private String pickNickname() {
+        while (true) {
+            String nickname = "빵친구" + ThreadLocalRandom.current().nextInt(100_000, 1_000_000);
+            Integer used = jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE nickname = ?", Integer.class, nickname);
+            if (used != null && used == 0) return nickname;
+        }
     }
 
     public record Member(long id, String nickname) {}
