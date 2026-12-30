@@ -31,6 +31,12 @@
   margin-top: 16px;
 }
 
+.photoNote {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
 .publish {
   display: grid;
   gap: 16px;

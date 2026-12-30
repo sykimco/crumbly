@@ -1,7 +1,7 @@
 import { Navigate, useParams } from 'react-router'
 import { getBakeryTips, getMyCourse } from '../../features/course/api'
 import StopExplorer from '../../features/course/components/StopExplorer/StopExplorer'
-import { describePlan, listCourseTags } from '../../features/course/describe'
+import { describePlan } from '../../features/course/describe'
 import BackLink from '../../shared/components/BackLink/BackLink'
 import ButtonLink from '../../shared/components/Button/ButtonLink'
 import HashTags from '../../shared/components/HashTags/HashTags'
@@ -46,11 +46,10 @@ function PlanDetailPage() {
         )}
       />
       {course.introduction && <p className={styles.introduction}>{course.introduction}</p>}
-      <div className={styles.tags}><HashTags tags={listCourseTags(course)} /></div>
+      <div className={styles.tags}><HashTags tags={course.tags} /></div>
       <StopExplorer
         title={course.title}
         stops={course.stops}
-        route="dashed"
         renderDetail={(stop) => <PlanNote stop={stop} tip={tips.find((tip) => tip.bakeryId === stop.bakeryId)} />}
       />
     </div>

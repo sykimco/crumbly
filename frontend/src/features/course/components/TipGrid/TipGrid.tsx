@@ -5,7 +5,7 @@ import styles from './TipGrid.module.css'
 function TipGrid({ tips }: { tips: BakeryTip[] }) {
   return (
     <ul className={styles.grid}>
-      {tips.map((tip) => <TipCard key={`${tip.courseId}-${tip.bakeryId}`} tip={tip} />)}
+      {tips.map((tip) => <TipCard key={`${tip.author.userId}-${tip.visitedOn}-${tip.bakeryId}`} tip={tip} />)}
     </ul>
   )
 }

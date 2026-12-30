@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import routeIcon from '../../../../assets/icons/route.svg'
 import StopTags from '../../../../features/course/components/StopTags/StopTags'
-import { describeDistricts, describePlan, listCourseTags } from '../../../../features/course/describe'
+import { describeDistricts, describePlan } from '../../../../features/course/describe'
 import type { Course } from '../../../../features/course/types'
 import Cover from '../../../../shared/components/Cover/Cover'
 import HashTags from '../../../../shared/components/HashTags/HashTags'
@@ -30,7 +30,7 @@ function CourseListItem({ course }: { course: Course }) {
       </Link>
       <div className={styles.tags}>
         <StopTags stops={stops} />
-        <HashTags tags={listCourseTags(course)} />
+        <HashTags tags={course.tags} />
       </div>
     </li>
   )

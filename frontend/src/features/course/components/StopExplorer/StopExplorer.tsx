@@ -1,38 +1,38 @@
 import { useState, type ReactNode } from 'react'
 import loaf from '../../../../assets/breads/loaf.svg'
 import ButtonLink from '../../../../shared/components/Button/ButtonLink'
-import MapView from '../../../../shared/components/MapView/MapView'
+import Icon from '../../../../shared/components/Icon/Icon'
 import StepNumber from '../../../../shared/components/StepNumber/StepNumber'
-import { toMapPoints } from '../../describe'
+import { describeMinutes, TRANSPORT_LABELS } from '../../describe'
+import { TRANSPORT_ICONS } from '../../transportIcons'
 import type { CourseStop } from '../../types'
+import RouteMap from '../RouteMap/RouteMap'
 import styles from './StopExplorer.module.css'
 
 interface StopExplorerProps {
   title: string
   stops: CourseStop[]
-  /** 다녀온 코스는 실선, 갈 코스는 점선으로 잇는다. */
-  route: 'solid' | 'dashed'
   /** 고른 빵집의 이름 아래에 보여줄 내용 */
   renderDetail: (stop: CourseStop) => ReactNode
 }
 
 /** 지도와 순서 카드. 어느 쪽에서 빵집을 골라도 아래에 그 빵집의 내용을 보여준다. */
-function StopExplorer({ title, stops, route, renderDetail }: StopExplorerProps) {
+function StopExplorer({ title, stops, renderDetail }: StopExplorerProps) {
   const [index, setIndex] = useState(0)
   const current = stops[index]
   if (!current) return null
 
+  const next = stops.at(index + 1)
+  const { transportToNext, travelMinutesToNext } = current
+
   return (
-    <>
-      <div className={styles.map}>
-        <MapView
-          label={`${title} 지도`}
-          points={toMapPoints(stops)}
-          route={route}
-          selectedId={current.bakeryId}
-          onSelect={(bakeryId) => setIndex(stops.findIndex((stop) => stop.bakeryId === bakeryId))}
-        />
-      </div>
+    <div className={styles.explorer}>
+      <RouteMap
+        label={`${title} 지도`}
+        stops={stops}
+        selectedId={current.bakeryId}
+        onSelect={(bakeryId) => setIndex(stops.findIndex((stop) => stop.bakeryId === bakeryId))}
+      />
 
       <section className={styles.panel} aria-label="방문 순서">
         <ol className={styles.steps}>
@@ -57,9 +57,15 @@ function StopExplorer({ title, stops, route, renderDetail }: StopExplorerProps) 
           <h2 className={styles.name}><StepNumber value={index + 1} />{current.name}</h2>
           {renderDetail(current)}
           <ButtonLink variant="soft" className={styles.link} to={`/bakery-detail/${current.bakeryId}`}>빵집 정보 보기</ButtonLink>
+          {next && transportToNext && travelMinutesToNext !== null && (
+            <p className={styles.next}>
+              <Icon src={TRANSPORT_ICONS[transportToNext]} />
+              다음 {next.name}까지 {TRANSPORT_LABELS[transportToNext]} {describeMinutes(travelMinutesToNext)}
+            </p>
+          )}
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

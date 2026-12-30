@@ -36,10 +36,12 @@ function NaverMap({
   const markersRef = useRef(new Map<string, naver.maps.Marker>())
   // points는 그릴 때마다 새 배열이라, 빵집과 순서가 정말 바뀌었는지 비교할 값을 만든다.
   const pointsKey = points.map((point) => point.id).join(',')
+  const routeKey = route?.map(({ path }) => `${path.length}:${path[Math.floor(path.length / 2)]?.latitude}`).join(',')
 
   const fitPoints = useEffectEvent((map: naver.maps.Map) => {
     if (points.length > 1) {
-      map.fitBounds(points.map(toLatLng), FIT_MARGIN)
+      const paths = route?.flatMap((leg) => leg.path) ?? []
+      map.fitBounds([...points, ...paths].map(toLatLng), FIT_MARGIN)
     } else {
       map.setCenter(points.length === 1 ? toLatLng(points[0]) : DAEJEON)
       map.setZoom(points.length === 1 ? PLACE_ZOOM : CITY_ZOOM)
@@ -169,27 +171,32 @@ function NaverMap({
     if (!map) return
     fitPoints(map)
     drawPins(map)
-  }, [pointsKey, fitKey])
+  }, [pointsKey, routeKey, fitKey])
 
   useEffect(() => {
     if (mapRef.current) drawPins(mapRef.current)
   }, [selectedId])
 
-  const readPath = useEffectEvent(() => points.map(toLatLng))
+  const listLegs = useEffectEvent(() => (route ?? []).map(({ path }, index) => ({
+    path: (path.length > 1 ? path : points.slice(index, index + 2)).map(toLatLng),
+    straight: path.length <= 1,
+  })))
 
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !route) return
-    const path = readPath()
+    if (!map || routeKey === undefined) return
+    const legs = listLegs()
     const lines = [
-      new naver.maps.Polyline({ map, path, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: 1 }),
-      new naver.maps.Polyline({
-        map, path, strokeColor: '#8c4d12', strokeWeight: 4, strokeOpacity: 1,
-        strokeStyle: route === 'dashed' ? 'shortdash' : 'solid',
-      }),
+      ...legs.map(({ path }) => new naver.maps.Polyline({
+        map, path, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: 1, strokeLineCap: 'round', strokeLineJoin: 'round',
+      })),
+      ...legs.map(({ path, straight }) => new naver.maps.Polyline({
+        map, path, strokeColor: '#8c4d12', strokeWeight: 4, strokeOpacity: 1, strokeLineCap: 'round', strokeLineJoin: 'round',
+        strokeStyle: straight ? 'shortdash' : 'solid',
+      })),
     ]
     return () => lines.forEach((line) => line.setMap(null))
-  }, [pointsKey, route])
+  }, [pointsKey, routeKey])
 
   return <div ref={elementRef} className={styles.map} role="group" aria-label={label} />
 }

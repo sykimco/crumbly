@@ -12,12 +12,12 @@ export function useVisitRecord(course: Course) {
 
   const publicBlocker = findPublicBlocker(visitedOn, stops)
   const record: VisitInput = {
-  visitedOn,
-  stops,
-  coverImageUrl,
-  isPublic: wantsPublic && publicBlocker === null,
-  isTipPublic: wantsTipPublic && publicBlocker === null,
-}
+    visitedOn,
+    stops,
+    coverImageUrl,
+    isPublic: wantsPublic && publicBlocker === null,
+    isTipPublic: wantsTipPublic && publicBlocker === null,
+  }
 
   return {
     record,

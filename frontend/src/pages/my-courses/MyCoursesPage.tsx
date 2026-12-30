@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import plusIcon from '../../assets/icons/plus.svg'
-import { getMyCourses, setPublic } from '../../features/course/api'
+import { deleteCourse, getMyCourses, setPublic } from '../../features/course/api'
+import type { Course } from '../../features/course/types'
 import ButtonLink from '../../shared/components/Button/ButtonLink'
+import ConfirmDialog from '../../shared/components/ConfirmDialog/ConfirmDialog'
 import EmptyState from '../../shared/components/EmptyState/EmptyState'
 import Icon from '../../shared/components/Icon/Icon'
 import PageHeader from '../../shared/components/PageHeader/PageHeader'
@@ -21,6 +23,8 @@ function MyCoursesPage() {
   const tab: Tab = params.get('tab') === 'visited' ? 'visited' : 'plan'
   const { data: courses, failed, setData } = useAsync(getMyCourses)
   const [saveFailed, setSaveFailed] = useState(false)
+  /** 지울지 묻고 있는 코스 */
+  const [deleting, setDeleting] = useState<Course | null>(null)
 
   if (!courses) return <PageStatus failed={failed} failedMessage="내 코스를 불러오지 못했어요." />
 
@@ -35,6 +39,12 @@ function MyCoursesPage() {
     } catch {
       setSaveFailed(true)
     }
+  }
+
+  async function handleDelete({ courseId }: Course) {
+    await deleteCourse(courseId)
+    setData(await getMyCourses())
+    setDeleting(null)
   }
 
   return (
@@ -58,7 +68,7 @@ function MyCoursesPage() {
       </div>
       {saveFailed && <p className="error-text" role="alert">공개 상태를 바꾸지 못했어요. 다시 시도해주세요.</p>}
 
-      {tab === 'plan' && <ul>{plans.map((course) => <PlanRow key={course.courseId} course={course} />)}</ul>}
+      {tab === 'plan' && <ul>{plans.map((course) => <PlanRow key={course.courseId} course={course} onDelete={() => setDeleting(course)} />)}</ul>}
       {tab === 'plan' && plans.length === 0 && (
         <EmptyState
           message="아직 갈 코스가 없어요. 마음에 드는 코스를 가져와보세요."
@@ -69,11 +79,26 @@ function MyCoursesPage() {
       {tab === 'visited' && (
         <ul>
           {visited.map((course) => (
-            <VisitedRow key={course.courseId} course={course} onPublicChange={(isPublic) => handlePublic(course.courseId, isPublic)} />
+            <VisitedRow
+              key={course.courseId}
+              course={course}
+              onPublicChange={(isPublic) => handlePublic(course.courseId, isPublic)}
+              onDelete={() => setDeleting(course)}
+            />
           ))}
         </ul>
       )}
       {tab === 'visited' && visited.length === 0 && <EmptyState message="다녀온 코스가 아직 없어요. 갈 코스에서 '다녀왔어요'를 눌러보세요." />}
+
+      {deleting && (
+        <ConfirmDialog
+          title={`'${deleting.title}' 코스를 지울까요?`}
+          message={deleting.visitedOn ? '다녀온 기록과 한 줄도 함께 지워지고, 되돌릴 수 없어요.' : '지우면 되돌릴 수 없어요.'}
+          confirmLabel="지우기"
+          onConfirm={() => handleDelete(deleting)}
+          onClose={() => setDeleting(null)}
+        />
+      )}
     </div>
   )
 }

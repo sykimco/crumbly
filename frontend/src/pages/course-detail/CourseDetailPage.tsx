@@ -37,7 +37,6 @@ function CourseDetailPage() {
         key={course.courseId}
         title={course.title}
         stops={course.stops}
-        route="solid"
         renderDetail={(stop) => <VisitNote stop={stop} />}
       />
       <CommentSection courseId={course.courseId} courseAuthorId={course.author.userId} />

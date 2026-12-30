@@ -12,13 +12,12 @@ import styles from './RecordForm.module.css'
 
 function RecordForm({ course }: { course: Course }) {
   const navigate = useNavigate()
-
   const {
     record, publicBlocker, canSave,
     setVisitedOn, setCoverImageUrl,
     setPublic, setTipPublic,
     updateStop, skipStop,
-} = useVisitRecord(course)
+  } = useVisitRecord(course)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 

@@ -108,6 +108,24 @@ PUBLIC_BAKERY_API_KEY=Decoding 인증키
 - 프랜차이즈도 DB에는 저장하지만 목록에서는 뺍니다. 공공데이터에 프랜차이즈 여부가 없어 `Franchise.java`의 이름 목록으로 구분하며, 빼고 싶은 브랜드는 거기에 추가합니다.
 - 결과는 백엔드 로그의 `빵집 동기화`로 확인합니다.
 
+## 예상 소요시간과 실제 길
+
+코스의 예상 시간은 외부 API 없이 `TravelTimeEstimator.java`가 좌표로 계산해 DB에 저장합니다. 속력, 우회계수, 빵집마다 머무는 시간은 이 파일에서만 고칩니다. 고친 값은 새로 저장하는 코스에만 쓰이므로, 이미 저장된 코스까지 맞추려면 `V10__recalculate_course_minutes.sql`처럼 새 마이그레이션을 추가합니다. 머무는 시간을 바꾸면 화면 안내 문구인 `describe.ts`의 `ESTIMATE_NOTE`도 함께 고칩니다.
+
+지도에 그리는 길은 [SK open API](https://openapi.sk.com)의 TMAP 경로안내에서 받습니다. 앱 키를 프로젝트 루트의 `.env`에 넣습니다.
+
+```text
+TMAP_APP_KEY=앱 키
+```
+
+- 도보와 자동차만 받습니다. 대중교통은 무료 한도가 하루 10건이라 직선으로 잇습니다.
+- 약관에 따라 24시간 넘게 쓸 수 없으므로 DB에 저장하지 않고 서버 메모리에 12시간만 둡니다.
+- 키가 없거나 요청에 실패하면 직선 점선으로 보이고, 다른 기능은 그대로 동작합니다.
+
+## 예시 코스
+
+Docker로 실행하면 예시 사용자 여섯 명과 공개 코스 여섯 개를 처음 한 번 넣습니다. 넣지 않으려면 `.env`에 `CRUMBLY_SAMPLE_DATA=false`를 적습니다. 배포 환경에서는 반드시 끕니다.
+
 ## 네이버 지도
 
 지도는 네이버 클라우드 플랫폼의 Maps(Dynamic Map)를 씁니다. Application의 Web 서비스 URL에 포트를 뺀 `http://localhost`를 등록하고, **Client ID**를 `frontend/.env`에 넣습니다. 값을 바꾸면 `npm run dev`를 다시 켭니다.

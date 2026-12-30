@@ -42,6 +42,13 @@
   font-weight: 600;
 }
 
+.basis {
+  margin-top: -14px;
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  text-align: center;
+}
+
 .introduction {
   max-width: 680px;
   font-size: 18px;

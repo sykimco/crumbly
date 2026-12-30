@@ -28,7 +28,7 @@ function TipCard({ tip }: { tip: BakeryTip }) {
         <Link to={`/user/${tip.author.userId}`} className={styles.author}>{tip.author.nickname}</Link>
         {' · '}{formatMonthDay(tip.visitedOn)}
       </div>
-      <MoreLink to={`/course/${tip.courseId}`}>{tip.courseTitle}</MoreLink>
+      {tip.courseId !== null && <MoreLink to={`/course/${tip.courseId}`}>{tip.courseTitle}</MoreLink>}
     </li>
   )
 }
