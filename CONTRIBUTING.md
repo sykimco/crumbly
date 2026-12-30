@@ -78,7 +78,24 @@ DB_MYSQL_PASSWORD=로컬_MySQL_비밀번호
 
 비밀번호, 토큰, API 키는 Git에 커밋하지 않습니다.
 
+## Google 로그인
+
+Google Cloud에서 OAuth 클라이언트 유형을 **웹 애플리케이션**으로 만들고, 승인된 리디렉션 URI에 `http://localhost:5173/login/oauth2/code/google`을 등록합니다. Google 동의 화면이 테스트 상태라면 로그인할 계정을 테스트 사용자에 추가합니다.
+
+프로젝트 루트에서 Google 로그인 프로필을 켜고 백엔드를 실행합니다.
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'google'
+$env:GOOGLE_CLIENT_ID = 'Google OAuth Client ID'
+$env:GOOGLE_CLIENT_SECRET = 'Google OAuth Client Secret'
+$env:CRUMBLY_DB_PASSWORD = '로컬 MySQL 비밀번호'
+docker compose up --build -d
+```
+
+다른 터미널에서 프런트엔드를 실행하고 `http://localhost:5173/login`을 엽니다. Vite가 OAuth 요청과 인증 API를 백엔드로 전달합니다. 배포 환경에서도 `/oauth2/authorization/`, `/login/oauth2/code/`, `/api/auth/`를 백엔드로 전달하고, `CRUMBLY_FRONTEND_URL` 및 Google 리디렉션 URI를 배포 주소에 맞춥니다.
+
 ## Frontend Directory Convention
+
 
 ```text
 src/

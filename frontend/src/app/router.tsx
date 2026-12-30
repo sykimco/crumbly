@@ -1,6 +1,5 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import HomePage from '../pages/home/HomePage'
-import SignUpPage from '../pages/auth/SignUpPage'
 import LoginPage from '../pages/auth/LoginPage'
 import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
@@ -26,7 +25,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/signup',
-                element: <SignUpPage/>
+                element: <Navigate to="/login" replace/>
             },
             {
                 path: '/login',

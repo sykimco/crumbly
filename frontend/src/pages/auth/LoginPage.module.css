@@ -4,39 +4,18 @@
   gap: 24px;
 }
 
-.loginForm {
-  gap: 20px;
-}
-
-.field {
-  gap: 8px;
-}
-
-.field input {
-  min-height: 48px;
-  padding: 0 16px;
-}
-
-.options {
-  gap: 16px;
-}
-
-.checkbox {
-  gap: 8px;
-}
-
 .loginButton {
   min-height: 48px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  color: #1f1f1f;
+  background: #fff;
+  text-decoration: none;
 }
 
 @media (max-width: 480px) {
   .loginContainer {
     max-width: 100%;
     padding: 24px 0;
-  }
-
-  .options {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
