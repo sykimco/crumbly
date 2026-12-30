@@ -1,5 +1,6 @@
 package com.crumbly.backend.bakery.entity;
 
+import com.crumbly.backend.bakery.client.PublicBakery;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -13,7 +14,11 @@ public class Bakery {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 50)
+    /** 공공데이터 관리번호. 예시 빵집처럼 직접 넣은 곳은 null이다. */
+    @Column(name = "public_data_id", unique = true, length = 50)
+    private String publicDataId;
+
+    @Column(nullable = false, length = 100)
     private String name;
 
     @Column(nullable = false, length = 255)
@@ -40,13 +45,49 @@ public class Bakery {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "created_at", nullable = false)
+    /** 폐업을 확인한 시각. 영업 중이면 null이다. */
+    @Column(name = "closed_at")
+    private LocalDateTime closedAt;
+
+    // 두 시각은 DB가 채운다.
+    @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
     protected Bakery() {
+    }
+
+    public Bakery(PublicBakery source) {
+        this.publicDataId = source.publicDataId();
+        update(source);
+    }
+
+    public void update(PublicBakery source) {
+        this.name = source.name();
+        this.address = source.address();
+        this.district = source.district();
+        this.phoneNumber = source.phoneNumber();
+        this.latitude = source.latitude();
+        this.longitude = source.longitude();
+    }
+
+    /** 이미 폐업한 곳이면 처음 확인한 시각을 그대로 둔다. */
+    public void close(LocalDateTime now) {
+        if (closedAt == null) closedAt = now;
+    }
+
+    public void reopen() {
+        closedAt = null;
+    }
+
+    public boolean isClosed() {
+        return closedAt != null;
+    }
+
+    public String getPublicDataId() {
+        return publicDataId;
     }
 
     public Long getId() {
