@@ -1,0 +1,25 @@
+.link {
+  display: block;
+}
+
+.cover {
+  height: 176px;
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 27px;
+}

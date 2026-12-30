@@ -1,32 +1,26 @@
 /*
- * 빵집 API에 아직 없는 빵 메뉴, 영업시간, 소개.
+ * 빵집 API에 아직 없는 빵 메뉴, 영업시간, 리뷰.
  * V7 마이그레이션의 예시 빵집 네 곳에만 값이 있다. 실제 빵집에 잘못 붙지 않도록 이름으로 찾는다.
  */
-import type { BakeryExtra } from './types'
+import type { SampleAuthorId } from '../../shared/samples/people'
+import type { BakeryExtra, BakeryReview } from './types'
 
 export const bakeryExtras: Record<string, BakeryExtra> = {
-  '크럼블 베이커리': {
-    introduction: '매일 다양한 종류의 빵을 선보이는 베이커리입니다.',
-    openingHours: '09:00-21:00',
-    closedOn: '월요일',
-    breads: [{ name: '소금빵', kind: 'saltBread' }, { name: '소보로', kind: 'soboro' }, { name: '식빵', kind: 'loaf' }],
-  },
-  '소소한 빵집': {
-    introduction: '소금빵과 다양한 디저트를 만나볼 수 있는 베이커리입니다.',
-    openingHours: '11:00-20:00',
-    closedOn: '화요일',
-    breads: [{ name: '소금빵', kind: 'saltBread' }, { name: '마들렌', kind: 'madeleine' }],
-  },
-  '빵긋 베이커리': {
-    introduction: '다양한 종류의 빵과 디저트를 판매하는 베이커리입니다.',
-    openingHours: '10:00-21:00',
-    closedOn: '없음',
-    breads: [{ name: '과일 크림빵', kind: 'creamBun' }, { name: '베이글', kind: 'bagel' }],
-  },
-  '오늘의 빵': {
-    introduction: '매일 즐길 수 있는 다양한 빵을 판매하는 베이커리입니다.',
-    openingHours: '08:00-20:00',
-    closedOn: '일요일',
-    breads: [{ name: '크루아상', kind: 'croissant' }, { name: '바게트', kind: 'baguette' }],
-  },
+  '크럼블 베이커리': { openingHours: '09:00-21:00', closedOn: '월요일', breads: ['소금빵', '소보로', '식빵'] },
+  '소소한 빵집': { openingHours: '11:00-20:00', closedOn: '화요일', breads: ['소금빵', '마들렌'] },
+  '빵긋 베이커리': { openingHours: '10:00-21:00', closedOn: '없음', breads: ['과일 크림빵', '베이글'] },
+  '오늘의 빵': { openingHours: '08:00-20:00', closedOn: '일요일', breads: ['크루아상', '바게트'] },
 }
+
+export type StoredReview = Omit<BakeryReview, 'author'> & { bakeryName: string; authorId: SampleAuthorId }
+
+export const sampleReviews: StoredReview[] = [
+  {
+    reviewId: 1, bakeryName: '크럼블 베이커리', authorId: 9003, rating: 5, kind: 'morning', traits: ['짭짤고소', '겉바속촉'],
+    text: '소금빵 바닥이 바삭하고 짭짤해요. 갓 나온 시간에 맞추면 줄 선 보람이 있어요.', writtenOn: '2026-12-27',
+  },
+  {
+    reviewId: 2, bakeryName: '크럼블 베이커리', authorId: 9004, rating: 4, kind: 'morning', traits: ['담백한', '짭짤고소', '샌드위치용'],
+    text: '식빵도 맛있어요. 앉을 자리는 없어서 포장만 가능했어요.', writtenOn: '2026-11-30',
+  },
+]

@@ -1,0 +1,16 @@
+.input {
+  display: flex;
+  align-items: center;
+  margin-left: -10px;
+}
+
+.on,
+.on:hover:not(:disabled),
+.on[aria-pressed='true'] {
+  color: var(--color-star);
+}
+
+.text {
+  margin-left: 8px;
+  color: var(--color-text-tertiary);
+}

@@ -1,0 +1,9 @@
+.error {
+  padding: 12px 20px;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}

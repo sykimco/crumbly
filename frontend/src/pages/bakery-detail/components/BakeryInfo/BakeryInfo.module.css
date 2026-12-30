@@ -1,25 +1,26 @@
 .info {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 14px 0 0;
-  padding: 22px 24px;
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-soft);
+  margin-top: 12px;
+  border-top: 1px solid var(--color-border-section);
+  font-size: 17px;
 }
 
 .row {
   display: flex;
-  gap: 16px;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
-.row dt {
-  flex: 0 0 56px;
-  color: var(--color-text-secondary);
+.icon {
+  color: var(--color-brand);
 }
 
-.row dd {
+.label {
+  flex: 0 0 70px;
+  color: var(--color-text-tertiary);
+}
+
+.value {
   min-width: 0;
-  margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }

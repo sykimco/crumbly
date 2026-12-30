@@ -1,0 +1,27 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface-wash);
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.count {
+  color: var(--color-brand);
+}

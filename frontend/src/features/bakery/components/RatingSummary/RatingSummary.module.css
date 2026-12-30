@@ -1,0 +1,19 @@
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.star {
+  display: inline-flex;
+  color: var(--color-star);
+}
