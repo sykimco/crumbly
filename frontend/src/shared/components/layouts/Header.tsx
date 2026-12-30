@@ -3,7 +3,7 @@ import styles from "./Header.module.css"
 import profileIcon from "../../../assets/icons/profile.png"
 import searchIcon from '../../../assets/icons/search.png'
 import PrimaryButton from "../PrimaryButton/PrimaryButton"
-import { useState } from "react"
+import { useSession } from "../../../features/auth/session"
 
 const menus = [
     { label: 'Home', path: '/'},
@@ -14,7 +14,8 @@ const menus = [
 function Header() {
     const navigate = useNavigate()
 
-    const [isLoggedIn] = useState(false)
+    const { profile } = useSession()
+    const isLoggedIn = profile !== null
 
     const handleMainAction = () => {
         navigate(isLoggedIn ? '/course/create' : "/login")
