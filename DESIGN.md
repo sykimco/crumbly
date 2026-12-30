@@ -23,7 +23,6 @@ colors:
   tile-sky: "#c4e4ee"
   tile-peach: "#ffd0c1"
   tile-sage: "#d6e8bd"
-  map-bg: "#efe4d2"
 typography:
   family: "'Gothic A1', 'Noto Sans KR', sans-serif"
   logo-family: "Fredoka, 'Gothic A1', sans-serif"
@@ -63,10 +62,9 @@ components:
   field-control: "min-height 48px; 0 16px padding; 14px radius"
   switch: "64px x 36px track; 44px touch area"
   course-cover: "236px high; 20px radius"
-  map-pin: "60px bread circle + 26px number; 54px without number on the bakery page, 72px when selected"
+  map-pin: "44px cream circle with a salt bread, 60px with a route-colored ring when selected; 44px brand-colored circle with a white number for course order or cluster count"
   modal: "460px max width; 32px radius; 190px bread header; rgba(46, 31, 23, .55) backdrop"
-  bakery-card: "170px high tile; 22px radius; 44px add button"
-  bread-filter: "84px tile; 26px radius; 3px dark border when selected"
+  bakery-row: "88px tile; 20px radius; 44px star and add buttons on the right"
 ---
 
 # Crumbly 디자인 규칙
@@ -123,7 +121,7 @@ Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골�
 - **브랜드 갈색**: `brand`는 로고와 링크 hover에 쓴다. 버튼 바탕으로 쓰지 않는다.
 - **주황**: `primary`는 기본 버튼 바탕이다. 그 위의 글자는 반드시 `on-primary`(진한 갈색)를 쓴다. 흰 글자는 대비가 2.1:1이라 쓰지 않는다.
 - **경로 색**: `route`는 방문 번호, 지도 선, 켜진 공개 스위치, 키보드 초점 테두리에 쓴다.
-- **파스텔 색면**: `tile-butter`, `tile-sky`, `tile-peach`, `tile-sage` 네 가지를 화면 위쪽 큰 영역과 썸네일의 바탕으로 쓴다. 분위기를 위한 색이며 지역이나 상태를 뜻하지 않는다. 같은 빵집은 화면이 달라도 같은 색과 같은 빵을 쓴다.
+- **파스텔 색면**: `tile-butter`, `tile-sky`, `tile-peach`, `tile-sage` 네 가지를 화면 위쪽 큰 영역과 썸네일의 바탕으로 쓴다. 분위기를 위한 색이며 지역이나 상태를 뜻하지 않는다. 메뉴를 알 수 없는 빵집 자리에는 모두 `tile-peach` 바탕의 식빵을 쓴다.
 - **경계**: 헤더 아래는 `border`, 홈 검색 칸 사이는 `border-field-divider`, 빈 카드의 점선은 `border-soft`, 보조 버튼은 `border-strong`을 쓴다.
 
 확인한 대비는 다음과 같다. 일반 크기 글자는 4.5:1 이상을 기준으로 한다.
@@ -165,9 +163,9 @@ Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골�
 
 헤더 메뉴는 "코스 둘러보기", "빵집 찾기", "내 코스"다. 로그인 전에는 "내 코스"를 숨기고 오른쪽에 "로그인"을 둔다. 로그인 후에는 오른쪽 프로필 동그라미 안에 마이페이지와 로그아웃을 둔다.
 
-빵집 찾기, 코스 상세, 코스 만들기는 목록을 왼쪽, 지도를 오른쪽에 둔다. 폭이 좁으면 지도가 목록 아래로 내려간다. 코스 카드는 최소 330px 너비로 채우며 넓은 화면에서 세 열이 된다.
+빵집 찾기, 코스 상세, 코스 만들기는 목록을 왼쪽, 지도를 오른쪽에 둔다. 폭이 좁으면 지도가 목록 아래로 내려가고, 빵집 찾기만 지도가 위에 온다. 코스 카드는 최소 330px 너비로 채우며 넓은 화면에서 세 열이 된다.
 
-그림자는 옮기거나 입력할 수 있는 카드(`card`), 홈 검색과 떠 있는 메뉴(`search`), 지도 핀(`pin`), 모달(`modal`), 빵집 찾기의 담은 빵집 막대에만 쓴다. 코스 카드와 갈 코스 묶음에는 그림자가 없다.
+그림자는 옮기거나 입력할 수 있는 카드(`card`), 홈 검색과 떠 있는 메뉴(`search`), 지도 핀(`pin`), 모달(`modal`), 빵집 이름표에만 쓴다. 코스 카드와 갈 코스 묶음에는 그림자가 없다.
 
 ### 권장 규칙
 
@@ -203,13 +201,19 @@ Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골�
 
 ### Stop list and map
 
-빵집 썸네일의 왼쪽 위에 방문 번호를 겹쳐 놓고, 코스 상세에서는 빵집 사이를 점선으로 잇는다. 지도 핀은 빵 그림 원과 번호로 만든다. 다녀온 코스의 경로는 실선, 계획 코스의 경로는 점선이다. 지금 지도는 그림이고 위치를 대략적으로 보여준다. 지도 API를 붙일 때 `MapView` 안쪽만 바꾼다.
+빵집 썸네일의 왼쪽 위에 방문 번호를 겹쳐 놓고, 코스 상세에서는 빵집 사이를 점선으로 잇는다. 지도 핀은 소금빵이 든 동그라미로 통일한다. 순서가 있는 코스에서는 소금빵 대신 번호를 적는다. 다녀온 코스의 경로는 실선, 계획 코스의 경로는 점선이다. 지도는 네이버 지도이고 모든 화면이 `shared/components/MapView`를 쓴다.
 
 순서는 끌어서 바꿀 수 있고, 같은 일을 하는 위아래 버튼을 항상 함께 둔다.
 
 ### Bakery finder
 
-빵 종류는 그림 버튼으로, 동네는 글자 버튼으로 고른다. 목록의 빵집에 마우스를 올리거나 지도 핀을 누르면 두 곳에서 같은 빵집이 `route` 색 테두리로 강조되고, 지도 아래에 최근 팁이 나온다. `+`로 담은 빵집은 화면 아래 막대에 모이고, 거기서 코스 만들기로 이어진다. 담은 상태는 색과 함께 체크 모양으로도 보여준다.
+왼쪽 460px에는 검색, 동네 버튼, 빵집 목록을 두고 오른쪽은 지도로 꽉 채운다. 페이지는 스크롤하지 않고 목록만 스크롤한다. 960px보다 좁으면 지도가 위로 올라가고 페이지 전체가 스크롤된다.
+
+목록 한 줄에는 이름, 별점 평균과 리뷰 수, 주소, 다녀온 사람의 한 줄을 적는다. 리뷰가 없으면 0점으로 보이지 않게 "별점 없음"이라고 적는다. 별을 누르면 찜한 가게가 되고 마이페이지에 모인다. `+`로 담은 빵집은 목록 아래 막대에 모이고, 거기서 코스 만들기로 이어진다. 찜과 담기는 색과 함께 채운 별, 체크 모양으로도 상태를 보여준다.
+
+목록의 빵집에 마우스를 올리거나 지도 핀을 누르면 그 빵집의 줄 배경과 핀 테두리가 함께 강조된다. 가까운 핀은 개수가 적힌 갈색 동그라미 하나로 묶고, 누르면 확대한다. 지도를 옮기면 목록도 지금 보이는 지역의 빵집으로 바뀌고 "지도 안에 12곳"처럼 적는다. 지도에서 누른 빵집은 목록 맨 앞에 보여준다.
+
+공공데이터에는 메뉴가 없으므로 빵 종류로 거르는 기능은 두지 않는다.
 
 ### Course editor
 
@@ -276,7 +280,7 @@ Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골�
 ### Do
 
 - 새 화면에서는 기존 CSS 변수와 `frontend/src/shared/components/`의 컴포넌트를 먼저 확인한다.
-- 목록과 지도에서 같은 빵집은 같은 번호, 같은 빵, 같은 색으로 보여준다.
+- 목록과 지도에서 같은 빵집은 같은 번호로 보여준다.
 - 데스크톱과 720px 이하에서 내용의 넘침과 버튼 크기를 확인한다.
 - 샘플 데이터와 실제 데이터를 구분한다.
 

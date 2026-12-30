@@ -105,7 +105,18 @@ PUBLIC_BAKERY_API_KEY=Decoding 인증키
 - 받아 둔 빵집이 없으면 백엔드가 켜질 때 바로 받고, 그다음부터 매일 04:30(한국 시간)에 갱신합니다.
 - 키가 없으면 빵집을 받지 않고 예시 빵집만으로 동작합니다.
 - 목록에서 사라진 빵집은 지우지 않고 `closed_at`에 폐업을 확인한 시각을 적습니다. 코스와 리뷰가 빵집을 참조하기 때문입니다.
+- 프랜차이즈도 DB에는 저장하지만 목록에서는 뺍니다. 공공데이터에 프랜차이즈 여부가 없어 `Franchise.java`의 이름 목록으로 구분하며, 빼고 싶은 브랜드는 거기에 추가합니다.
 - 결과는 백엔드 로그의 `빵집 동기화`로 확인합니다.
+
+## 네이버 지도
+
+지도는 네이버 클라우드 플랫폼의 Maps(Dynamic Map)를 씁니다. Application의 Web 서비스 URL에 포트를 뺀 `http://localhost`를 등록하고, **Client ID**를 `frontend/.env`에 넣습니다. 값을 바꾸면 `npm run dev`를 다시 켭니다.
+
+```text
+VITE_NAVER_MAP_KEY=Client ID
+```
+
+`VITE_`로 시작하는 값은 브라우저에 공개되므로 Client Secret은 넣지 않습니다. 키가 없거나 등록한 주소와 다르면 지도 자리에 안내 문구가 나오고, 다른 기능은 그대로 동작합니다.
 
 ## Frontend Directory Convention
 
