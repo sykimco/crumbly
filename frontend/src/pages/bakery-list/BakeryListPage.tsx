@@ -20,6 +20,9 @@ import BreadFilter from './components/BreadFilter/BreadFilter'
 import PickedBar from './components/PickedBar/PickedBar'
 import styles from './BakeryListPage.module.css'
 
+/** 목록과 지도에 한 번에 보여줄 빵집 수 */
+const PAGE_SIZE = 24
+
 function BakeryListPage() {
   const navigate = useNavigate()
   const requireLogin = useRequireLogin()
@@ -28,22 +31,32 @@ function BakeryListPage() {
   const [keyword, setKeyword] = useState('')
   const [bread, setBread] = useState<BreadName | null>(null)
   const [district, setDistrict] = useState<string | null>(null)
+  const [limit, setLimit] = useState(PAGE_SIZE)
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [pickedIds, setPickedIds] = useState<number[]>([])
 
   if (!bakeries) return <PageStatus failed={failed} failedMessage="빵집 목록을 불러오지 못했어요." />
 
-  const visible = filterBakeries(bakeries, { keyword, district, bread })
+  const matched = filterBakeries(bakeries, { keyword, district, bread })
+  const visible = matched.slice(0, limit)
   const selected = visible.find((bakery) => bakery.bakeryId === selectedId) ?? visible[0]
 
   function togglePick(bakeryId: number) {
     setPickedIds((ids) => ids.includes(bakeryId) ? ids.filter((id) => id !== bakeryId) : [...ids, bakeryId])
   }
 
+  /** 조건을 바꾸면 목록을 처음부터 다시 보여준다. */
+  function changeFilter(change: () => void) {
+    change()
+    setLimit(PAGE_SIZE)
+  }
+
   function resetFilter() {
-    setKeyword('')
-    setBread(null)
-    setDistrict(null)
+    changeFilter(() => {
+      setKeyword('')
+      setBread(null)
+      setDistrict(null)
+    })
   }
 
   function handleCreate() {
@@ -59,19 +72,19 @@ function BakeryListPage() {
             label="빵집 이름, 빵, 동네로 찾기"
             placeholder="빵집, 빵, 동네 이름으로 찾기"
             value={keyword}
-            onChange={setKeyword}
+            onChange={(value) => changeFilter(() => setKeyword(value))}
           />
         </div>
       </div>
 
-      <BreadFilter selected={bread} onSelect={setBread} />
+      <BreadFilter selected={bread} onSelect={(value) => changeFilter(() => setBread(value))} />
 
       <div className={styles.districts} role="group" aria-label="동네">
-        <Chip selected={district === null} onClick={() => setDistrict(null)}>대전 전체</Chip>
+        <Chip selected={district === null} onClick={() => changeFilter(() => setDistrict(null))}>대전 전체</Chip>
         {DISTRICTS.map((name) => (
-          <Chip key={name} selected={district === name} onClick={() => setDistrict(name)}>{name}</Chip>
+          <Chip key={name} selected={district === name} onClick={() => changeFilter(() => setDistrict(name))}>{name}</Chip>
         ))}
-        <span className={styles.count} role="status">{visible.length}곳</span>
+        <span className={styles.count} role="status">{matched.length}곳</span>
       </div>
 
       {visible.length === 0 ? (
@@ -81,17 +94,24 @@ function BakeryListPage() {
         />
       ) : (
         <div className={styles.columns}>
-          <div className={styles.list}>
-            {visible.map((bakery) => (
-              <BakeryCard
-                key={bakery.bakeryId}
-                bakery={bakery}
-                picked={pickedIds.includes(bakery.bakeryId)}
-                highlighted={bakery === selected}
-                onTogglePick={() => togglePick(bakery.bakeryId)}
-                onHighlight={() => setSelectedId(bakery.bakeryId)}
-              />
-            ))}
+          <div>
+            <div className={styles.list}>
+              {visible.map((bakery) => (
+                <BakeryCard
+                  key={bakery.bakeryId}
+                  bakery={bakery}
+                  picked={pickedIds.includes(bakery.bakeryId)}
+                  highlighted={bakery === selected}
+                  onTogglePick={() => togglePick(bakery.bakeryId)}
+                  onHighlight={() => setSelectedId(bakery.bakeryId)}
+                />
+              ))}
+            </div>
+            {visible.length < matched.length && (
+              <Button variant="secondary" className={styles.more} onClick={() => setLimit(limit + PAGE_SIZE)}>
+                빵집 더 보기
+              </Button>
+            )}
           </div>
           <div className={styles.side}>
             <MapView

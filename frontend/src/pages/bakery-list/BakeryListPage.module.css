@@ -39,6 +39,11 @@
   gap: 32px 24px;
 }
 
+.more {
+  width: 100%;
+  margin-top: 32px;
+}
+
 .side {
   position: sticky;
   top: 24px;

@@ -94,6 +94,19 @@ docker compose up --build -d
 
 다른 터미널에서 프런트엔드를 실행하고 `http://localhost:5173/login`을 엽니다. Vite가 OAuth 요청과 `/api` 요청을 백엔드로 전달합니다. 배포 환경에서도 `/oauth2/authorization/`, `/login/oauth2/code/`, `/api/`를 백엔드로 전달하고, `CRUMBLY_FRONTEND_URL` 및 Google 리디렉션 URI를 배포 주소에 맞춥니다.
 
+## 대전 빵집 데이터
+
+빵집은 공공데이터포털의 [행정안전부_식품_제과점영업 조회서비스](https://www.data.go.kr/data/15155252/openapi.do)에서 받아 DB에 저장합니다. 활용신청 후 **Decoding 인증키**를 프로젝트 루트의 `.env`에 넣습니다.
+
+```text
+PUBLIC_BAKERY_API_KEY=Decoding 인증키
+```
+
+- 받아 둔 빵집이 없으면 백엔드가 켜질 때 바로 받고, 그다음부터 매일 04:30(한국 시간)에 갱신합니다.
+- 키가 없으면 빵집을 받지 않고 예시 빵집만으로 동작합니다.
+- 목록에서 사라진 빵집은 지우지 않고 `closed_at`에 폐업을 확인한 시각을 적습니다. 코스와 리뷰가 빵집을 참조하기 때문입니다.
+- 결과는 백엔드 로그의 `빵집 동기화`로 확인합니다.
+
 ## Frontend Directory Convention
 
 

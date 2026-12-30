@@ -2,6 +2,8 @@ package com.crumbly.backend.bakery.dto;
 
 import com.crumbly.backend.bakery.entity.Bakery;
 
+import java.math.BigDecimal;
+
 public class BakeryDetailResponse {
 
     private Long bakeryId;
@@ -9,6 +11,10 @@ public class BakeryDetailResponse {
     private String imageUrl;
     private String phoneNumber;
     private String address;
+    private String district;
+    private BigDecimal latitude;
+    private BigDecimal longitude;
+    private boolean closed;
 
     public BakeryDetailResponse(Bakery bakery) {
         this.bakeryId = bakery.getId();
@@ -16,6 +22,10 @@ public class BakeryDetailResponse {
         this.imageUrl = bakery.getImageUrl();
         this.phoneNumber = bakery.getPhoneNumber();
         this.address = bakery.getAddress();
+        this.district = bakery.getDistrict();
+        this.latitude = bakery.getLatitude();
+        this.longitude = bakery.getLongitude();
+        this.closed = bakery.isClosed();
     }
 
     public Long getBakeryId() {
@@ -36,5 +46,22 @@ public class BakeryDetailResponse {
 
     public String getAddress() {
         return address;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public BigDecimal getLatitude() {
+        return latitude;
+    }
+
+    public BigDecimal getLongitude() {
+        return longitude;
+    }
+
+    /** 폐업한 빵집이면 true */
+    public boolean isClosed() {
+        return closed;
     }
 }

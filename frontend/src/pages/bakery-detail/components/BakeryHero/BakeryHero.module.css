@@ -34,6 +34,13 @@
   margin-top: 24px;
 }
 
+.closed {
+  margin-top: 24px;
+  color: var(--color-accent-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
 .picture {
   display: flex;
   flex: 1 1 300px;
