@@ -160,9 +160,9 @@ components:
 | 보여주기 | `Cover`(사진 또는 식빵), `Avatar`, `Tag`, `HashTags`, `StepNumber`, `ViewLikeCount`, `ResultCount` |
 | 글 쓰고 보기 | `Composer`, `PostItem` (댓글과 리뷰) |
 | 상태 | `EmptyState`, `PageStatus` |
-| 지도, 창 | `MapView`, `Modal` |
+| 지도, 창 | `MapView`, `Modal`, `ConfirmDialog` |
 
-코스와 빵집 모양은 `features/`에 있다. 코스 묶음은 `CourseGrid`, 사진이 왼쪽인 줄은 `CourseRow`, 지도와 순서 카드는 `StopExplorer`, 한 줄은 `TipGrid`, 빵집은 `BakeryRow`와 `BakeryCard`, 사람은 `ProfileHero`와 `PersonRow`를 쓴다.
+코스와 빵집 모양은 `features/`에 있다. 코스 묶음은 `CourseGrid`, 실제 길을 그린 지도는 `RouteMap`, 사진이 왼쪽인 줄은 `CourseRow`, 지도와 순서 카드는 `StopExplorer`, 한 줄은 `TipGrid`, 빵집은 `BakeryRow`와 `BakeryCard`, 사람은 `ProfileHero`와 `PersonRow`를 쓴다.
 
 ### 버튼
 
@@ -192,8 +192,11 @@ components:
 ### 코스
 
 - 대표 사진이 없으면 모든 코스에 크림색 바탕의 같은 식빵을 쓴다.
-- 코스 상세에서 지도 핀이나 순서 카드를 누르면 아래에 그 빵집의 기록이 나온다. 다녀온 코스의 선은 실선, 갈 코스는 점선이다.
+- 코스 상세에서 지도 핀이나 순서 카드를 누르면 아래에 그 빵집의 기록이 나온다. 선은 실제 길을 따라 실선으로 그린다. 길을 받지 못했거나 대중교통인 구간만 직선 점선으로 잇고, 실제 길과 다르다고 아래에 적는다.
 - 여러 동네를 지나는 코스는 동네별 화면에서 지나는 동네마다 보여준다.
+- 시간은 `describeMinutes`로 "약 1시간 5분"처럼 5분 단위로 올려서 적는다. 총 소요시간을 크게 보여주는 화면에는 무엇을 더한 시간인지(`ESTIMATE_NOTE`) 함께 적는다.
+- 이동수단은 코스의 대표 하나를 고르고, 필요한 구간만 따로 바꾼다. 대표를 바꾸면 따로 바꾸지 않은 구간만 따라간다.
+- 코스를 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
 - 갈 코스는 나만 볼 수 있다. 다녀온 날이 있고 빵집이 두 곳 이상이어야 공개할 수 있으며, 안 될 때는 이유를 적는다.
 
 ### 빵집
