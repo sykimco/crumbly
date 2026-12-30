@@ -1,0 +1,15 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-soft);
+  text-align: center;
+}
+
+.message {
+  font-size: 18px;
+  font-weight: 600;
+}

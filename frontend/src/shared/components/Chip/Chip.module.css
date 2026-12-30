@@ -1,0 +1,13 @@
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-soft);
+  font-weight: 700;
+}
+
+.selected {
+  color: var(--color-surface);
+  background-color: var(--color-text-primary);
+}

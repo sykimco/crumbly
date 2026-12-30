@@ -1,0 +1,6 @@
+.status {
+  padding: 80px 24px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-align: center;
+}
