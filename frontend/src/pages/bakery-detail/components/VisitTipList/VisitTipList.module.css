@@ -1,0 +1,39 @@
+.empty {
+  margin-top: 16px;
+  color: var(--color-text-secondary);
+}
+
+.tip {
+  display: flex;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.content {
+  min-width: 0;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.when strong {
+  color: var(--color-accent-text);
+}
+
+.author {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

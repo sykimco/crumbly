@@ -1,0 +1,33 @@
+.bar {
+  position: sticky;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  width: min(720px, 100%);
+  margin: 40px auto 0;
+  padding: 12px 12px 12px 20px;
+  border-radius: 38px;
+  color: var(--color-surface);
+  background-color: var(--color-text-primary);
+  box-shadow: var(--shadow-float);
+}
+
+.tiles {
+  display: flex;
+  gap: 6px;
+  color: var(--color-text-primary);
+}
+
+.count {
+  flex: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .tiles {
+    display: none;
+  }
+}
