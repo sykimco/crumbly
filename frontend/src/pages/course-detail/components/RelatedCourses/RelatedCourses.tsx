@@ -8,7 +8,7 @@ import styles from './RelatedCourses.module.css'
 const MAX_COUNT = 3
 
 function RelatedCourses({ course }: { course: Course }) {
-  const { data: courses } = useAsync(getPublicCourses)
+  const { data: courses } = useAsync((signal) => getPublicCourses({}, signal))
   const bakeryIds = new Set(course.stops.map((stop) => stop.bakeryId))
   const related = (courses ?? [])
     .filter((other) => other.courseId !== course.courseId && other.stops.some((stop) => bakeryIds.has(stop.bakeryId)))

@@ -1,11 +1,23 @@
 import { http } from '../../shared/api/http'
 import type {
-  BakeryTip, Course, Estimate, PlanInput, PlanStop, Transport, VisitInput,
+  BakeryTip, Course, CourseCounts, CourseFilter, Estimate, PlanInput, PlanStop, Transport, VisitInput,
 } from './types'
 
-export async function getPublicCourses(): Promise<Course[]> {
-  const { data } = await http.get<Course[]>('/api/courses')
+/** 공개한 코스를 최근에 다녀온 순서로 준다. 조건을 주면 서버가 맞는 것만 돌려준다. */
+export async function getPublicCourses(filter: CourseFilter = {}, signal?: AbortSignal): Promise<Course[]> {
+  const { data } = await http.get<Course[]>('/api/courses', { params: filter, signal })
   return data.map(toCourse)
+}
+
+/** 좋아요를 많이 받은 순서로 열 개까지 준다. */
+export async function getPopularCourses(signal?: AbortSignal): Promise<Course[]> {
+  const { data } = await http.get<Course[]>('/api/courses/popular', { signal })
+  return data.map(toCourse)
+}
+
+export async function getCourseCounts(signal?: AbortSignal): Promise<CourseCounts> {
+  const { data } = await http.get<CourseCounts>('/api/courses/counts', { signal })
+  return data
 }
 
 export async function getPublicCoursesOf(userId: number): Promise<Course[]> {

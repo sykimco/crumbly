@@ -1,6 +1,7 @@
 package com.crumbly.backend.course.controller;
 
 import com.crumbly.backend.auth.GoogleAccountService;
+import com.crumbly.backend.course.dto.CourseCountsResponse;
 import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.EstimateRequest;
 import com.crumbly.backend.course.dto.EstimateResponse;
@@ -8,6 +9,7 @@ import com.crumbly.backend.course.dto.PlanRequest;
 import com.crumbly.backend.course.dto.PublicRequest;
 import com.crumbly.backend.course.dto.TipResponse;
 import com.crumbly.backend.course.dto.VisitRequest;
+import com.crumbly.backend.course.entity.Transport;
 import com.crumbly.backend.course.service.CourseReader;
 import com.crumbly.backend.course.service.CourseService;
 import jakarta.validation.Valid;
@@ -41,9 +43,25 @@ public class CourseController {
         this.accounts = accounts;
     }
 
+    /** 공개한 코스. district(예: 중구)와 transport(예: WALK)를 주면 맞는 것만 돌려준다. */
     @GetMapping
-    public List<CourseResponse> getPublicCourses(@AuthenticationPrincipal OidcUser user) {
-        return reader.getPublicCourses(viewerId(user));
+    public List<CourseResponse> getPublicCourses(
+            @AuthenticationPrincipal OidcUser user,
+            @RequestParam(required = false) String district, @RequestParam(required = false) Transport transport
+    ) {
+        return reader.getPublicCourses(district, transport, viewerId(user));
+    }
+
+    /** 좋아요를 많이 받은 공개 코스 10개 */
+    @GetMapping("/popular")
+    public List<CourseResponse> getPopularCourses(@AuthenticationPrincipal OidcUser user) {
+        return reader.getPopularCourses(viewerId(user));
+    }
+
+    /** 동네와 이동수단마다 공개 코스가 몇 개인지 */
+    @GetMapping("/counts")
+    public CourseCountsResponse getCounts() {
+        return reader.getCounts();
     }
 
     @GetMapping("/my")
