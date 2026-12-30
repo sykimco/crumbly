@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router'
 import { useRequireLogin } from '../../features/auth/loginPrompt'
+import { useSession } from '../../features/auth/session'
 import { getPublicCourse, setLiked } from '../../features/course/api'
 import StopExplorer from '../../features/course/components/StopExplorer/StopExplorer'
 import BackLink from '../../shared/components/BackLink/BackLink'
@@ -16,6 +17,7 @@ function CourseDetailPage() {
   const { courseId = '' } = useParams()
   const navigate = useNavigate()
   const requireLogin = useRequireLogin()
+  const { profile } = useSession()
   const { data: course, failed, setData } = useAsync(() => getPublicCourse(Number(courseId)), courseId)
 
   if (!course) return <PageStatus failed={failed} failedMessage="코스를 찾을 수 없어요." />
@@ -31,7 +33,12 @@ function CourseDetailPage() {
   return (
     <div className={`container ${styles.page}`}>
       <BackLink to="/course/explore">코스</BackLink>
-      <CourseHeader course={course} onLike={handleLike} onTake={handleTake} />
+      <CourseHeader
+        course={course}
+        mine={course.author.userId === profile?.id}
+        onLike={handleLike}
+        onTake={handleTake}
+      />
       <CourseFacts course={course} />
       <StopExplorer
         key={course.courseId}

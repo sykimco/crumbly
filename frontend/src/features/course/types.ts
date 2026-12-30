@@ -43,6 +43,8 @@ export interface Course extends CourseContent {
   viewCount: number
   likeCount: number
   liked: boolean
+  /** 이 코스를 가져간 사람 수 */
+  takenCount: number
   /** 다른 사람의 코스를 가져왔을 때의 원본 */
   source: { courseId: number; title: string; authorNickname: string } | null
 }

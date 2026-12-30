@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useBag } from '../../../../features/bakery/bag'
 import type { BakerySummary } from '../../../../features/bakery/types'
 import { createPlan, updatePlan } from '../../../../features/course/api'
+import CourseSource from '../../../../features/course/components/CourseSource/CourseSource'
 import { TRANSPORT_OPTIONS } from '../../../../features/course/describe'
 import ChoiceGrid from '../../../../shared/components/ChoiceGrid/ChoiceGrid'
 import Field from '../../../../shared/components/Field/Field'
@@ -61,12 +62,7 @@ function CourseEditor({ bakeries, initial, planId, fromBag }: CourseEditorProps)
       <PageHeader
         eyebrow="내 코스"
         title={planId === null ? '코스 만들기' : '코스 바꾸기'}
-        description={draft.source ? (
-          <>
-            {draft.source.authorNickname} 님의{' '}
-            <Link className={styles.source} to={`/course/${draft.source.courseId}`}>{draft.source.title}</Link>에서 가져왔어요.
-          </>
-        ) : '가고 싶은 빵집을 담고 순서를 정하면 끝이에요.'}
+        description={draft.source ? <CourseSource source={draft.source} /> : '가고 싶은 빵집을 담고 순서를 정하면 끝이에요.'}
       />
       <div className={styles.columns}>
         <div className={styles.fields}>
