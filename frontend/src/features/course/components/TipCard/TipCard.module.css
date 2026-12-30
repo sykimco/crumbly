@@ -1,0 +1,77 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 28px 20px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 0 0 4px 4px;
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.noWait {
+  background-color: var(--color-no-wait);
+}
+
+.bakery {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.picture {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+}
+
+.name,
+.district {
+  display: block;
+}
+
+.name {
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.bakery:hover .name {
+  color: var(--color-brand);
+}
+
+.district,
+.from {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.text {
+  margin: 18px 0 20px;
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.from {
+  margin-top: auto;
+}
+
+.author {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

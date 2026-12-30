@@ -1,18 +1,16 @@
-.section {
-  margin-top: 52px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.stops {
-  margin-top: 28px;
+.introduction {
+  margin-top: 20px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
-.hours {
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.from {
-  color: var(--color-text-secondary);
-  font-size: 15px;
+.tags {
+  margin-top: 14px;
 }

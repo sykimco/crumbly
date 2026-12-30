@@ -1,0 +1,12 @@
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 8px;
+}
+
+.label {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
