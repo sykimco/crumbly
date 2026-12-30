@@ -1,0 +1,12 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.filled {
+  gap: 8px;
+}
+
+.quiet {
+  gap: 0 4px;
+}

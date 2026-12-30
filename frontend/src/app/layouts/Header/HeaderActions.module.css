@@ -1,0 +1,53 @@
+.actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.icon:hover,
+.active {
+  color: var(--color-brand);
+}
+
+.bag,
+.bag:hover {
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+}
+
+.count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--color-surface);
+  border-radius: 11px;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .actions {
+    gap: 2px;
+  }
+}

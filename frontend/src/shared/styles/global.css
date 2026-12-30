@@ -16,9 +16,10 @@ body {
   min-width: 320px;
   color: var(--color-text-primary);
   background-color: var(--color-background);
-  font-family: 'Gothic A1', 'Noto Sans KR', sans-serif;
+  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
   word-break: keep-all;
 }
 
@@ -31,7 +32,9 @@ h2,
 h3,
 p,
 ul,
-ol {
+ol,
+dl,
+dd {
   margin: 0;
 }
 
@@ -56,6 +59,7 @@ select,
 textarea {
   color: inherit;
   font: inherit;
+  letter-spacing: inherit;
 }
 
 button,
@@ -67,7 +71,12 @@ button:disabled {
   cursor: default;
 }
 
+::placeholder {
+  color: var(--color-text-tertiary);
+  opacity: 1;
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-route);
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }

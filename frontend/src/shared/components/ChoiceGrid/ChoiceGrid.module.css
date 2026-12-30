@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(140px, 30%), 1fr));
+  gap: 10px;
+}
+
+.choice {
+  min-height: 54px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-option);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.choice[aria-pressed='true'] {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  background-color: var(--color-surface-wash);
+}
+
+.choice:disabled {
+  opacity: 0.4;
+}

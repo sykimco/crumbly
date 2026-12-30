@@ -27,17 +27,16 @@ export interface MapViewProps {
   onBoundsChange?: (bounds: MapBounds) => void
   /** 값이 바뀌면 모든 점이 보이도록 지도를 다시 맞춘다. */
   fitKey?: number
-  /** 정해진 비율 대신 부모 크기를 꽉 채운다. */
-  fill?: boolean
 }
 
+/** 부모의 크기를 꽉 채운다. 높이는 지도를 놓는 자리에서 정한다. */
 function MapView(props: MapViewProps) {
   const status = useNaverMaps()
 
   if (status === 'ready') return <NaverMap {...props} />
 
   return (
-    <div className={`${styles.map} ${props.fill ? styles.fill : ''} ${styles.message}`} role="status">
+    <div className={`${styles.map} ${styles.message}`} role="status">
       {status === 'loading'
         ? '지도를 불러오고 있어요.'
         : '지도를 불러오지 못했어요. 다른 내용은 그대로 볼 수 있어요.'}

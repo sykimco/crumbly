@@ -1,118 +1,109 @@
 .header {
-  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 12;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-header);
 }
 
-.inner {
+.bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 32px;
-  width: min(1200px, calc(100% - 48px));
-  min-height: calc(var(--header-height) - 1px);
+  gap: 0 32px;
+  max-width: 1280px;
+  min-height: var(--header-height);
   margin-inline: auto;
+  padding-inline: 40px;
 }
 
 .brand {
   color: var(--color-brand);
-  font-family: Fredoka, 'Gothic A1', sans-serif;
-  font-size: 28px;
+  font-family: Fredoka, 'Pretendard Variable', sans-serif;
+  font-size: 31px;
   font-weight: 600;
 }
 
 .navigation {
   display: flex;
   flex: 1;
-  gap: 26px;
+  justify-content: center;
+  gap: 0 28px;
 }
 
 .menu {
-  padding: 10px 0;
-  color: var(--color-text-secondary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--header-height);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.menu:hover {
+.menu:hover,
+.menu[aria-expanded='true'],
+.active {
   color: var(--color-brand);
 }
 
-.active {
-  color: var(--color-text-primary);
-  font-weight: 800;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.login {
-  min-height: 48px;
-  padding: 0 12px;
-  border: 0;
-  background: transparent;
-  font-weight: 700;
-}
-
-.profile {
-  position: relative;
-}
-
-.profileButton {
-  border-radius: 50%;
-  cursor: pointer;
-  list-style: none;
-  line-height: 0;
-}
-
-.profileButton::-webkit-details-marker {
-  display: none;
-}
-
-.dropdown {
+.active::after {
   position: absolute;
-  top: 56px;
   right: 0;
-  z-index: 5;
-  width: 180px;
-  padding: 8px;
-  border-radius: var(--radius-cover);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-float);
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-brand);
+  content: '';
 }
 
-.dropdownItem {
+.arrow {
   display: flex;
-  align-items: center;
+}
+
+.menu[aria-expanded='true'] .arrow {
+  transform: rotate(180deg);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
   width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
   border: 0;
-  border-radius: var(--radius-field);
-  background: transparent;
-  font-weight: 600;
+  background-color: var(--color-backdrop);
 }
 
-.dropdownItem:hover {
-  background-color: var(--color-surface-soft);
-}
-
-.error {
-  padding: 4px 14px 8px;
-  color: var(--color-accent-text);
-  font-size: 14px;
-}
-
-@media (max-width: 720px) {
-  .inner {
-    justify-content: space-between;
-    padding-block: 10px;
+@media (max-width: 900px) {
+  .bar {
+    gap: 0 12px;
+    padding-inline: 24px;
   }
 
   .navigation {
-    flex: 1 0 100%;
+    gap: 0 12px;
+  }
+}
+
+/* 좁은 화면에서는 메뉴를 둘째 줄로 내리고 양 끝을 맞춘다. */
+@media (max-width: 640px) {
+  .bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 20px 0;
+  }
+
+  .navigation {
+    flex-basis: 100%;
     order: 1;
-    gap: 22px;
+    justify-content: space-between;
+    margin: 4px -10px 0;
+  }
+
+  .menu {
+    height: 52px;
+    font-size: 18px;
   }
 }

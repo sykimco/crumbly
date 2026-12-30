@@ -6,9 +6,8 @@ interface IconProps {
   size?: number
 }
 
-function Icon({ src, size = 18 }: IconProps) {
+function Icon({ src, size = 20 }: IconProps) {
   const image = `url("${src}")`
-
   return (
     <span
       className={styles.icon}

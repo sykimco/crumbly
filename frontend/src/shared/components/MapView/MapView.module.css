@@ -1,16 +1,9 @@
+/* 크기와 모서리는 지도를 놓는 자리에서 정한다. */
 .map {
   position: relative;
   width: 100%;
-  aspect-ratio: 10 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-soft);
-}
-
-.fill {
   height: 100%;
-  aspect-ratio: auto;
-  border-radius: 0;
+  background-color: var(--color-surface-soft);
 }
 
 .message {
@@ -40,20 +33,27 @@
 
 .numbered {
   border: 3px solid var(--color-surface);
-  color: var(--color-surface);
+  color: var(--color-on-brand);
   background-color: var(--color-brand);
 }
 
 .name {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 3px);
   left: 50%;
-  padding: 1px 8px;
-  border-radius: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-control);
+  color: var(--color-text-primary);
   background-color: var(--color-surface);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.4;
   white-space: nowrap;
   pointer-events: none;
   transform: translateX(-50%);
+}
+
+.numbered[aria-pressed='true'] .name {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
 }

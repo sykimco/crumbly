@@ -10,7 +10,7 @@ const PLACE_ZOOM = 16
 const FIT_MARGIN = { top: 32, right: 28, bottom: 34, left: 28, maxZoom: PLACE_ZOOM }
 
 const CLUSTER_RADIUS = 56
-const PIN_SIZE = { bakery: 44, numbered: 44, selected: 60 }
+const PIN_SIZE = { bakery: 44, numbered: 40, selected: 60 }
 /** 이만큼 확대하면 핀마다 빵집 이름을 적는다. */
 const NAME_ZOOM = 15
 /** 이보다 확대하면 핀을 묶지 않는다. */
@@ -29,7 +29,7 @@ interface Pin {
 
 /** 네이버 지도를 만들고 props와 맞춘다. 스크립트를 다 불러온 뒤에만 그려야 한다. */
 function NaverMap({
-  label, points, route, selectedId, onSelect, onBoundsChange, fitKey = 0, fill,
+  label, points, route, selectedId, onSelect, onBoundsChange, fitKey = 0,
 }: MapViewProps) {
   const elementRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<naver.maps.Map | null>(null)
@@ -48,14 +48,25 @@ function NaverMap({
 
   const listPins = useEffectEvent((map: naver.maps.Map): Pin[] => {
     if (route) {
-      return points.map((point, index) => ({
-        key: `${index}:${point.id}`,
-        latitude: point.latitude,
-        longitude: point.longitude,
-        zIndex: points.length - index,
-        size: PIN_SIZE.numbered,
-        createElement: () => createPin({ label: point.name, size: PIN_SIZE.numbered, number: index + 1 }),
-      }))
+      return points.map((point, index) => {
+        const selected = point.id === selectedId
+        const onClick = onSelect && (() => onSelect(point.id))
+        return {
+          key: `${index}:${point.id}${selected ? ':selected' : ''}`,
+          latitude: point.latitude,
+          longitude: point.longitude,
+          zIndex: selected ? points.length + 1 : points.length - index,
+          size: PIN_SIZE.numbered,
+          onClick,
+          createElement: () => {
+            const pin = createPin({
+              label: `${index + 1}번 ${point.name}`, size: PIN_SIZE.numbered, number: index + 1, name: point.name, onClick,
+            })
+            if (onClick) pin.setAttribute('aria-pressed', String(selected))
+            return pin
+          },
+        }
+      })
     }
 
     const zoom = map.getZoom()
@@ -129,7 +140,7 @@ function NaverMap({
     })
   })
 
-  const allowWheelZoom = useEffectEvent(() => onSelect !== undefined)
+  const allowWheelZoom = useEffectEvent(() => route === undefined && onSelect !== undefined)
 
   useEffect(() => {
     if (!elementRef.current) return
@@ -173,14 +184,14 @@ function NaverMap({
     const lines = [
       new naver.maps.Polyline({ map, path, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: 1 }),
       new naver.maps.Polyline({
-        map, path, strokeColor: '#d1440c', strokeWeight: 5, strokeOpacity: 1,
+        map, path, strokeColor: '#8c4d12', strokeWeight: 4, strokeOpacity: 1,
         strokeStyle: route === 'dashed' ? 'shortdash' : 'solid',
       }),
     ]
     return () => lines.forEach((line) => line.setMap(null))
   }, [pointsKey, route])
 
-  return <div ref={elementRef} className={`${styles.map} ${fill ? styles.fill : ''}`} role="group" aria-label={label} />
+  return <div ref={elementRef} className={styles.map} role="group" aria-label={label} />
 }
 
 function toLatLng({ latitude, longitude }: Pick<MapPoint, 'latitude' | 'longitude'>) {

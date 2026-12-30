@@ -8,26 +8,15 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
+  color: var(--color-text-secondary);
+  background: transparent;
 }
 
-.soft {
-  background-color: var(--color-surface-soft);
-}
-
-.white {
-  background-color: var(--color-surface);
-}
-
-.primary {
-  color: var(--color-on-primary);
-  background-color: var(--color-primary);
-}
-
-.route {
-  color: var(--color-on-route);
-  background-color: var(--color-route);
+.button[aria-pressed='true'],
+.button:hover:not(:disabled) {
+  color: var(--color-brand);
 }
 
 .button:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
 }

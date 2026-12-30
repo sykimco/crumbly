@@ -6,18 +6,13 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: string
   /** 화면 낭독기가 읽을 이름. 예: "골목식빵 담기" */
   label: string
-  tone?: 'soft' | 'white' | 'primary' | 'route'
+  iconSize?: number
 }
 
-function IconButton({ icon, label, tone = 'soft', className = '', ...props }: IconButtonProps) {
+function IconButton({ icon, label, iconSize = 22, className = '', ...props }: IconButtonProps) {
   return (
-    <button
-      type="button"
-      className={`${styles.button} ${styles[tone]} ${className}`}
-      aria-label={label}
-      {...props}
-    >
-      <Icon src={icon} />
+    <button type="button" className={`${styles.button} ${className}`} aria-label={label} {...props}>
+      <Icon src={icon} size={iconSize} />
     </button>
   )
 }

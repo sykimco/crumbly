@@ -2,5 +2,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
