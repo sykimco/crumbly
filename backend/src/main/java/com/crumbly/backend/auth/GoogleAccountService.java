@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -12,6 +13,7 @@ import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class GoogleAccountService {
@@ -47,6 +49,13 @@ public class GoogleAccountService {
             WHERE a.provider = 'google' AND a.provider_user_id = ?
             """, (row, index) -> new Member(row.getLong("id"), row.getString("nickname")),
             subject).stream().findFirst();
+    }
+
+    /** 지금 로그인한 회원. 로그인하지 않았으면 401로 응답한다. */
+    public Member getCurrent(OidcUser user) {
+        return Optional.ofNullable(user)
+            .flatMap(value -> find(value.getSubject()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
     }
 
     private void createAccount(OidcUser user) {
