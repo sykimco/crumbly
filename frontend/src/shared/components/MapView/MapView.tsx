@@ -1,78 +1,47 @@
-import mapImage from '../../../assets/map/daejeon-sample.svg'
-import { BREADS, type BreadName } from '../../lib/bread'
-import BreadImage from '../BreadImage/BreadImage'
-import { toMapPositions } from './toMapPositions'
+import NaverMap from './NaverMap'
+import { useNaverMaps } from './useNaverMaps'
 import styles from './MapView.module.css'
 
 export interface MapPoint {
   id: number
   name: string
-  bread: BreadName
   latitude: number
   longitude: number
 }
 
-interface MapViewProps {
+export interface MapBounds {
+  south: number
+  west: number
+  north: number
+  east: number
+}
+
+export interface MapViewProps {
   label: string
   points: MapPoint[]
   /** 방문 순서대로 잇는 선. 다녀온 코스는 실선, 갈 코스는 점선이다. */
   route?: 'solid' | 'dashed'
   selectedId?: number
   onSelect?: (id: number) => void
+  /** 지도를 옮기거나 확대한 뒤, 지금 보이는 범위를 알려준다. */
+  onBoundsChange?: (bounds: MapBounds) => void
+  /** 값이 바뀌면 모든 점이 보이도록 지도를 다시 맞춘다. */
+  fitKey?: number
+  /** 정해진 비율 대신 부모 크기를 꽉 채운다. */
+  fill?: boolean
 }
 
-/** 지도 API를 붙이기 전까지 쓰는 그림 지도. 붙일 때 이 컴포넌트 안쪽만 바꾼다. */
-function MapView({ label, points, route, selectedId, onSelect }: MapViewProps) {
-  const positions = toMapPositions(points)
-  const line = positions.map(({ x, y }) => `${x},${y}`).join(' ')
+function MapView(props: MapViewProps) {
+  const status = useNaverMaps()
+
+  if (status === 'ready') return <NaverMap {...props} />
 
   return (
-    <figure className={styles.figure}>
-      <div className={styles.map} role="group" aria-label={label}>
-        <img className={styles.background} src={mapImage} alt="" />
-
-        {route && points.length > 1 && (
-          <svg className={styles.route} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <polyline className={styles.routeEdge} points={line} />
-            <polyline className={`${styles.routeLine} ${styles[route]}`} points={line} />
-          </svg>
-        )}
-
-        {points.map((point, index) => {
-          const position = { left: `${positions[index].x}%`, top: `${positions[index].y}%` }
-          const face = (
-            <span className={styles.face} style={{ backgroundColor: BREADS[point.bread].tile }}>
-              <BreadImage bread={point.bread} size={39} />
-            </span>
-          )
-
-          if (onSelect) {
-            return (
-              <button
-                key={point.id}
-                type="button"
-                className={`${styles.pin} ${point.id === selectedId ? styles.selected : ''}`}
-                style={position}
-                aria-label={point.name}
-                aria-pressed={point.id === selectedId}
-                onClick={() => onSelect(point.id)}
-              >
-                {face}
-              </button>
-            )
-          }
-
-          return (
-            <span key={point.id} className={styles.pin} style={position}>
-              {face}
-              {route && <span className={styles.order}>{index + 1}</span>}
-              <span className="sr-only">{point.name}</span>
-            </span>
-          )
-        })}
-      </div>
-      <figcaption className={styles.caption}>지도 연결 전이라 위치는 대략적으로 보여줘요.</figcaption>
-    </figure>
+    <div className={`${styles.map} ${props.fill ? styles.fill : ''} ${styles.message}`} role="status">
+      {status === 'loading'
+        ? '지도를 불러오고 있어요.'
+        : '지도를 불러오지 못했어요. 다른 내용은 그대로 볼 수 있어요.'}
+    </div>
   )
 }
 

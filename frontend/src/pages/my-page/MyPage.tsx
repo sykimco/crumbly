@@ -6,6 +6,7 @@ import ButtonLink from '../../shared/components/Button/ButtonLink'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
 import { useAsync } from '../../shared/hooks/useAsync'
 import AuthorModal from '../components/AuthorModal'
+import FavoriteSection from './components/FavoriteSection/FavoriteSection'
 import PeopleSection from './components/PeopleSection/PeopleSection'
 import styles from './MyPage.module.css'
 
@@ -53,6 +54,7 @@ function MyPage() {
           onSelect={setAuthorId}
         />
       </div>
+      <FavoriteSection />
       <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} onFollowChange={refresh} />
     </div>
   )

@@ -5,7 +5,7 @@ import type { BakerySummary } from '../../../../features/bakery/types'
 import BreadTile from '../../../../shared/components/BreadTile/BreadTile'
 import Button from '../../../../shared/components/Button/Button'
 import SearchField from '../../../../shared/components/SearchField/SearchField'
-import { breadOfBakery } from '../../../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../../../shared/lib/bread'
 import styles from './BakerySearch.module.css'
 
 const MAX_RESULTS = 20
@@ -37,7 +37,7 @@ function BakerySearch({ bakeries, isAdded, onAdd }: BakerySearchProps) {
               const breads = findBakeryExtra(bakery.name)?.breads.map((bread) => bread.name).join(', ')
               return (
                 <li key={bakery.bakeryId} className={styles.result}>
-                  <BreadTile bread={breadOfBakery(bakery.bakeryId)} size={60} breadSize={52} />
+                  <BreadTile bread={BAKERY_BREAD} size={60} breadSize={52} />
                   <div className={styles.text}>
                     <strong className={styles.name}>{bakery.name}</strong>
                     <span className={styles.meta}>{[bakery.district, breads].filter(Boolean).join(' · ')}</span>

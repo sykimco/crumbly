@@ -8,7 +8,7 @@
   align-items: center;
   gap: 4px 32px;
   width: min(1200px, calc(100% - 48px));
-  min-height: 76px;
+  min-height: calc(var(--header-height) - 1px);
   margin-inline: auto;
 }
 

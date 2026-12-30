@@ -3,7 +3,7 @@ import type { Course } from '../../../../features/course/types'
 import BreadTile from '../../../../shared/components/BreadTile/BreadTile'
 import ButtonLink from '../../../../shared/components/Button/ButtonLink'
 import MapView from '../../../../shared/components/MapView/MapView'
-import { breadOfBakery } from '../../../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../../../shared/lib/bread'
 import styles from './PlanHero.module.css'
 
 function PlanHero({ course }: { course: Course }) {
@@ -23,7 +23,7 @@ function PlanHero({ course }: { course: Course }) {
         <ol className={styles.stops}>
           {stops.map((stop, index) => (
             <li key={stop.bakeryId} className={styles.stop}>
-              <BreadTile bread={breadOfBakery(stop.bakeryId)} size={104} breadSize={78} order={index + 1} />
+              <BreadTile bread={BAKERY_BREAD} size={104} breadSize={78} order={index + 1} />
               {stop.name}
             </li>
           ))}

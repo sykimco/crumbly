@@ -1,0 +1,19 @@
+.section {
+  margin-top: 56px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 8px 24px;
+  margin: 14px -12px 0;
+}
+
+.message {
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+}
+
+.link {
+  margin-top: 14px;
+}
