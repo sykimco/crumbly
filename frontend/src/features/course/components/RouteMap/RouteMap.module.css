@@ -1,0 +1,17 @@
+.map {
+  height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius-image);
+}
+
+.note {
+  margin-top: 8px;
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .map {
+    height: 340px;
+  }
+}

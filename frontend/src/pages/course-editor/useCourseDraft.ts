@@ -1,13 +1,18 @@
 import { useState } from 'react'
-import type { Course, CourseBakery, CourseContent } from '../../features/course/types'
+import type { Course, CourseBakery, CourseContent, Transport } from '../../features/course/types'
+
+/** 담은 빵집. transportToNext가 null이면 대표 이동수단을 따라간다. */
+export interface DraftStop extends CourseBakery {
+  transportToNext: Transport | null
+}
 
 export interface CourseDraft extends CourseContent {
-  bakeries: CourseBakery[]
+  stops: DraftStop[]
   source: Course['source']
 }
 
 export const EMPTY_DRAFT: CourseDraft = {
-  title: '', transport: 'WALK', introduction: '', kinds: [], tags: [], bakeries: [], source: null,
+  title: '', transport: 'WALK', introduction: '', tags: [], stops: [], source: null,
 }
 
 /** 만들고 있는 코스의 상태와 바꾸는 방법. 화면 모양은 모른다. */
@@ -18,30 +23,37 @@ export function useCourseDraft(initial: CourseDraft) {
     setDraft((current) => ({ ...current, ...next }))
   }
 
-  function changeBakeries(update: (bakeries: CourseBakery[]) => CourseBakery[]) {
-    setDraft((current) => ({ ...current, bakeries: update(current.bakeries) }))
+  function changeStops(update: (stops: DraftStop[]) => DraftStop[]) {
+    setDraft((current) => ({ ...current, stops: update(current.stops) }))
   }
 
   return {
     draft,
     missing: findMissing(draft),
     change,
-    has: (bakeryId: number) => draft.bakeries.some((bakery) => bakery.bakeryId === bakeryId),
-    add: (bakery: CourseBakery) => changeBakeries((bakeries) =>
-      bakeries.some((item) => item.bakeryId === bakery.bakeryId) ? bakeries : [...bakeries, bakery]),
-    remove: (bakeryId: number) => changeBakeries((bakeries) => bakeries.filter((item) => item.bakeryId !== bakeryId)),
-    move: (from: number, to: number) => changeBakeries((bakeries) => {
-      if (to < 0 || to >= bakeries.length) return bakeries
-      const next = [...bakeries]
+    has: (bakeryId: number) => draft.stops.some((stop) => stop.bakeryId === bakeryId),
+    add: (bakery: CourseBakery) => changeStops((stops) =>
+      stops.some((stop) => stop.bakeryId === bakery.bakeryId) ? stops : [...stops, { ...bakery, transportToNext: null }]),
+    remove: (bakeryId: number) => changeStops((stops) => stops.filter((stop) => stop.bakeryId !== bakeryId)),
+    move: (from: number, to: number) => changeStops((stops) => {
+      if (to < 0 || to >= stops.length) return stops
+      const next = [...stops]
       next.splice(to, 0, ...next.splice(from, 1))
       return next
     }),
+    /** 대표 이동수단과 같은 것을 고르면, 나중에 대표를 바꿀 때 함께 바뀌도록 null로 둔다. */
+    setLeg: (bakeryId: number, transport: Transport) => setDraft((current) => ({
+      ...current,
+      stops: current.stops.map((stop) => stop.bakeryId === bakeryId
+        ? { ...stop, transportToNext: transport === current.transport ? null : transport }
+        : stop),
+    })),
   }
 }
 
 /** 저장하려면 더 필요한 것. 다 채웠으면 null */
-function findMissing({ title, bakeries }: CourseDraft) {
-  if (bakeries.length === 0) return '빵집을 추가하면 저장할 수 있어요.'
+function findMissing({ title, stops }: CourseDraft) {
+  if (stops.length === 0) return '빵집을 추가하면 저장할 수 있어요.'
   if (!title.trim()) return '코스 이름을 적으면 저장할 수 있어요.'
   return null
 }

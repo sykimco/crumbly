@@ -1,143 +1,121 @@
-/*
- * 코스 API가 생기면 함수 이름과 돌려주는 타입은 두고 안쪽만 http 요청으로 바꾼다.
- * 소유권과 공개 범위는 그때 서버가 다시 확인해야 한다.
- */
+import { http } from '../../shared/api/http'
 import { today } from '../../shared/lib/date'
-import { findSampleAuthor, isSignedIn } from '../../shared/samples/people'
-import { sampleComments, sampleCourses, type StoredComment, type StoredCourse } from './samples'
-import type { BakeryTip, Course, CourseComment, CourseContent, PlanInput, VisitInput } from './types'
+import { findSampleAuthor, toAuthor } from '../../shared/samples/people'
+import type { Author } from '../../shared/types/author'
+import type {
+  BakeryTip, Course, CourseComment, Estimate, PlanInput, PlanStop, Transport, VisitInput,
+} from './types'
 
-let nextId = 1000
+/** 서버는 글쓴이의 번호와 닉네임만 준다. */
+type FromServer<T> = Omit<T, 'author'> & { author: Pick<Author, 'userId' | 'nickname'> }
 
 export async function getPublicCourses(): Promise<Course[]> {
-  return listPublic().map(toCourse)
+  const { data } = await http.get<FromServer<Course>[]>('/api/courses')
+  return data.map(toCourse)
 }
 
 export async function getPublicCoursesOf(userId: number): Promise<Course[]> {
-  return listPublic().map(toCourse).filter((course) => course.author.userId === userId)
+  return (await getPublicCourses()).filter((course) => course.author.userId === userId)
 }
 
 export async function getPublicCoursesWith(bakeryId: number): Promise<Course[]> {
-  return listPublic().filter((course) => hasBakery(course, bakeryId)).map(toCourse)
+  return (await getPublicCourses()).filter((course) => course.stops.some((stop) => stop.bakeryId === bakeryId))
 }
 
 export async function getPublicCourse(courseId: number): Promise<Course> {
-  const course = find(courseId)
-  if (!course.isPublic) throw new Error('공개된 코스가 아닙니다.')
-  return toCourse(course)
+  const { data } = await http.get<FromServer<Course>>(`/api/courses/${courseId}`)
+  if (!data.isPublic) throw new Error('공개된 코스가 아닙니다.')
+  return toCourse(data)
 }
 
 export async function getMyCourses(): Promise<Course[]> {
-  return sampleCourses.filter((course) => course.authorId === 'me').map(toCourse)
+  const { data } = await http.get<FromServer<Course>[]>('/api/courses/my')
+  return data.map(toCourse)
 }
 
 export async function getMyCourse(courseId: number): Promise<Course> {
-  return toCourse(findMine(courseId))
+  const course = (await getMyCourses()).find((item) => item.courseId === courseId)
+  if (!course) throw new Error('내 코스가 아닙니다.')
+  return course
 }
 
-/** 다녀온 사람들이 남긴 한 줄. bakeryId를 주지 않으면 모든 빵집의 것을 돌려준다. */
+/** 다녀온 사람들이 공개한 한 줄. bakeryId를 주지 않으면 모든 빵집의 것을 돌려준다. */
 export async function getBakeryTips(bakeryId?: number): Promise<BakeryTip[]> {
-  return listPublic().flatMap((course) => course.stops
-    .filter((stop) => stop.tip && (bakeryId === undefined || stop.bakeryId === bakeryId))
-    .map((stop) => ({
-      courseId: course.courseId,
-      courseTitle: course.title,
-      bakeryId: stop.bakeryId,
-      bakeryName: stop.name,
-      district: stop.district,
-      author: findSampleAuthor(course.authorId),
-      visitedOn: course.visitedOn ?? '',
-      arrivedAt: stop.arrivedAt,
-      waitMinutes: stop.waitMinutes,
-      text: stop.tip,
-    })))
+  const { data } = await http.get<FromServer<BakeryTip>[]>('/api/courses/tips', { params: { bakeryId } })
+  return data.map((tip) => ({ ...tip, author: toAuthor(tip.author) }))
 }
 
 export async function createPlan(input: PlanInput): Promise<Course> {
-  const course: StoredCourse = {
-    courseId: nextId++, authorId: 'me', visitedOn: null, isPublic: false, coverImageUrl: null,
-    viewCount: 0, likeCount: 0, liked: false, sourceCourseId: input.sourceCourseId,
-    ...toContent(input), stops: toStops(input),
-  }
-  sampleCourses.unshift(course)
-  return toCourse(course)
+  const { data } = await http.post<FromServer<Course>>('/api/courses', input)
+  return toCourse(data)
 }
 
 export async function updatePlan(courseId: number, input: PlanInput): Promise<Course> {
-  return toCourse(Object.assign(findMine(courseId), { ...toContent(input), stops: toStops(input) }))
+  const { data } = await http.put<FromServer<Course>>(`/api/courses/${courseId}`, input)
+  return toCourse(data)
+}
+
+export async function deleteCourse(courseId: number) {
+  await http.delete(`/api/courses/${courseId}`)
+}
+
+/** 저장하기 전에 예상 시간을 미리 구한다. */
+export async function estimateCourse(transport: Transport, stops: PlanStop[], signal?: AbortSignal): Promise<Estimate> {
+  const { data } = await http.post<Estimate>('/api/courses/estimate', { transport, stops }, { signal })
+  return data
 }
 
 /** 갈 코스에 다녀온 날과 기록을 남기거나, 이미 남긴 기록을 고친다. */
-export async function saveVisit(courseId: number, input: VisitInput): Promise<Course> {
-  return toCourse(Object.assign(findMine(courseId), input))
+export async function saveVisit(courseId: number, { coverImageUrl, stops, ...visit }: VisitInput): Promise<Course> {
+  const { data } = await http.put<FromServer<Course>>(`/api/courses/${courseId}/visit`, {
+    ...visit,
+    stops: stops.map(({ bakeryId, arrivedAt, waitMinutes, tip }) => ({ bakeryId, arrivedAt, waitMinutes, tip })),
+  })
+  localCovers.set(courseId, coverImageUrl)
+  return toCourse(data)
 }
 
 export async function setPublic(courseId: number, isPublic: boolean): Promise<Course> {
-  return toCourse(Object.assign(findMine(courseId), { isPublic }))
+  const { data } = await http.put<FromServer<Course>>(`/api/courses/${courseId}/public`, { isPublic })
+  return toCourse(data)
 }
 
 export async function setLiked(courseId: number, liked: boolean): Promise<Course> {
-  const course = find(courseId)
-  if (course.liked !== liked) {
-    course.liked = liked
-    course.likeCount += liked ? 1 : -1
-  }
-  return toCourse(course)
+  const path = `/api/courses/${courseId}/like`
+  const { data } = await (liked ? http.put<FromServer<Course>>(path) : http.delete<FromServer<Course>>(path))
+  return toCourse(data)
 }
 
+/** 두 빵집 사이의 실제 길. 길을 찾지 못했거나 대중교통이면 비어 있다. */
+export async function getPath(fromId: number, toId: number, transport: Transport, signal?: AbortSignal) {
+  const { data } = await http.get<{ latitude: number; longitude: number }[]>('/api/routes', {
+    params: { from: fromId, to: toId, transport }, signal,
+  })
+  return data
+}
+
+/* 댓글 API가 생기면 아래 두 함수의 안쪽만 http 요청으로 바꾼다. 지금은 새로고침하면 사라진다. */
+
+const localComments: (CourseComment & { courseId: number })[] = []
+
 export async function getComments(courseId: number): Promise<CourseComment[]> {
-  return sampleComments.filter((comment) => comment.courseId === courseId).map(toComment)
+  return localComments.filter((comment) => comment.courseId === courseId)
 }
 
 export async function addComment(courseId: number, text: string): Promise<CourseComment> {
-  const comment: StoredComment = { commentId: nextId++, courseId, authorId: 'me', writtenOn: today(), text }
-  sampleComments.push(comment)
-  return toComment(comment)
+  const comment = { commentId: localComments.length + 1, courseId, author: findSampleAuthor('me'), writtenOn: today(), text }
+  localComments.push(comment)
+  return comment
 }
 
-function listPublic() {
-  return sampleCourses
-    .filter((course) => course.isPublic && (course.authorId !== 'me' || isSignedIn()))
-    .sort((a, b) => (b.visitedOn ?? '').localeCompare(a.visitedOn ?? ''))
-}
+/** 사진 업로드 API가 생기기 전까지, 고른 대표 사진을 이 탭에서만 보여준다. */
+const localCovers = new Map<number, string | null>()
 
-function find(courseId: number) {
-  const course = sampleCourses.find((item) => item.courseId === courseId)
-  if (!course) throw new Error('코스를 찾을 수 없습니다.')
-  return course
-}
-
-function findMine(courseId: number) {
-  const course = find(courseId)
-  if (course.authorId !== 'me') throw new Error('내 코스가 아닙니다.')
-  return course
-}
-
-function hasBakery(course: StoredCourse, bakeryId: number) {
-  return course.stops.some((stop) => stop.bakeryId === bakeryId)
-}
-
-function toContent({ title, transport, introduction, kinds, tags }: PlanInput): CourseContent {
-  return { title, transport, introduction, kinds, tags }
-}
-
-function toStops(input: PlanInput) {
-  return input.bakeries.map(({ bakeryId, name, district, latitude, longitude }) => ({
-    bakeryId, name, district, latitude, longitude, arrivedAt: null, waitMinutes: null, tip: '',
-  }))
-}
-
-function toComment({ commentId, authorId, writtenOn, text }: StoredComment): CourseComment {
-  return { commentId, author: findSampleAuthor(authorId), writtenOn, text }
-}
-
-function toCourse({ authorId, sourceCourseId, ...course }: StoredCourse): Course {
-  const source = sampleCourses.find((item) => item.courseId === sourceCourseId)
+function toCourse(course: FromServer<Course>): Course {
+  const { courseId, coverImageUrl, author } = course
   return {
     ...course,
-    author: findSampleAuthor(authorId),
-    source: source
-      ? { courseId: source.courseId, title: source.title, authorNickname: findSampleAuthor(source.authorId).nickname }
-      : null,
+    author: toAuthor(author),
+    coverImageUrl: localCovers.has(courseId) ? localCovers.get(courseId)! : coverImageUrl,
   }
 }

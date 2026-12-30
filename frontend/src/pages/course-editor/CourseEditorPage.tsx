@@ -38,11 +38,16 @@ async function loadDraft(
 
   const pickedIds = new Set((search.get('bakeries') ?? '').split(',').filter(Boolean).map(Number))
   const picked = [...pickedIds].flatMap((id) => bakeries.find((bakery) => bakery.bakeryId === id) ?? [])
-  return { ...EMPTY_DRAFT, bakeries: picked }
+  return { ...EMPTY_DRAFT, stops: picked.map((bakery) => ({ ...bakery, transportToNext: null })) }
 }
 
-function toDraft({ title, transport, introduction, kinds, tags, stops }: Course, source: Course['source']): CourseDraft {
-  return { title, transport, introduction, kinds, tags, bakeries: stops, source }
+function toDraft({ title, transport, introduction, tags, stops }: Course, source: Course['source']): CourseDraft {
+  return {
+    title, transport, introduction, tags, source,
+    stops: stops.map((stop) => ({
+      ...stop, transportToNext: stop.transportToNext === transport ? null : stop.transportToNext,
+    })),
+  }
 }
 
 function CourseEditorPage() {

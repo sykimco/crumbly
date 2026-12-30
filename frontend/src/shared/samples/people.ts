@@ -1,8 +1,8 @@
 /*
- * 사용자·코스·리뷰 API가 생기기 전까지 쓰는 예시 데이터. 새로고침하면 처음 상태로 돌아간다.
+ * 프로필·팔로우·리뷰 API가 생기기 전까지 쓰는 예시 데이터. 새로고침하면 처음 상태로 돌아간다.
  * features 안의 api 파일만 이 파일을 읽는다.
  */
-import type { BreadKind } from '../lib/bread'
+import { BREAD_KINDS, type BreadKind } from '../lib/bread'
 import type { Author } from '../types/author'
 
 export interface SamplePerson extends Author {
@@ -63,4 +63,18 @@ export function findSamplePerson(userId: number) {
 export function findSampleAuthor(authorId: SampleAuthorId): Author {
   const { userId, nickname, avatar, photoUrl } = authorId === 'me' ? sampleMe : findSamplePerson(authorId)
   return { userId, nickname, avatar, photoUrl }
+}
+
+/**
+ * 서버가 준 회원에게 프로필 그림을 붙인다. 프로필 API가 없어서, 처음 보는 회원은 그림을 하나 정해 기억한다.
+ * 내 닉네임은 이 탭에서 고친 값을 먼저 쓴다.
+ */
+export function toAuthor({ userId, nickname }: Pick<Author, 'userId' | 'nickname'>): Author {
+  if (userId !== sampleMe.userId && !others.some((person) => person.userId === userId)) {
+    others.push({
+      userId, nickname, avatar: BREAD_KINDS[userId % BREAD_KINDS.length], photoUrl: null,
+      introduction: '', favoriteBreads: [], traits: [], followerCount: 0, followingCount: 0,
+    })
+  }
+  return findSampleAuthor(userId)
 }

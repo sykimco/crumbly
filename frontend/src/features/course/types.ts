@@ -1,4 +1,3 @@
-import type { BreadKind } from '../../shared/lib/bread'
 import type { Author } from '../../shared/types/author'
 
 export type Transport = 'WALK' | 'TRANSIT' | 'CAR'
@@ -13,6 +12,9 @@ export interface CourseBakery {
 
 /** 방문 순서대로 놓인 빵집 하나. 시각, 대기, 팁은 적은 사람만 값이 있다. */
 export interface CourseStop extends CourseBakery {
+  /** 다음 빵집까지의 이동수단과 예상 이동시간. 마지막 빵집은 null */
+  transportToNext: Transport | null
+  travelMinutesToNext: number | null
   arrivedAt: string | null
   waitMinutes: number | null
   tip: string
@@ -21,26 +23,18 @@ export interface CourseStop extends CourseBakery {
 /** 코스를 만들 때 적는 내용 */
 export interface CourseContent {
   title: string
+  /** 대표 이동수단. 구간마다 따로 고르지 않으면 이 값을 쓴다. */
   transport: Transport
   introduction: string
-  /** 이 코스에서 먹는 빵 종류 */
-  kinds: BreadKind[]
-  /** 직접 적은 태그 */
   tags: string[]
-}
-
-export interface VisitInput {
-  visitedOn: string
-  stops: CourseStop[]
-  coverImageUrl: string | null
-  isPublic: boolean
-  isTipPublic: boolean
 }
 
 export interface Course extends CourseContent {
   courseId: number
   author: Author
   stops: CourseStop[]
+  /** 이동시간과 머무는 시간을 더한 예상 총 소요시간(분). 서버가 계산한다. */
+  estimatedMinutes: number
   coverImageUrl: string | null
   /** 값이 있으면 다녀온 코스, 없으면 갈 코스 */
   visitedOn: string | null
@@ -62,8 +56,9 @@ export interface CourseComment {
 
 /** 다녀온 사람이 빵집에 남긴 한 줄 */
 export interface BakeryTip {
-  courseId: number
-  courseTitle: string
+  /** 한 줄만 공개하고 코스는 공개하지 않았으면 null */
+  courseId: number | null
+  courseTitle: string | null
   bakeryId: number
   bakeryName: string
   district: string
@@ -74,9 +69,21 @@ export interface BakeryTip {
   text: string
 }
 
+/** transportToNext가 null이면 대표 이동수단을 쓴다. */
+export interface PlanStop {
+  bakeryId: number
+  transportToNext: Transport | null
+}
+
 export interface PlanInput extends CourseContent {
-  bakeries: CourseBakery[]
+  stops: PlanStop[]
   sourceCourseId: number | null
+}
+
+export interface Estimate {
+  totalMinutes: number
+  /** 빵집 사이의 구간 순서 */
+  travelMinutes: number[]
 }
 
 export interface VisitInput {
@@ -84,4 +91,5 @@ export interface VisitInput {
   stops: CourseStop[]
   coverImageUrl: string | null
   isPublic: boolean
+  isTipPublic: boolean
 }

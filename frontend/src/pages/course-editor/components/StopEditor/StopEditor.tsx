@@ -2,19 +2,26 @@ import { useState } from 'react'
 import downIcon from '../../../../assets/icons/arrow-down.svg'
 import upIcon from '../../../../assets/icons/arrow-up.svg'
 import closeIcon from '../../../../assets/icons/close.svg'
-import type { CourseBakery } from '../../../../features/course/types'
+import type { Transport } from '../../../../features/course/types'
 import IconButton from '../../../../shared/components/IconButton/IconButton'
 import StepNumber from '../../../../shared/components/StepNumber/StepNumber'
+import type { DraftStop } from '../../useCourseDraft'
+import LegPicker from '../LegPicker/LegPicker'
 import styles from './StopEditor.module.css'
 
 interface StopEditorProps {
-  stops: CourseBakery[]
+  stops: DraftStop[]
+  /** 대표 이동수단 */
+  transport: Transport
+  /** 구간 순서의 예상 이동시간(분). 계산하는 중이면 비어 있다. */
+  travelMinutes: number[]
   onMove: (from: number, to: number) => void
   onRemove: (bakeryId: number) => void
+  onLegChange: (bakeryId: number, transport: Transport) => void
 }
 
 /** 끌어서 옮기거나, 같은 일을 하는 위아래 버튼으로 순서를 바꾼다. */
-function StopEditor({ stops, onMove, onRemove }: StopEditorProps) {
+function StopEditor({ stops, transport, travelMinutes, onMove, onRemove, onLegChange }: StopEditorProps) {
   const [dragged, setDragged] = useState<number | null>(null)
 
   if (stops.length === 0) {
@@ -23,32 +30,46 @@ function StopEditor({ stops, onMove, onRemove }: StopEditorProps) {
 
   return (
     <ol className={styles.list} aria-label="방문 순서">
-      {stops.map(({ bakeryId, name, district }, index) => (
-        <li
-          key={bakeryId}
-          className={`${styles.stop} ${dragged === index ? styles.dragged : ''}`}
-          draggable
-          onDragStart={() => setDragged(index)}
-          onDragEnd={() => setDragged(null)}
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => {
-            event.preventDefault()
-            if (dragged !== null) onMove(dragged, index)
-            setDragged(null)
-          }}
-        >
-          <StepNumber value={index + 1} />
-          <div className={styles.text}>
-            <strong className={styles.name}>{name}</strong>
-            <span className={styles.district}>{district}</span>
-          </div>
-          <div className={styles.actions}>
-            <IconButton icon={upIcon} label={`${name} 위로`} disabled={index === 0} onClick={() => onMove(index, index - 1)} />
-            <IconButton icon={downIcon} label={`${name} 아래로`} disabled={index === stops.length - 1} onClick={() => onMove(index, index + 1)} />
-            <IconButton icon={closeIcon} iconSize={20} label={`${name} 빼기`} onClick={() => onRemove(bakeryId)} />
-          </div>
-        </li>
-      ))}
+      {stops.map(({ bakeryId, name, district, transportToNext }, index) => {
+        const next = stops.at(index + 1)
+        return (
+          <li
+            key={bakeryId}
+            className={dragged === index ? styles.dragged : ''}
+            draggable
+            onDragStart={() => setDragged(index)}
+            onDragEnd={() => setDragged(null)}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault()
+              if (dragged !== null) onMove(dragged, index)
+              setDragged(null)
+            }}
+          >
+            <div className={styles.stop}>
+              <StepNumber value={index + 1} />
+              <div className={styles.text}>
+                <strong className={styles.name}>{name}</strong>
+                <span className={styles.district}>{district}</span>
+              </div>
+              <div className={styles.actions}>
+                <IconButton icon={upIcon} label={`${name} 위로`} disabled={index === 0} onClick={() => onMove(index, index - 1)} />
+                <IconButton icon={downIcon} label={`${name} 아래로`} disabled={!next} onClick={() => onMove(index, index + 1)} />
+                <IconButton icon={closeIcon} iconSize={20} label={`${name} 빼기`} onClick={() => onRemove(bakeryId)} />
+              </div>
+            </div>
+            {next && (
+              <LegPicker
+                from={name}
+                to={next.name}
+                transport={transportToNext ?? transport}
+                minutes={travelMinutes[index]}
+                onChange={(value) => onLegChange(bakeryId, value)}
+              />
+            )}
+          </li>
+        )
+      })}
     </ol>
   )
 }

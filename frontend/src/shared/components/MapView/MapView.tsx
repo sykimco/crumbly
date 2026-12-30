@@ -9,6 +9,11 @@ export interface MapPoint {
   longitude: number
 }
 
+/** 이웃한 두 점 사이의 길. 비어 있으면 직선 점선으로 잇는다. */
+export interface MapLeg {
+  path: Pick<MapPoint, 'latitude' | 'longitude'>[]
+}
+
 export interface MapBounds {
   south: number
   west: number
@@ -19,8 +24,8 @@ export interface MapBounds {
 export interface MapViewProps {
   label: string
   points: MapPoint[]
-  /** 방문 순서대로 잇는 선. 다녀온 코스는 실선, 갈 코스는 점선이다. */
-  route?: 'solid' | 'dashed'
+  /** 방문 순서대로 놓인 구간. 주면 핀에 번호를 적고, 점과 점 사이를 선으로 잇는다. */
+  route?: MapLeg[]
   selectedId?: number
   onSelect?: (id: number) => void
   /** 지도를 옮기거나 확대한 뒤, 지금 보이는 범위를 알려준다. */

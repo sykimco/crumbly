@@ -9,21 +9,20 @@
 
 .list {
   margin-top: 14px;
-  border-top: 1px solid var(--color-border-section);
+  padding-block: 6px;
+  border-block: 1px solid var(--color-border-section);
+}
+
+.dragged {
+  opacity: 0.5;
 }
 
 .stop {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  padding: 8px 0;
   cursor: grab;
-}
-
-.dragged {
-  opacity: 0.5;
 }
 
 .text {

@@ -13,9 +13,10 @@ import RowFooter from '../RowFooter/RowFooter'
 interface VisitedRowProps {
   course: Course
   onPublicChange: (isPublic: boolean) => void
+  onDelete: () => void
 }
 
-function VisitedRow({ course, onPublicChange }: VisitedRowProps) {
+function VisitedRow({ course, onPublicChange, onDelete }: VisitedRowProps) {
   const { courseId, title, coverImageUrl, isPublic, visitedOn, stops, viewCount, likeCount } = course
   const recordPath = `/course/my/${courseId}/record`
   const blocker = findPublicBlocker(visitedOn, stops)
@@ -37,6 +38,7 @@ function VisitedRow({ course, onPublicChange }: VisitedRowProps) {
             </Button>
           )}
         <ButtonLink variant="text" to={recordPath}>기록 고치기</ButtonLink>
+        <Button variant="text" aria-label={`${title} 지우기`} onClick={onDelete}>지우기</Button>
         {isPublic && <ViewLikeCount views={viewCount} likes={likeCount} />}
       </RowFooter>
     </CourseRow>

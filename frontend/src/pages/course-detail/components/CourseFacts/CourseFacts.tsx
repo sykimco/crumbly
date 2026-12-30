@@ -1,6 +1,6 @@
 import calendarIcon from '../../../../assets/icons/calendar.svg'
 import clockIcon from '../../../../assets/icons/clock.svg'
-import { describeHours, listCourseTags, TRANSPORT_LABELS } from '../../../../features/course/describe'
+import { describeMinutes, ESTIMATE_NOTE, TRANSPORT_LABELS } from '../../../../features/course/describe'
 import { TRANSPORT_ICONS } from '../../../../features/course/transportIcons'
 import type { Course } from '../../../../features/course/types'
 import HashTags from '../../../../shared/components/HashTags/HashTags'
@@ -8,12 +8,13 @@ import Icon from '../../../../shared/components/Icon/Icon'
 import { formatDate } from '../../../../shared/lib/date'
 import styles from './CourseFacts.module.css'
 
-/** 다녀온 날, 이동수단, 시각. 적지 않은 값은 지어내지 않고 뺀다. */
+/** 다녀온 날, 이동수단, 예상 소요시간 */
 function CourseFacts({ course }: { course: Course }) {
+  const { visitedOn, transport, estimatedMinutes, introduction, tags } = course
   const facts = [
-    { icon: calendarIcon, label: '다녀온 날', value: course.visitedOn && formatDate(course.visitedOn) },
-    { icon: TRANSPORT_ICONS[course.transport], label: '이동수단', value: TRANSPORT_LABELS[course.transport] },
-    { icon: clockIcon, label: '첫 빵집 ~ 마지막 빵집 도착', value: describeHours(course.stops) },
+    { icon: calendarIcon, label: '다녀온 날', value: visitedOn && formatDate(visitedOn) },
+    { icon: TRANSPORT_ICONS[transport], label: '대표 이동수단', value: TRANSPORT_LABELS[transport] },
+    { icon: clockIcon, label: '예상 소요시간', value: describeMinutes(estimatedMinutes) },
   ].filter((fact) => fact.value)
 
   return (
@@ -29,8 +30,9 @@ function CourseFacts({ course }: { course: Course }) {
           </div>
         ))}
       </dl>
-      {course.introduction && <p className={styles.introduction}>{course.introduction}</p>}
-      <HashTags tags={listCourseTags(course)} />
+      <p className={styles.basis}>{ESTIMATE_NOTE}</p>
+      {introduction && <p className={styles.introduction}>{introduction}</p>}
+      <HashTags tags={tags} />
     </div>
   )
 }

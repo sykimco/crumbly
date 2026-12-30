@@ -1,9 +1,3 @@
-.map {
-  height: 420px;
-  overflow: hidden;
-  border-radius: var(--radius-image);
-}
-
 .summary {
   margin-top: 20px;
   padding: 24px;
@@ -18,6 +12,19 @@
   overflow-wrap: anywhere;
 }
 
+.time {
+  margin-top: 10px;
+  color: var(--color-brand);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.basis {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
 .save {
   width: 100%;
   margin-top: 16px;
@@ -28,10 +35,4 @@
   color: var(--color-text-secondary);
   font-size: 15px;
   text-align: center;
-}
-
-@media (max-width: 640px) {
-  .map {
-    height: 320px;
-  }
 }

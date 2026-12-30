@@ -1,12 +1,11 @@
-.map {
-  height: 420px;
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
   margin-top: 44px;
-  overflow: hidden;
-  border-radius: var(--radius-image);
 }
 
 .panel {
-  margin-top: 44px;
   padding: 36px 32px 32px;
   border-radius: var(--radius-image);
   background-color: var(--color-surface-soft);
@@ -102,11 +101,17 @@
   margin-top: 22px;
 }
 
-@media (max-width: 640px) {
-  .map {
-    height: 340px;
-  }
+.next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
 
+@media (max-width: 640px) {
   .panel {
     padding: 24px 16px 16px;
   }

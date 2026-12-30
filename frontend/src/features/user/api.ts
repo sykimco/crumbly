@@ -1,11 +1,13 @@
-/* 사용자 API가 생기면 함수 이름과 돌려주는 타입은 두고 안쪽만 http 요청으로 바꾼다. */
+/* 프로필·팔로우 API가 생기면 함수 이름과 돌려주는 타입은 두고 안쪽만 http 요청으로 바꾼다. */
+import { http } from '../../shared/api/http'
 import {
-  findSamplePerson, isSignedIn, sampleFollowerIds, sampleFollowingIds, sampleMe, type SamplePerson,
+  findSamplePerson, isSignedIn, sampleFollowerIds, sampleFollowingIds, sampleMe, toAuthor, type SamplePerson,
 } from '../../shared/samples/people'
 import type { ProfileInput, UserProfile } from './types'
 
 export async function getUser(userId: number): Promise<UserProfile> {
-  return toProfile(findSamplePerson(userId))
+  const { data } = await http.get<{ userId: number; nickname: string }>(`/api/users/${userId}`)
+  return toProfile(findSamplePerson(toAuthor(data).userId))
 }
 
 export async function getMyProfile(): Promise<UserProfile> {
