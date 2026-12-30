@@ -1,0 +1,14 @@
+.public,
+.private {
+  flex: none;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.public {
+  color: var(--color-accent-text);
+}
+
+.private {
+  color: var(--color-text-secondary);
+}

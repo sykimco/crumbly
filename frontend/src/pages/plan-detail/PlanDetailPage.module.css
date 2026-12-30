@@ -1,0 +1,18 @@
+.section {
+  margin-top: 52px;
+}
+
+.stops {
+  margin-top: 28px;
+}
+
+.hours {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.from {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}

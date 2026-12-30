@@ -1,0 +1,17 @@
+.page {
+  padding-top: 44px;
+}
+
+.summary {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.group {
+  margin-top: 48px;
+}
+
+.grid {
+  margin-top: 18px;
+}

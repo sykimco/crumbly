@@ -1,0 +1,73 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 40px;
+  padding: 44px clamp(22px, 4vw, 52px);
+  border-radius: var(--radius-hero);
+  background-color: var(--color-tile-sky);
+}
+
+.text {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.cover {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.meta {
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: clamp(34px, 4.4vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 14px;
+}
+
+.counts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.like,
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.like {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+}
+
+.liked {
+  color: var(--color-route);
+}
+
+@media (max-width: 720px) {
+  .text,
+  .cover {
+    flex-basis: 100%;
+  }
+}
