@@ -9,7 +9,7 @@ import com.crumbly.backend.course.entity.Course;
 import com.crumbly.backend.course.entity.CourseStop;
 import com.crumbly.backend.course.entity.CourseTag;
 import com.crumbly.backend.course.repository.CourseRepository;
-import com.crumbly.backend.course.repository.CourseRepository.LikeCount;
+import com.crumbly.backend.course.repository.CourseRepository.CourseCount;
 import com.crumbly.backend.course.repository.CourseRepository.Nickname;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -75,8 +75,9 @@ public class CourseReader {
             .stream().filter(Course::isPublic).collect(Collectors.toMap(Course::getId, Function.identity()));
         Map<Long, String> nicknames = findNicknames(
             Stream.concat(found.stream(), sources.values().stream()).map(Course::getUserId));
-        Map<Long, Long> likes = courses.countLikes(found.stream().map(Course::getId).toList()).stream()
-            .collect(Collectors.toMap(LikeCount::getId, LikeCount::getLikeCount));
+        List<Long> courseIds = found.stream().map(Course::getId).toList();
+        Map<Long, Long> likes = toMap(courses.countLikes(courseIds));
+        Map<Long, Long> takers = toMap(courses.countTakers(courseIds));
         Set<Long> liked = viewerId == null ? Set.of() : new HashSet<>(courses.findLikedCourseIds(viewerId));
 
         return found.stream().map(course -> {
@@ -90,6 +91,7 @@ public class CourseReader {
                 course.getStops().stream().map(stop -> toStop(stop, showTips)).toList(),
                 course.getCoverImageUrl(), course.getVisitedOn(), course.isPublic(), course.isTipPublic(),
                 course.getViewCount(), likes.getOrDefault(course.getId(), 0L), liked.contains(course.getId()),
+                takers.getOrDefault(course.getId(), 0L),
                 source == null ? null
                     : new SourceResponse(source.getId(), source.getTitle(), nicknames.get(source.getUserId())));
         }).toList();
@@ -99,6 +101,10 @@ public class CourseReader {
         Collection<Long> ids = userIds.collect(Collectors.toSet());
         if (ids.isEmpty()) return Map.of();
         return courses.findNicknames(ids).stream().collect(Collectors.toMap(Nickname::getId, Nickname::getNickname));
+    }
+
+    private static Map<Long, Long> toMap(List<CourseCount> counts) {
+        return counts.stream().collect(Collectors.toMap(CourseCount::getId, CourseCount::getTotal));
     }
 
     private static StopResponse toStop(CourseStop stop, boolean showTip) {

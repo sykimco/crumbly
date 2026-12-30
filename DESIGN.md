@@ -153,7 +153,7 @@ components:
 | 하는 일 | 컴포넌트 |
 | --- | --- |
 | 화면 제목, 소제목 | `PageHeader`, `SectionTitle`, `BackLink`, `MoreLink` |
-| 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton` |
+| 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton`, `CopyLinkButton` |
 | 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬) |
 | 여러 개 고르기 | `ChoiceGrid`(빵 종류), `TraitPicker`(특징 태그), `TagInput`(직접 적는 태그) |
 | 입력 | `Field`, `TextField`, `TextArea`, `SearchField`, `ToggleSwitch` |
@@ -196,6 +196,8 @@ components:
 - 여러 동네를 지나는 코스는 동네별 화면에서 지나는 동네마다 보여준다.
 - 시간은 `describeMinutes`로 "약 1시간 5분"처럼 5분 단위로 올려서 적는다. 총 소요시간을 크게 보여주는 화면에는 무엇을 더한 시간인지(`ESTIMATE_NOTE`) 함께 적는다.
 - 이동수단은 코스의 대표 하나를 고르고, 필요한 구간만 따로 바꾼다. 대표를 바꾸면 따로 바꾸지 않은 구간만 따라간다.
+- 가져온 코스는 만들 때와 공개한 뒤 모두 `CourseSource`로 원본을 밝힌다. 원본이 비공개가 되거나 지워지면 적지 않는다.
+- 코스 상세의 주된 버튼은 남의 코스면 "이 코스 가져오기", 내 코스면 "코스 고치기"다. 가져간 사람이 없으면 0명이라고 적지 않는다.
 - 코스를 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
 - 갈 코스는 나만 볼 수 있다. 다녀온 날이 있고 빵집이 두 곳 이상이어야 공개할 수 있으며, 안 될 때는 이유를 적는다.
 

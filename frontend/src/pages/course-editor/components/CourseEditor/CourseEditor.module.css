@@ -17,11 +17,6 @@
   min-width: 0;
 }
 
-.source {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
