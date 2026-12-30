@@ -1,5 +1,6 @@
 package com.crumbly.backend.course.service;
 
+import com.crumbly.backend.course.dto.CourseCountsResponse;
 import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.CourseResponse.SourceResponse;
 import com.crumbly.backend.course.dto.CourseResponse.StopResponse;
@@ -7,8 +8,11 @@ import com.crumbly.backend.course.dto.TipResponse;
 import com.crumbly.backend.course.entity.Course;
 import com.crumbly.backend.course.entity.CourseStop;
 import com.crumbly.backend.course.entity.CourseTag;
+import com.crumbly.backend.course.entity.Transport;
 import com.crumbly.backend.course.repository.CourseRepository;
 import com.crumbly.backend.course.repository.CourseRepository.CourseCount;
+import com.crumbly.backend.course.repository.CourseRepository.NamedCount;
+import com.crumbly.backend.course.repository.CourseRepository.TransportCount;
 import com.crumbly.backend.user.AuthorResponse;
 import com.crumbly.backend.user.UserService;
 import org.springframework.http.HttpStatus;
@@ -17,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalTime;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +36,8 @@ import java.util.stream.Stream;
 @Transactional(readOnly = true)
 public class CourseReader {
 
+    private static final int POPULAR_SIZE = 10;
+
     private final CourseRepository courses;
     private final UserService users;
 
@@ -39,8 +46,29 @@ public class CourseReader {
         this.users = users;
     }
 
-    public List<CourseResponse> getPublicCourses(Long viewerId) {
-        return toResponses(courses.findPublic(), viewerId);
+    /** district와 transport가 null이면 거르지 않는다. */
+    public List<CourseResponse> getPublicCourses(String district, Transport transport, Long viewerId) {
+        return toResponses(courses.findPublic(district, transport), viewerId);
+    }
+
+    /** 좋아요를 많이 받은 코스를 순위대로 돌려준다. */
+    public List<CourseResponse> getPopularCourses(Long viewerId) {
+        List<Long> ranked = courses.findPopularIds(POPULAR_SIZE);
+        if (ranked.isEmpty()) return List.of();
+        // 빵집을 함께 불러오면 순위 순서가 사라지므로 다시 맞춘다.
+        List<Course> found = courses.findAllWithStops(ranked).stream()
+            .sorted(Comparator.comparingInt(course -> ranked.indexOf(course.getId()))).toList();
+        return toResponses(found, viewerId);
+    }
+
+    public CourseCountsResponse getCounts() {
+        Map<String, Long> districts = courses.countPublicByDistrict().stream()
+            .collect(Collectors.toMap(NamedCount::getName, NamedCount::getTotal));
+        Map<Transport, Long> transports = courses.countPublicByTransport().stream()
+            .collect(Collectors.toMap(TransportCount::getTransport, TransportCount::getTotal));
+        // 코스마다 대표 이동수단이 하나씩이라 더하면 전체 수가 된다. 동네는 겹쳐서 셀 수 있다.
+        long total = transports.values().stream().mapToLong(Long::longValue).sum();
+        return new CourseCountsResponse(total, districts, transports);
     }
 
     public List<CourseResponse> getMyCourses(long userId) {
