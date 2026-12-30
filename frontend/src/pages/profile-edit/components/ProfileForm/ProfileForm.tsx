@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { updateMyProfile } from '../../../../features/user/api'
 import ProfilePreview from '../../../../features/user/components/ProfilePreview/ProfilePreview'
-import type { ProfileInput } from '../../../../features/user/types'
+import type { Profile, ProfileInput } from '../../../../features/user/types'
 import Button from '../../../../shared/components/Button/Button'
 import ButtonLink from '../../../../shared/components/Button/ButtonLink'
 import ChoiceGrid from '../../../../shared/components/ChoiceGrid/ChoiceGrid'
@@ -20,13 +20,15 @@ const MAX_NICKNAME = 10
 const MAX_INTRODUCTION = 100
 const MAX_BREADS = 3
 
-function ProfileForm({ initial }: { initial: ProfileInput }) {
+function ProfileForm({ initial }: { initial: Profile }) {
   const navigate = useNavigate()
-  const { nickname, avatar, photoUrl, introduction, favoriteBreads, traits } = initial
-  const [profile, setProfile] = useState<ProfileInput>({ nickname, avatar, photoUrl, introduction, favoriteBreads, traits })
+  const { nickname, avatar, introduction, favoriteBreads, traits } = initial
+  const [profile, setProfile] = useState<ProfileInput>({ nickname, avatar, introduction, favoriteBreads, traits })
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
-  const nicknameValid = profile.nickname.trim().length >= 2
+  /** 다른 사람이 쓰고 있어서 저장하지 못한 닉네임 */
+  const [takenNickname, setTakenNickname] = useState<string | null>(null)
+  const nicknameError = findNicknameError(profile.nickname.trim(), takenNickname)
 
   function change(next: Partial<ProfileInput>) {
     setProfile((current) => ({ ...current, ...next }))
@@ -34,16 +36,20 @@ function ProfileForm({ initial }: { initial: ProfileInput }) {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    if (!nicknameValid) return
+    if (nicknameError) return
     setSaving(true)
     setFailed(false)
     try {
-      await updateMyProfile({ ...profile, nickname: profile.nickname.trim(), introduction: profile.introduction.trim() })
-      navigate('/mypage')
+      const input = { ...profile, nickname: profile.nickname.trim(), introduction: profile.introduction.trim() }
+      if (await updateMyProfile(input) === 'saved') {
+        navigate('/mypage')
+        return
+      }
+      setTakenNickname(input.nickname)
     } catch {
       setFailed(true)
-      setSaving(false)
     }
+    setSaving(false)
   }
 
   return (
@@ -51,13 +57,13 @@ function ProfileForm({ initial }: { initial: ProfileInput }) {
       <PageHeader eyebrow="마이페이지" title="프로필 수정" description="다른 사람에게 보이는 내 모습을 바꿔보세요." />
       <div className={styles.columns}>
         <div className={styles.fields}>
-          <AvatarPicker avatar={profile.avatar} photoUrl={profile.photoUrl} onChange={change} />
+          <AvatarPicker avatar={profile.avatar} onChange={(next) => change({ avatar: next })} />
           <TextField
             label="닉네임"
             value={profile.nickname}
             maxLength={MAX_NICKNAME}
-            invalid={!nicknameValid}
-            hint={nicknameValid ? '코스와 댓글에 이 이름이 보여요.' : '두 글자 이상 적어주세요.'}
+            invalid={nicknameError !== null}
+            hint={nicknameError ?? '코스와 댓글에 이 이름이 보여요.'}
             counter={`${profile.nickname.length} / ${MAX_NICKNAME}`}
             onChange={(event) => change({ nickname: event.target.value })}
           />
@@ -84,14 +90,20 @@ function ProfileForm({ initial }: { initial: ProfileInput }) {
         </div>
 
         <aside className={styles.side} aria-label="미리보기">
-          <Field label="이렇게 보여요"><ProfilePreview profile={profile} /></Field>
-          <Button type="submit" size="large" disabled={!nicknameValid || saving}>저장하기</Button>
+          <Field label="이렇게 보여요"><ProfilePreview profile={{ ...initial, ...profile }} /></Field>
+          <Button type="submit" size="large" disabled={nicknameError !== null || saving}>저장하기</Button>
           <ButtonLink variant="text" to="/mypage">취소</ButtonLink>
           {failed && <p className="error-text" role="alert">저장하지 못했어요. 다시 시도해주세요.</p>}
         </aside>
       </div>
     </form>
   )
+}
+
+function findNicknameError(nickname: string, taken: string | null) {
+  if (nickname.length < 2) return '두 글자 이상 적어주세요.'
+  if (nickname === taken) return '다른 사람이 쓰고 있어요. 다른 이름을 적어주세요.'
+  return null
 }
 
 export default ProfileForm

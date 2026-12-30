@@ -24,6 +24,11 @@
   margin-top: 10px;
 }
 
+.buttons {
+  display: flex;
+  gap: 16px;
+}
+
 .count {
   color: var(--color-text-tertiary);
   font-size: 14px;

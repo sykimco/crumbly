@@ -37,3 +37,9 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-left: -4px;
+}

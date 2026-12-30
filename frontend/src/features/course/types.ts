@@ -53,6 +53,8 @@ export interface CourseComment {
   commentId: number
   author: Author
   writtenOn: string
+  /** 쓴 뒤에 고쳤는지 */
+  edited: boolean
   text: string
 }
 
