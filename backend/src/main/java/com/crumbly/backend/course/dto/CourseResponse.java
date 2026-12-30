@@ -22,6 +22,8 @@ public record CourseResponse(
     int viewCount,
     long likeCount,
     boolean liked,
+    /** 이 코스를 가져간 사람 수 */
+    long takenCount,
     SourceResponse source
 ) {
     public record StopResponse(

@@ -73,18 +73,27 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     List<Long> findLikedCourseIds(long userId);
 
     @Query(value = """
-        select course_id as id, count(*) as likeCount from course_like
+        select course_id as id, count(*) as total from course_like
         where course_id in (:courseIds) group by course_id
         """, nativeQuery = true)
-    List<LikeCount> countLikes(Collection<Long> courseIds);
+    List<CourseCount> countLikes(Collection<Long> courseIds);
+
+    /** 코스를 가져간 사람 수. 한 사람이 여러 번 가져가도 한 명이고, 만든 사람은 세지 않는다. */
+    @Query("""
+        select source.id as id, count(distinct taken.userId) as total
+        from Course taken join Course source on source.id = taken.sourceCourseId
+        where source.id in :courseIds and taken.userId <> source.userId
+        group by source.id
+        """)
+    List<CourseCount> countTakers(Collection<Long> courseIds);
 
     @Query(value = "select id, nickname from users where id in (:userIds)", nativeQuery = true)
     List<Nickname> findNicknames(Collection<Long> userIds);
 
-    interface LikeCount {
+    interface CourseCount {
         Long getId();
 
-        Long getLikeCount();
+        Long getTotal();
     }
 
     interface Nickname {
