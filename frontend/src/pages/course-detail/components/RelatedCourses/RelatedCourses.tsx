@@ -1,7 +1,7 @@
 import { getPublicCourses } from '../../../../features/course/api'
-import CourseCard from '../../../../features/course/components/CourseCard/CourseCard'
+import CourseGrid from '../../../../features/course/components/CourseGrid/CourseGrid'
 import type { Course } from '../../../../features/course/types'
-import ViewLikeCount from '../../../../shared/components/ViewLikeCount/ViewLikeCount'
+import SectionTitle from '../../../../shared/components/SectionTitle/SectionTitle'
 import { useAsync } from '../../../../shared/hooks/useAsync'
 import styles from './RelatedCourses.module.css'
 
@@ -18,17 +18,8 @@ function RelatedCourses({ course }: { course: Course }) {
 
   return (
     <section className={styles.section} aria-labelledby="related-title">
-      <h2 id="related-title" className="section-title">같은 빵집을 지나는 다른 코스</h2>
-      <div className={`course-grid ${styles.grid}`}>
-        {related.map((other) => (
-          <CourseCard
-            key={other.courseId}
-            course={other}
-            to={`/course/${other.courseId}`}
-            footer={<ViewLikeCount views={other.viewCount} likes={other.likeCount} />}
-          />
-        ))}
-      </div>
+      <SectionTitle id="related-title">같은 빵집을 지나는 다른 코스</SectionTitle>
+      <CourseGrid courses={related} />
     </section>
   )
 }

@@ -1,11 +1,11 @@
-import type { BreadName } from '../../shared/lib/bread'
+import type { BreadKind } from '../../shared/lib/bread'
+import type { Author } from '../../shared/types/author'
 
-export interface UserProfile {
-  userId: number
-  nickname: string
-  avatar: BreadName
+export interface UserProfile extends Author {
   introduction: string
-  favoriteBreads: BreadName[]
+  favoriteBreads: BreadKind[]
+  /** 취향 태그. 정해진 것 말고 직접 적은 것도 들어 있다. */
+  traits: string[]
   followerCount: number
   followingCount: number
   isMe: boolean
@@ -13,4 +13,7 @@ export interface UserProfile {
   isFollowing: boolean
 }
 
-export type ProfileInput = Pick<UserProfile, 'nickname' | 'avatar' | 'introduction' | 'favoriteBreads'>
+export type ProfileInput = Pick<
+  UserProfile,
+  'nickname' | 'avatar' | 'photoUrl' | 'introduction' | 'favoriteBreads' | 'traits'
+>

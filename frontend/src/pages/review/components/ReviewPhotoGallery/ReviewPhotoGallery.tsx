@@ -15,4 +15,4 @@ function ReviewPhotoGallery() {
   );
 }
 
-export default ReviewPhotoGallery;
+export default ReviewPhotoGallery;

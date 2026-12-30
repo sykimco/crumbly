@@ -66,4 +66,4 @@ function StampBookPage() {
   );
 }
 
-export default StampBookPage;
+export default StampBookPage;

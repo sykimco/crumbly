@@ -1,0 +1,12 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.link:hover {
+  color: var(--color-brand);
+}

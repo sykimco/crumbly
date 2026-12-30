@@ -12,4 +12,4 @@ function ReviewTag({ label }: ReviewTagProps) {
   );
 }
 
-export default ReviewTag;
+export default ReviewTag;

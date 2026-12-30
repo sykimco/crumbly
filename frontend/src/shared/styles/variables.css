@@ -1,53 +1,58 @@
 /* 값과 쓰임은 저장소 루트의 DESIGN.md를 따른다. */
 :root {
-  /* Brand */
+  /* Brand: 선택한 상태, 아이콘, 강조 글자, 지도 */
   --color-brand: #8c4d12;
-  --color-primary: #ff9a2e;
-  --color-primary-hover: #f58a14;
-  --color-on-primary: #2e1f17;
+  --color-on-brand: #ffffff;
 
-  /* 방문 번호, 지도 경로, 초점 테두리 */
-  --color-route: #d1440c;
-  --color-on-route: #ffffff;
-  --color-accent-text: #a83508;
+  /* 다음 행동으로 이어지는 버튼 */
+  --color-primary: #3b2417;
+  --color-primary-hover: #5a3a27;
+  --color-on-primary: #ffffff;
 
   /* Background */
   --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-soft: #faf5f1;
-  --color-backdrop: rgba(46, 31, 23, 0.55);
+  --color-surface-soft: #faf4ec;
+  --color-surface-wash: #fff5e2;
+  --color-surface-pill: #faf1e6;
+  --color-backdrop: rgba(0, 0, 0, 0.4);
 
-  /* 파스텔 색면 */
-  --color-tile-butter: #ffdc80;
-  --color-tile-sky: #c4e4ee;
-  --color-tile-peach: #ffd0c1;
-  --color-tile-sage: #d6e8bd;
-  --color-tile-cream: #f6ebdf;
+  /* 빵 그림 바탕 */
+  --color-tile-cream: #faf1e6;
+  --color-tile-peach: #ffe0d6;
+  --color-tile-sand: #f6e2c4;
+  --color-tile-butter: #ffe9a6;
+  --color-tile-sage: #dcefd2;
 
   /* Text */
   --color-text-primary: #2e1f17;
   --color-text-secondary: #6f5c52;
+  --color-text-tertiary: #75645a;
+
+  /* State */
+  --color-star: #e8a317;
+  --color-no-wait: #4f6b2f;
+  --color-error: #b0432a;
 
   /* Border */
-  --color-border: #f0e6df;
-  --color-border-soft: #cbb8ac;
+  --color-border: #eadfd6;
+  --color-border-soft: #f0e6df;
+  --color-border-option: #d9c8ba;
+  --color-border-section: #a08a7d;
   --color-border-field: #8a776c;
-  --color-border-strong: #2e1f17;
 
   /* Layout */
-  --header-height: 77px;
+  --header-height: 90px;
 
   /* Radius */
-  --radius-hero: 32px;
-  --radius-card: 24px;
-  --radius-cover: 20px;
-  --radius-thumb: 16px;
-  --radius-field: 14px;
+  --radius-control: 6px;
+  --radius-image: 12px;
+  --radius-option: 16px;
+  --radius-card: 20px;
   --radius-pill: 999px;
 
   /* Shadow */
-  --shadow-card: 0 2px 16px rgba(90, 60, 30, 0.13);
-  --shadow-float: 0 10px 28px rgba(122, 74, 10, 0.16);
-  --shadow-pin: 0 4px 12px rgba(46, 31, 23, 0.28);
-  --shadow-modal: 0 24px 60px rgba(46, 31, 23, 0.3);
+  --shadow-header: 1px 1px 6px rgba(26, 26, 26, 0.12);
+  --shadow-card: 0 0 20px rgba(122, 74, 10, 0.13);
+  --shadow-float: 0 12px 40px rgba(46, 31, 23, 0.24);
 }

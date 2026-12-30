@@ -1,81 +1,49 @@
-import { useState } from 'react'
 import { useSession } from '../../features/auth/session'
-import { getPublicCourses } from '../../features/course/api'
-import AuthorButton from '../../features/course/components/AuthorButton/AuthorButton'
-import CourseCard from '../../features/course/components/CourseCard/CourseCard'
-import type { Transport } from '../../features/course/types'
-import Button from '../../shared/components/Button/Button'
-import EmptyState from '../../shared/components/EmptyState/EmptyState'
+import { getBakeryTips, getPublicCourses } from '../../features/course/api'
+import CourseGrid from '../../features/course/components/CourseGrid/CourseGrid'
+import TipGrid from '../../features/course/components/TipGrid/TipGrid'
+import MoreLink from '../../shared/components/MoreLink/MoreLink'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
-import ViewLikeCount from '../../shared/components/ViewLikeCount/ViewLikeCount'
+import SectionTitle from '../../shared/components/SectionTitle/SectionTitle'
 import { useAsync } from '../../shared/hooks/useAsync'
-import { formatMonthDay } from '../../shared/lib/date'
-import AuthorModal from '../components/AuthorModal'
-import HomeHero from './components/HomeHero/HomeHero'
+import HomeBanner from './components/HomeBanner/HomeBanner'
+import QuickLinks from './components/QuickLinks/QuickLinks'
 import styles from './HomePage.module.css'
+
+const COUNT = { banner: 3, tips: 3, courses: 6 }
+
+async function loadPage() {
+  const [courses, tips] = await Promise.all([getPublicCourses(), getBakeryTips()])
+  return { courses, tips }
+}
 
 function HomePage() {
   const { profile } = useSession()
-  const { data: courses, failed } = useAsync(getPublicCourses, String(profile?.id))
-  const [district, setDistrict] = useState('')
-  const [transport, setTransport] = useState<Transport | ''>('')
-  const [authorId, setAuthorId] = useState<number | null>(null)
+  const { data, failed } = useAsync(loadPage, String(profile?.id))
 
-  const visible = courses?.filter((course) =>
-    (!district || course.stops.some((stop) => stop.district === district))
-    && (!transport || course.transport === transport))
-
-  function resetFilter() {
-    setDistrict('')
-    setTransport('')
-  }
+  if (!data) return <PageStatus failed={failed} failedMessage="코스를 불러오지 못했어요." />
 
   return (
-    <div className="container">
-      <HomeHero
-        district={district}
-        transport={transport}
-        onDistrictChange={setDistrict}
-        onTransportChange={setTransport}
-      />
+    <>
+      <HomeBanner courses={data.courses.slice(0, COUNT.banner)} />
+      <QuickLinks />
 
-      <section id="courses" aria-labelledby="courses-title">
-        <div className={styles.heading}>
-          <h2 id="courses-title" className="section-title">직접 다녀온 코스</h2>
-          {visible && <span className={styles.count}>{visible.length}개</span>}
-        </div>
-
-        {!visible && <PageStatus failed={failed} failedMessage="코스를 불러오지 못했어요." />}
-
-        {visible?.length === 0 && (
-          <EmptyState
-            message="이 조건으로 다녀온 코스가 아직 없어요."
-            action={<Button variant="secondary" onClick={resetFilter}>전체 코스 보기</Button>}
-          />
-        )}
-
-        <div className="course-grid">
-          {visible?.map((course) => (
-            <CourseCard
-              key={course.courseId}
-              course={course}
-              to={`/course/${course.courseId}`}
-              footer={(
-                <>
-                  <span className={styles.author}>
-                    <AuthorButton author={course.author} onClick={setAuthorId} />
-                    {course.visitedOn && <span>{formatMonthDay(course.visitedOn)} 다녀옴</span>}
-                  </span>
-                  <ViewLikeCount views={course.viewCount} likes={course.likeCount} />
-                </>
-              )}
-            />
-          ))}
+      <section className={styles.tips} aria-labelledby="home-tips">
+        <div className="container-inline wide">
+          <SectionTitle id="home-tips" action={<MoreLink to="/bakery-tips">전체 보기</MoreLink>}>
+            다녀온 사람이 남긴 한 줄
+          </SectionTitle>
+          <div className={styles.content}><TipGrid tips={data.tips.slice(0, COUNT.tips)} /></div>
         </div>
       </section>
 
-      <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} />
-    </div>
+      <section className={`container-inline wide ${styles.courses}`} aria-labelledby="home-courses">
+        <SectionTitle id="home-courses" action={<MoreLink to="/course/explore">전체 보기</MoreLink>}>
+          최근에 다녀온 코스
+        </SectionTitle>
+        <div className={styles.content}><CourseGrid courses={data.courses.slice(0, COUNT.courses)} /></div>
+      </section>
+    </>
   )
 }
 

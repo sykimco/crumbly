@@ -34,7 +34,7 @@ function Modal({ label, onClose, children }: ModalProps) {
     >
       <div className={styles.content}>
         {children}
-        <IconButton className={styles.close} icon={closeIcon} label="닫기" tone="white" onClick={onClose} />
+        <IconButton className={styles.close} icon={closeIcon} label="닫기" onClick={onClose} />
       </div>
     </dialog>
   )

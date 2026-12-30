@@ -1,0 +1,86 @@
+.panel {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 380px;
+  padding: 18px 22px 20px;
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -10px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.count {
+  color: var(--color-brand);
+}
+
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.bakery {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.picture {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.district {
+  display: block;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.district {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.empty {
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+}
+
+.action {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

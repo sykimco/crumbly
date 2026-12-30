@@ -1,0 +1,6 @@
+/* 글자가 바뀌어도 옆 내용이 움직이지 않게 폭을 고정한다. */
+.button {
+  flex: none;
+  width: 100px;
+  padding: 0;
+}

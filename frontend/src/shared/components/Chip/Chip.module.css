@@ -1,13 +1,40 @@
 .chip {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-soft);
-  font-weight: 700;
+  background: transparent;
 }
 
-.selected {
-  color: var(--color-surface);
-  background-color: var(--color-text-primary);
+.chip:disabled {
+  opacity: 0.4;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+}
+
+.filled .label {
+  min-height: 44px;
+  padding: 0 16px;
+  background-color: var(--color-surface-pill);
+  font-weight: 600;
+}
+
+.filled[aria-pressed='true'] .label {
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+}
+
+.quiet .label {
+  padding: 5px 11px;
+  color: var(--color-text-secondary);
+}
+
+.quiet[aria-pressed='true'] .label {
+  color: var(--color-on-brand);
+  background-color: var(--color-text-secondary);
+  font-weight: 700;
 }

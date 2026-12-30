@@ -3,9 +3,9 @@
  * 소유권과 공개 범위는 그때 서버가 다시 확인해야 한다.
  */
 import { today } from '../../shared/lib/date'
-import { findSamplePerson, isSignedIn, sampleMe } from '../../shared/samples/people'
+import { findSampleAuthor, isSignedIn } from '../../shared/samples/people'
 import { sampleComments, sampleCourses, type StoredComment, type StoredCourse } from './samples'
-import type { BakeryTip, Course, CourseAuthor, CourseComment, PlanInput, VisitInput } from './types'
+import type { BakeryTip, Course, CourseComment, CourseContent, PlanInput, VisitInput } from './types'
 
 let nextId = 1000
 
@@ -41,8 +41,11 @@ export async function getBakeryTips(bakeryId?: number): Promise<BakeryTip[]> {
     .filter((stop) => stop.tip && (bakeryId === undefined || stop.bakeryId === bakeryId))
     .map((stop) => ({
       courseId: course.courseId,
+      courseTitle: course.title,
       bakeryId: stop.bakeryId,
-      author: toAuthor(course.authorId),
+      bakeryName: stop.name,
+      district: stop.district,
+      author: findSampleAuthor(course.authorId),
       visitedOn: course.visitedOn ?? '',
       arrivedAt: stop.arrivedAt,
       waitMinutes: stop.waitMinutes,
@@ -54,20 +57,23 @@ export async function createPlan(input: PlanInput): Promise<Course> {
   const course: StoredCourse = {
     courseId: nextId++, authorId: 'me', visitedOn: null, isPublic: false, coverImageUrl: null,
     viewCount: 0, likeCount: 0, liked: false, sourceCourseId: input.sourceCourseId,
-    title: input.title, transport: input.transport, stops: toStops(input),
+    ...toContent(input), stops: toStops(input),
   }
   sampleCourses.unshift(course)
   return toCourse(course)
 }
 
 export async function updatePlan(courseId: number, input: PlanInput): Promise<Course> {
-  const { title, transport } = input
-  return toCourse(Object.assign(findMine(courseId), { title, transport, stops: toStops(input) }))
+  return toCourse(Object.assign(findMine(courseId), { ...toContent(input), stops: toStops(input) }))
 }
 
 /** 갈 코스에 다녀온 날과 기록을 남기거나, 이미 남긴 기록을 고친다. */
 export async function saveVisit(courseId: number, input: VisitInput): Promise<Course> {
   return toCourse(Object.assign(findMine(courseId), input))
+}
+
+export async function setPublic(courseId: number, isPublic: boolean): Promise<Course> {
+  return toCourse(Object.assign(findMine(courseId), { isPublic }))
 }
 
 export async function setLiked(courseId: number, liked: boolean): Promise<Course> {
@@ -111,28 +117,27 @@ function hasBakery(course: StoredCourse, bakeryId: number) {
   return course.stops.some((stop) => stop.bakeryId === bakeryId)
 }
 
+function toContent({ title, transport, introduction, kinds, tags }: PlanInput): CourseContent {
+  return { title, transport, introduction, kinds, tags }
+}
+
 function toStops(input: PlanInput) {
   return input.bakeries.map(({ bakeryId, name, district, latitude, longitude }) => ({
     bakeryId, name, district, latitude, longitude, arrivedAt: null, waitMinutes: null, tip: '',
   }))
 }
 
-function toAuthor(authorId: number | 'me'): CourseAuthor {
-  const { userId, nickname, avatar } = authorId === 'me' ? sampleMe : findSamplePerson(authorId)
-  return { userId, nickname, avatar }
-}
-
 function toComment({ commentId, authorId, writtenOn, text }: StoredComment): CourseComment {
-  return { commentId, author: toAuthor(authorId), writtenOn, text }
+  return { commentId, author: findSampleAuthor(authorId), writtenOn, text }
 }
 
 function toCourse({ authorId, sourceCourseId, ...course }: StoredCourse): Course {
   const source = sampleCourses.find((item) => item.courseId === sourceCourseId)
   return {
     ...course,
-    author: toAuthor(authorId),
+    author: findSampleAuthor(authorId),
     source: source
-      ? { courseId: source.courseId, title: source.title, authorNickname: toAuthor(source.authorId).nickname }
+      ? { courseId: source.courseId, title: source.title, authorNickname: findSampleAuthor(source.authorId).nickname }
       : null,
   }
 }

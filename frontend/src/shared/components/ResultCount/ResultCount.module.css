@@ -1,0 +1,8 @@
+.count {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.number {
+  color: var(--color-brand);
+}

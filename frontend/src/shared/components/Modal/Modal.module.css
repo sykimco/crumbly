@@ -4,10 +4,10 @@
   padding: 0;
   overflow: auto;
   border: 0;
-  border-radius: var(--radius-hero);
+  border-radius: var(--radius-card);
   color: var(--color-text-primary);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-float);
 }
 
 .dialog::backdrop {
@@ -20,6 +20,6 @@
 
 .close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
 }

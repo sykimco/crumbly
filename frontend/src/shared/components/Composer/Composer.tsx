@@ -1,0 +1,60 @@
+import { useState, type FormEvent, type ReactNode } from 'react'
+import Button from '../Button/Button'
+import styles from './Composer.module.css'
+
+interface ComposerProps {
+  label: string
+  placeholder: string
+  /** 글을 저장했으면 true. true면 적은 내용을 비운다. */
+  onSubmit: (text: string) => Promise<boolean>
+  /** 글 말고 더 필요한 것이 있으면 false */
+  ready?: boolean
+  /** 글 칸 위에 놓을 입력. 예: 별점 */
+  children?: ReactNode
+}
+
+const MAX_LENGTH = 300
+
+/** 댓글과 리뷰를 쓰는 칸 */
+function Composer({ label, placeholder, onSubmit, ready = true, children }: ComposerProps) {
+  const [draft, setDraft] = useState('')
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const text = draft.trim()
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (!text || !ready || sending) return
+    setSending(true)
+    setFailed(false)
+    try {
+      if (await onSubmit(text)) setDraft('')
+    } catch {
+      setFailed(true)
+    } finally {
+      setSending(false)
+    }
+  }
+
+  return (
+    <form className={styles.box} onSubmit={handleSubmit}>
+      {children}
+      <textarea
+        className={styles.text}
+        aria-label={label}
+        rows={3}
+        maxLength={MAX_LENGTH}
+        placeholder={placeholder}
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+      />
+      <div className={styles.footer}>
+        <span className={styles.count}>{draft.length} / {MAX_LENGTH}</span>
+        <Button type="submit" disabled={!text || !ready || sending}>등록</Button>
+      </div>
+      {failed && <p className="error-text" role="alert">저장하지 못했어요. 다시 시도해주세요.</p>}
+    </form>
+  )
+}
+
+export default Composer

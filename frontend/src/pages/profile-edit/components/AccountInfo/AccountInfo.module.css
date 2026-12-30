@@ -1,0 +1,15 @@
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 15px 18px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-soft);
+}
+
+.note {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}

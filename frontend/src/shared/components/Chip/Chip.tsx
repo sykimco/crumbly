@@ -1,22 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ButtonHTMLAttributes } from 'react'
 import styles from './Chip.module.css'
 
-interface ChipProps {
+interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   selected: boolean
-  onClick: () => void
-  children: ReactNode
+  /** quiet는 조건이 많은 자리에서 고른 것만 바탕을 칠한다. */
+  look?: 'filled' | 'quiet'
 }
 
-/** 여러 개 중에서 고르는 글자 버튼 */
-function Chip({ selected, onClick, children }: ChipProps) {
+/** 여러 개 중에서 고르는 알약 모양 버튼 */
+function Chip({ selected, look = 'filled', children, ...props }: ChipProps) {
   return (
-    <button
-      type="button"
-      className={`${styles.chip} ${selected ? styles.selected : ''}`}
-      aria-pressed={selected}
-      onClick={onClick}
-    >
-      {children}
+    <button type="button" className={`${styles.chip} ${styles[look]}`} aria-pressed={selected} {...props}>
+      <span className={styles.label}>{children}</span>
     </button>
   )
 }

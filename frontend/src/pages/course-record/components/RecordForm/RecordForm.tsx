@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { saveVisit } from '../../../../features/course/api'
 import type { Course } from '../../../../features/course/types'
+import PageHeader from '../../../../shared/components/PageHeader/PageHeader'
 import TextField from '../../../../shared/components/TextField/TextField'
 import { today } from '../../../../shared/lib/date'
 import { useVisitRecord } from '../../useVisitRecord'
@@ -11,9 +12,13 @@ import styles from './RecordForm.module.css'
 
 function RecordForm({ course }: { course: Course }) {
   const navigate = useNavigate()
+
   const {
-    record, publicBlocker, canSave, setVisitedOn, setCoverImageUrl, setPublic, updateStop, skipStop,
-  } = useVisitRecord(course)
+    record, publicBlocker, canSave,
+    setVisitedOn, setCoverImageUrl,
+    setPublic, setTipPublic,
+    updateStop, skipStop,
+} = useVisitRecord(course)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -22,7 +27,7 @@ function RecordForm({ course }: { course: Course }) {
     setFailed(false)
     try {
       await saveVisit(course.courseId, record)
-      navigate('/course/my')
+      navigate('/course/my?tab=visited')
     } catch {
       setFailed(true)
       setSaving(false)
@@ -30,41 +35,42 @@ function RecordForm({ course }: { course: Course }) {
   }
 
   return (
-    <div className={`container-narrow ${styles.form}`}>
-      <section className={styles.main}>
-        <h1 className="page-title">빵지순례, 어땠어요?</h1>
-        <p className={styles.description}>기억나는 것만 적어도 충분해요.</p>
-
-        <TextField
-          className={styles.date}
-          label="다녀온 날"
-          type="date"
-          max={today()}
-          value={record.visitedOn}
-          onChange={(event) => setVisitedOn(event.target.value)}
-        />
-
-        <ol className={styles.stops}>
-          {record.stops.map((stop) => (
-            <StopRecordCard
-              key={stop.bakeryId}
-              stop={stop}
-              onChange={(change) => updateStop(stop.bakeryId, change)}
-              onSkip={() => skipStop(stop.bakeryId)}
+    <div className="container">
+      <PageHeader eyebrow="내 코스" title="빵지순례, 어땠어요?" description="기억나는 것만 적어도 충분해요." />
+      <div className={styles.columns}>
+        <section className={styles.main} aria-label="다녀온 기록">
+          <div className={styles.date}>
+            <TextField
+              label="다녀온 날"
+              type="date"
+              max={today()}
+              value={record.visitedOn}
+              onChange={(event) => setVisitedOn(event.target.value)}
             />
-          ))}
-        </ol>
-      </section>
-
-      <PublishPanel
-        course={{ ...course, ...record }}
-        publicBlocker={publicBlocker}
-        canSave={canSave && !saving}
-        failed={failed}
-        onCoverChange={setCoverImageUrl}
-        onPublicChange={setPublic}
-        onSave={handleSave}
-      />
+          </div>
+          <ol className={styles.stops}>
+            {record.stops.map((stop, index) => (
+              <StopRecordCard
+                key={stop.bakeryId}
+                order={index + 1}
+                stop={stop}
+                onChange={(change) => updateStop(stop.bakeryId, change)}
+                onSkip={() => skipStop(stop.bakeryId)}
+              />
+            ))}
+          </ol>
+        </section>
+        <PublishPanel
+          course={{ ...course, ...record }}
+          publicBlocker={publicBlocker}
+          canSave={canSave && !saving}
+          failed={failed}
+          onCoverChange={setCoverImageUrl}
+          onTipPublicChange={setTipPublic}
+          onPublicChange={setPublic}
+          onSave={handleSave}
+        />
+      </div>
     </div>
   )
 }

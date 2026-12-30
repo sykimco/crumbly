@@ -1,8 +1,8 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .option {
@@ -13,6 +13,6 @@
   line-height: 0;
 }
 
-.selected {
-  border-color: var(--color-border-strong);
+.option[aria-pressed='true'] {
+  border-color: var(--color-brand);
 }

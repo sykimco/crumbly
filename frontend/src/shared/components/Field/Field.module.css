@@ -1,0 +1,17 @@
+.field {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.note {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  font-weight: 400;
+}

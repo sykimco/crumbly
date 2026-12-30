@@ -1,34 +1,26 @@
-.form {
+.columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
   align-items: start;
-  gap: 44px 56px;
+  gap: 48px 56px;
+  margin-top: 36px;
 }
 
 .main {
   min-width: 0;
 }
 
-.description {
-  margin-top: 8px;
-  color: var(--color-text-secondary);
-  font-size: 17px;
-}
-
 .date {
-  width: min(220px, 100%);
-  margin-top: 26px;
+  max-width: 240px;
 }
 
 .stops {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-top: 30px;
+  margin-top: 36px;
+  border-top: 1px solid var(--color-border-section);
 }
 
 @media (max-width: 960px) {
-  .form {
+  .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }

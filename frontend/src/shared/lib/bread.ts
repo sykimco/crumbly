@@ -1,15 +1,12 @@
-import bagel from '../../assets/breads/bagel.svg'
-import baguette from '../../assets/breads/baguette.svg'
-import creamBun from '../../assets/breads/cream-bun.svg'
-import croissant from '../../assets/breads/croissant.svg'
-import loaf from '../../assets/breads/loaf.svg'
-import madeleine from '../../assets/breads/madeleine.svg'
-import saltBread from '../../assets/breads/salt-bread.svg'
-import soboro from '../../assets/breads/soboro.svg'
+import cake from '../../assets/breads/cake.svg'
+import campagne from '../../assets/breads/campagne.svg'
+import cookie from '../../assets/breads/cookie.svg'
+import morning from '../../assets/breads/morning.svg'
+import pastry from '../../assets/breads/pastry.svg'
+import snack from '../../assets/breads/snack.svg'
 
-export type BreadName =
-  | 'saltBread' | 'loaf' | 'creamBun' | 'croissant'
-  | 'madeleine' | 'bagel' | 'soboro' | 'baguette'
+/** 빵의 큰 분류. 프로필 그림도 이 여섯 가지를 쓴다. */
+export type BreadKind = 'morning' | 'campagne' | 'pastry' | 'snack' | 'cookie' | 'cake'
 
 interface Bread {
   label: string
@@ -17,18 +14,15 @@ interface Bread {
   tile: string
 }
 
-export const BREADS: Record<BreadName, Bread> = {
-  saltBread: { label: '소금빵', image: saltBread, tile: 'var(--color-tile-butter)' },
-  loaf: { label: '식빵', image: loaf, tile: 'var(--color-tile-peach)' },
-  creamBun: { label: '크림빵', image: creamBun, tile: 'var(--color-tile-sage)' },
-  croissant: { label: '크루아상', image: croissant, tile: 'var(--color-tile-sky)' },
-  madeleine: { label: '구움과자', image: madeleine, tile: 'var(--color-tile-sage)' },
-  bagel: { label: '베이글', image: bagel, tile: 'var(--color-tile-butter)' },
-  soboro: { label: '소보로', image: soboro, tile: 'var(--color-tile-sky)' },
-  baguette: { label: '바게트', image: baguette, tile: 'var(--color-tile-peach)' },
+export const BREADS: Record<BreadKind, Bread> = {
+  morning: { label: '식빵·모닝빵', image: morning, tile: 'var(--color-tile-peach)' },
+  campagne: { label: '식사빵·하드계열', image: campagne, tile: 'var(--color-tile-sand)' },
+  pastry: { label: '페이스트리', image: pastry, tile: 'var(--color-tile-butter)' },
+  snack: { label: '간식·조리빵', image: snack, tile: 'var(--color-tile-sage)' },
+  cookie: { label: '구움과자', image: cookie, tile: 'var(--color-tile-sand)' },
+  cake: { label: '케이크·디저트', image: cake, tile: 'var(--color-tile-peach)' },
 }
 
-export const BREAD_NAMES = Object.keys(BREADS) as BreadName[]
+export const BREAD_KINDS = Object.keys(BREADS) as BreadKind[]
 
-/** 공공데이터에는 메뉴가 없어서, 빵집 자리에는 모두 같은 그림을 쓴다. */
-export const BAKERY_BREAD: BreadName = 'loaf'
+export const BREAD_OPTIONS = BREAD_KINDS.map((value) => ({ value, label: BREADS[value].label }))

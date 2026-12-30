@@ -5,24 +5,26 @@ import IconButton from '../IconButton/IconButton'
 import styles from './SearchField.module.css'
 
 interface SearchFieldProps {
+  id?: string
   label: string
   value: string
   onChange: (value: string) => void
   placeholder?: string
 }
 
-function SearchField({ label, value, onChange, placeholder }: SearchFieldProps) {
+function SearchField({ id, label, value, onChange, placeholder }: SearchFieldProps) {
   return (
     <div className={styles.field}>
-      <Icon src={searchIcon} size={20} />
+      <Icon src={searchIcon} />
       <input
+        id={id}
         className={styles.input}
         aria-label={label}
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
       />
-      {value && <IconButton icon={closeIcon} label="검색어 지우기" onClick={() => onChange('')} />}
+      {value && <IconButton icon={closeIcon} iconSize={18} label="검색어 지우기" onClick={() => onChange('')} />}
     </div>
   )
 }

@@ -1,62 +1,71 @@
 import { useState } from 'react'
-import { getFollowers, getFollowings, getMyProfile, setFollowing } from '../../features/user/api'
-import ProfileCard from '../../features/user/components/ProfileCard/ProfileCard'
-import type { UserProfile } from '../../features/user/types'
+import { useLocation, useNavigate } from 'react-router'
+import { useSession } from '../../features/auth/session'
+import { useFavoriteBakeries } from '../../features/bakery/useFavoriteBakeries'
+import ProfileHero from '../../features/user/components/ProfileHero/ProfileHero'
+import Button from '../../shared/components/Button/Button'
 import ButtonLink from '../../shared/components/Button/ButtonLink'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
-import { useAsync } from '../../shared/hooks/useAsync'
-import AuthorModal from '../components/AuthorModal'
-import FavoriteSection from './components/FavoriteSection/FavoriteSection'
-import PeopleSection from './components/PeopleSection/PeopleSection'
+import Tabs from '../../shared/components/Tabs/Tabs'
+import FavoriteList from './components/FavoriteList/FavoriteList'
+import PeopleList from './components/PeopleList/PeopleList'
+import { useMyPeople } from './useMyPeople'
 import styles from './MyPage.module.css'
 
-async function loadPage() {
-  const [me, followers, followings] = await Promise.all([getMyProfile(), getFollowers(), getFollowings()])
-  return { me, followers, followings }
-}
+type Tab = 'favorites' | 'followers' | 'followings'
 
 function MyPage() {
-  const { data, failed, setData } = useAsync(loadPage)
-  const [authorId, setAuthorId] = useState<number | null>(null)
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const { logout } = useSession()
+  const { people, failed, follow } = useMyPeople()
+  // RequireAuth 안에 있어서 항상 로그인한 상태다.
+  const favorites = useFavoriteBakeries(true)
+  const [tab, setTab] = useState<Tab>('favorites')
 
-  if (!data) return <PageStatus failed={failed} failedMessage="마이페이지를 불러오지 못했어요." />
-  const { me, followers, followings } = data
+  if (!people) return <PageStatus failed={failed} failedMessage="마이페이지를 불러오지 못했어요." />
 
-  /** 팔로우를 취소한 사람도 되돌릴 수 있게 목록에 남기고 버튼만 바꾼다. */
-  async function refresh() {
-    const next = await loadPage()
-    const kept = followings.map((person) => (
-      next.followings.find((other) => other.userId === person.userId) ?? { ...person, isFollowing: false }
-    ))
-    const added = next.followings.filter((person) => !followings.some((other) => other.userId === person.userId))
-    setData({ ...next, followings: [...kept, ...added] })
-  }
+  const { me, followers, followings } = people
 
-  async function handleFollow(person: UserProfile, following: boolean) {
-    await setFollowing(person.userId, following)
-    await refresh()
+  async function handleLogout() {
+    // 로그인이 필요한 화면에 있으면 로그인 화면으로 밀려나므로 먼저 홈으로 옮긴다.
+    navigate('/')
+    try {
+      await logout()
+    } catch {
+      navigate('/mypage', { state: { logoutFailed: true } })
+    }
   }
 
   return (
-    <div className="container-narrow">
-      <h1 className="page-title">마이페이지</h1>
-      <div className={styles.columns}>
-        <section aria-label="내 프로필">
-          <ProfileCard profile={me} />
-          <ButtonLink variant="secondary" className={styles.edit} to="/mypage/edit">프로필 수정</ButtonLink>
-        </section>
-        <PeopleSection
-          followers={followers}
-          followings={followings}
-          followerCount={me.followerCount}
-          followingCount={me.followingCount}
-          onFollow={handleFollow}
-          onSelect={setAuthorId}
+    <>
+      <ProfileHero profile={me}>
+        <ButtonLink to="/course/my">내 코스 보기</ButtonLink>
+        <ButtonLink variant="secondary" to="/mypage/edit">프로필 수정</ButtonLink>
+        <Button variant="text" onClick={handleLogout}>로그아웃</Button>
+        {state?.logoutFailed && <p className="error-text" role="alert">로그아웃하지 못했어요. 다시 시도해주세요.</p>}
+      </ProfileHero>
+
+      <div className={`container-inline ${styles.content}`}>
+        <Tabs
+          label="보기"
+          options={[
+            { value: 'favorites', label: '찜한 가게', count: favorites.favorites.length },
+            { value: 'followers', label: '팔로워', count: me.followerCount },
+            { value: 'followings', label: '팔로잉', count: me.followingCount },
+          ]}
+          selected={tab}
+          onSelect={setTab}
         />
+        {tab === 'favorites' && <FavoriteList {...favorites} />}
+        {tab === 'followers' && (
+          <PeopleList people={followers} emptyMessage="아직 팔로워가 없어요. 다녀온 코스를 공개해보세요." onFollow={follow} />
+        )}
+        {tab === 'followings' && (
+          <PeopleList people={followings} emptyMessage="아직 팔로우한 사람이 없어요. 마음에 드는 코스의 글쓴이를 눌러보세요." onFollow={follow} />
+        )}
       </div>
-      <FavoriteSection />
-      <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} onFollowChange={refresh} />
-    </div>
+    </>
   )
 }
 

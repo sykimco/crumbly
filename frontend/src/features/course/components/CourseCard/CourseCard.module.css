@@ -1,38 +1,64 @@
 .card {
+  position: relative;
+  display: block;
   min-width: 0;
 }
 
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
+.cover {
+  height: 220px;
+}
+
+.text {
+  display: block;
+  padding-top: 16px;
+}
+
+.title,
+.meta {
+  display: block;
 }
 
 .title {
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.card:hover .title {
+  color: var(--color-brand);
 }
 
 .meta {
+  margin: 4px 0 10px;
   color: var(--color-text-secondary);
-  font-weight: 600;
 }
 
-.route {
-  margin-top: 8px;
-  font-size: 15px;
+.ranked {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 12px;
-  min-height: 44px;
-  margin-top: 4px;
+.ranked .cover {
+  border-radius: 0;
+}
+
+.ranked .text {
+  padding: 22px 24px 26px;
+}
+
+.rank {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  z-index: 1;
+  min-width: 36px;
+  padding: 9px 12px 10px;
+  border-radius: 0 0 6px 6px;
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
 }

@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow,
+.description {
+  color: var(--color-text-secondary);
+  font-size: 18px;
+}
+
+.title {
+  margin-top: 2px;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 48px;
+}
+
+.description {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}

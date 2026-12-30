@@ -20,7 +20,7 @@ function LoginPage() {
 
   return (
     <div className={styles.page}>
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {error && <p className={`error-text ${styles.error}`} role="alert">{error}</p>}
       <div className={styles.panel}>
         <LoginPanel
           reason="코스를 가져오고, 만들고, 다녀온 기록을 남겨보세요."

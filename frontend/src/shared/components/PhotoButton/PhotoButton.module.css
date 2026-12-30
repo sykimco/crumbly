@@ -1,0 +1,9 @@
+.button {
+  position: relative;
+  cursor: pointer;
+}
+
+.button:focus-within {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}

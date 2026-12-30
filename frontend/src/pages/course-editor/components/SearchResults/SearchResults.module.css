@@ -1,0 +1,51 @@
+.results {
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-image);
+  box-shadow: var(--shadow-card);
+}
+
+.status {
+  padding: 12px 18px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 0;
+  border-top: 1px solid var(--color-border-soft);
+  background-color: var(--color-surface);
+  font-weight: 600;
+  text-align: left;
+}
+
+.result:hover:not(:disabled) {
+  background-color: var(--color-surface-wash);
+}
+
+.result:focus-visible {
+  outline-offset: -3px;
+}
+
+.result:disabled {
+  color: var(--color-text-secondary);
+}
+
+.district {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.add {
+  flex: none;
+  color: var(--color-brand);
+  font-weight: 700;
+}

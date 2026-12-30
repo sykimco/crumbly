@@ -1,31 +1,36 @@
 import { useState } from 'react'
-import type { Course, CourseBakery, Transport } from '../../features/course/types'
+import type { Course, CourseBakery, CourseContent } from '../../features/course/types'
 
-export interface CourseDraft {
-  title: string
-  transport: Transport
+export interface CourseDraft extends CourseContent {
   bakeries: CourseBakery[]
   source: Course['source']
+}
+
+export const EMPTY_DRAFT: CourseDraft = {
+  title: '', transport: 'WALK', introduction: '', kinds: [], tags: [], bakeries: [], source: null,
 }
 
 /** 만들고 있는 코스의 상태와 바꾸는 방법. 화면 모양은 모른다. */
 export function useCourseDraft(initial: CourseDraft) {
   const [draft, setDraft] = useState(initial)
 
-  function setBakeries(change: (bakeries: CourseBakery[]) => CourseBakery[]) {
-    setDraft((current) => ({ ...current, bakeries: change(current.bakeries) }))
+  function change(next: Partial<CourseContent>) {
+    setDraft((current) => ({ ...current, ...next }))
+  }
+
+  function changeBakeries(update: (bakeries: CourseBakery[]) => CourseBakery[]) {
+    setDraft((current) => ({ ...current, bakeries: update(current.bakeries) }))
   }
 
   return {
     draft,
     missing: findMissing(draft),
+    change,
     has: (bakeryId: number) => draft.bakeries.some((bakery) => bakery.bakeryId === bakeryId),
-    setTitle: (title: string) => setDraft((current) => ({ ...current, title })),
-    setTransport: (transport: Transport) => setDraft((current) => ({ ...current, transport })),
-    add: (bakery: CourseBakery) => setBakeries((bakeries) =>
+    add: (bakery: CourseBakery) => changeBakeries((bakeries) =>
       bakeries.some((item) => item.bakeryId === bakery.bakeryId) ? bakeries : [...bakeries, bakery]),
-    remove: (bakeryId: number) => setBakeries((bakeries) => bakeries.filter((item) => item.bakeryId !== bakeryId)),
-    move: (from: number, to: number) => setBakeries((bakeries) => {
+    remove: (bakeryId: number) => changeBakeries((bakeries) => bakeries.filter((item) => item.bakeryId !== bakeryId)),
+    move: (from: number, to: number) => changeBakeries((bakeries) => {
       if (to < 0 || to >= bakeries.length) return bakeries
       const next = [...bakeries]
       next.splice(to, 0, ...next.splice(from, 1))

@@ -1,17 +1,15 @@
 .page {
   width: min(460px, calc(100% - 32px));
-  margin: 48px auto 80px;
+  margin: 56px auto 96px;
 }
 
 .panel {
   overflow: hidden;
-  border-radius: var(--radius-hero);
-  box-shadow: var(--shadow-float);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .error {
   margin-bottom: 16px;
-  color: var(--color-accent-text);
-  font-weight: 600;
   text-align: center;
 }

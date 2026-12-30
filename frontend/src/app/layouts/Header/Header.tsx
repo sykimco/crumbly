@@ -1,56 +1,56 @@
-import { Link, NavLink, useNavigate } from 'react-router'
-import { useRequireLogin } from '../../../features/auth/loginPrompt'
-import { useSession } from '../../../features/auth/session'
-import Button from '../../../shared/components/Button/Button'
-import ProfileMenu from './ProfileMenu'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import downIcon from '../../../assets/icons/arrow-down.svg'
+import Icon from '../../../shared/components/Icon/Icon'
+import HeaderActions from './HeaderActions'
+import MegaMenu from './MegaMenu'
+import { findSection, MENUS, type MenuName } from './menus'
 import styles from './Header.module.css'
 
-const MENUS = [
-  { label: '코스 둘러보기', path: '/' },
-  { label: '빵집 찾기', path: '/bakery-explore' },
-]
+type PanelName = MenuName | 'bag'
 
-const MY_COURSE_MENU = { label: '내 코스', path: '/course/my' }
+const MENU_NAMES = Object.keys(MENUS) as MenuName[]
 
 function Header() {
-  const navigate = useNavigate()
-  const requireLogin = useRequireLogin()
-  const { profile, loading } = useSession()
-  const menus = profile ? [...MENUS, MY_COURSE_MENU] : MENUS
+  const { pathname, key } = useLocation()
+  /** 연 화면(key)을 함께 기억해서, 다른 화면으로 옮기면 저절로 닫힌다. */
+  const [opened, setOpened] = useState<{ panel: PanelName; key: string } | null>(null)
+  const panel = opened?.key === key ? opened.panel : null
+  const section = findSection(pathname)
 
-  function handleCreate() {
-    if (requireLogin('코스를 만들려면 로그인이 필요해요.')) navigate('/course/create')
-  }
+  const close = () => setOpened(null)
+  const toggle = (name: PanelName) => setOpened(panel === name ? null : { panel: name, key })
 
   return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
-        <Link to="/" className={styles.brand} aria-label="Crumbly 홈으로">Crumbly</Link>
+    <>
+      <header className={styles.header} onKeyDown={(event) => { if (event.key === 'Escape') close() }}>
+        <div className={styles.bar}>
+          <Link to="/" className={styles.brand} aria-label="Crumbly 홈으로" onClick={close}>Crumbly</Link>
 
-        <nav className={styles.navigation} aria-label="주요 메뉴">
-          {menus.map(({ label, path }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === '/'}
-              className={({ isActive }) => `${styles.menu} ${isActive ? styles.active : ''}`}
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+          <nav className={styles.navigation} aria-label="주요 메뉴">
+            {MENU_NAMES.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={`${styles.menu} ${section === name ? styles.active : ''}`}
+                aria-expanded={panel === name}
+                onClick={() => toggle(name)}
+              >
+                {MENUS[name].label}
+                <span className={styles.arrow}><Icon src={downIcon} /></span>
+              </button>
+            ))}
+            <Link to="/course/my" className={`${styles.menu} ${section === 'mine' ? styles.active : ''}`} onClick={close}>
+              내 코스
+            </Link>
+          </nav>
 
-        {!loading && (
-          <div className={styles.actions}>
-            {!profile && (
-              <button type="button" className={styles.login} onClick={() => requireLogin()}>로그인</button>
-            )}
-            <Button onClick={handleCreate}>코스 만들기</Button>
-            {profile && <ProfileMenu />}
-          </div>
-        )}
-      </div>
-    </header>
+          <HeaderActions bagOpen={panel === 'bag'} onToggleBag={() => toggle('bag')} onCloseBag={close} />
+        </div>
+        {panel && panel !== 'bag' && <MegaMenu name={panel} onSelect={close} />}
+      </header>
+      {panel && <button type="button" className={styles.backdrop} aria-label="메뉴 닫기" onClick={close} />}
+    </>
   )
 }
 
