@@ -1,113 +1,61 @@
-import ProfileSummary from './components/ProfileSummary'
-import ActivitySummary from './components/ActivitySummary'
-import type {StampPreviewItem,ActivityItem, FavoriteBakeryCardItem,MyCourseCardItem } from './types'
-import StampPreviewSection from './components/StampPreviewSection'
-import MyCourseSection from './components/MyCourseSection'
-import FavoriteBakerySection from './components/FavoriteBakerySection'
-
+import { useState } from 'react'
+import { getFollowers, getFollowings, getMyProfile, setFollowing } from '../../features/user/api'
+import ProfileCard from '../../features/user/components/ProfileCard/ProfileCard'
+import type { UserProfile } from '../../features/user/types'
+import ButtonLink from '../../shared/components/Button/ButtonLink'
+import PageStatus from '../../shared/components/PageStatus/PageStatus'
+import { useAsync } from '../../shared/hooks/useAsync'
+import AuthorModal from '../components/AuthorModal'
+import PeopleSection from './components/PeopleSection/PeopleSection'
 import styles from './MyPage.module.css'
-const activityItems: ActivityItem[] = [
-     {
-    label: '탐방 빵집',
-    value: 12,
-    unit: '곳',
-    path: '/mypage/visits',
-  },
-  {
-    label: '내 코스',
-    value: 12,
-    unit: '개',
-    path: '/course/my',
-  },
-  {
-    label: '리뷰',
-    value: 3,
-    unit: '개',
-    path: '/mypage/reviews',
-  },
-  {
-    label: '찜한 빵집',
-    value: 8,
-    unit: '개',
-    path: '/mypage/favorites',
-  },
-]
 
-const stamps: StampPreviewItem[] = [
-  {
-    id: 1,
-    bakeryName: '성심당 본점',
-    visitedAt: '2026. 03. 12',
-    visited: true,
-  },
-  {
-    id: 2,
-    bakeryName: '하레하레 베이커리',
-    visitedAt: '2026. 03. 28',
-    visited: true,
-  },
-  {
-    id: 3,
-    bakeryName: '몽심 베이커리',
-    visitedAt: '2026. 04. 10',
-    visited: true,
-  },
-  {
-    id: 4,
-    bakeryName: '르뺑 연구소',
-    visited: false,
-  },
-]
-
-const courses: MyCourseCardItem[] = [
-  {
-    id: 1,
-    title: '대전 빵순이 투어',
-    description: '대전의 맛있는 빵집을 따라가는 여행',
-    bakeryCount: 3,
-    savedCount: 12,
-  },
-  {
-    id: 2,
-    title: '달콤한 디저트 로드',
-    description: '주말엔 빵과 커피로 힐링해요',
-    bakeryCount: 2,
-    savedCount: 8,
-  },
-]
-
-const favoriteBakeries: FavoriteBakeryCardItem[] = [
-  {
-    id: 1,
-    name: '성심당 본점',
-    description: '대전의 자부심, 대한민국 대표 빵집',
-    tags: ['대전 대표', '튀김소보로', '빵지순례'],
-  },
-  {
-    id: 2,
-    name: '골드브레드 베이커리',
-    description: '건강한 재료로 만드는 든든한 빵',
-    tags: ['천연발효', '건강빵', '식사빵'],
-  },
-]
+async function loadPage() {
+  const [me, followers, followings] = await Promise.all([getMyProfile(), getFollowers(), getFollowings()])
+  return { me, followers, followings }
+}
 
 function MyPage() {
-    return(
-        <div className={styles.page}>
-            <div className={`${styles.content} container flex-column`}>
-            <ProfileSummary name='수연'/>
-            <ActivitySummary items={activityItems}/>
-            <StampPreviewSection
-                stamps = {stamps}
-                visitedCount={3}
-                totalCount={6}
-                />
-            <MyCourseSection courses={courses}/>
-            <FavoriteBakerySection bakeries={favoriteBakeries}/>
-        </div>
-        </div>
-        
-    )
+  const { data, failed, setData } = useAsync(loadPage)
+  const [authorId, setAuthorId] = useState<number | null>(null)
+
+  if (!data) return <PageStatus failed={failed} failedMessage="마이페이지를 불러오지 못했어요." />
+  const { me, followers, followings } = data
+
+  /** 팔로우를 취소한 사람도 되돌릴 수 있게 목록에 남기고 버튼만 바꾼다. */
+  async function refresh() {
+    const next = await loadPage()
+    const kept = followings.map((person) => (
+      next.followings.find((other) => other.userId === person.userId) ?? { ...person, isFollowing: false }
+    ))
+    const added = next.followings.filter((person) => !followings.some((other) => other.userId === person.userId))
+    setData({ ...next, followings: [...kept, ...added] })
+  }
+
+  async function handleFollow(person: UserProfile, following: boolean) {
+    await setFollowing(person.userId, following)
+    await refresh()
+  }
+
+  return (
+    <div className="container-narrow">
+      <h1 className="page-title">마이페이지</h1>
+      <div className={styles.columns}>
+        <section aria-label="내 프로필">
+          <ProfileCard profile={me} />
+          <ButtonLink variant="secondary" className={styles.edit} to="/mypage/edit">프로필 수정</ButtonLink>
+        </section>
+        <PeopleSection
+          followers={followers}
+          followings={followings}
+          followerCount={me.followerCount}
+          followingCount={me.followingCount}
+          onFollow={handleFollow}
+          onSelect={setAuthorId}
+        />
+      </div>
+      <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} onFollowChange={refresh} />
+    </div>
+  )
 }
 
 export default MyPage

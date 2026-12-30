@@ -1,9 +1,0 @@
-.page {
-  padding-bottom: 48px;
-}
-
-@media (max-width: 720px) {
-  .page {
-    padding-bottom: 32px;
-  }
-}
