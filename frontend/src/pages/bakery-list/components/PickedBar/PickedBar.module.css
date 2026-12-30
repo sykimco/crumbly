@@ -1,24 +1,10 @@
 .bar {
-  position: sticky;
-  bottom: 20px;
-  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  width: min(720px, 100%);
-  margin: 40px auto 0;
-  padding: 12px 12px 12px 20px;
-  border-radius: 38px;
-  color: var(--color-surface);
-  background-color: var(--color-text-primary);
-  box-shadow: var(--shadow-float);
-}
-
-.tiles {
-  display: flex;
-  gap: 6px;
-  color: var(--color-text-primary);
+  gap: 14px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
 }
 
 .count {
@@ -26,8 +12,10 @@
   white-space: nowrap;
 }
 
-@media (max-width: 720px) {
-  .tiles {
-    display: none;
+@media (max-width: 960px) {
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
   }
 }

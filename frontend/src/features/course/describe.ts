@@ -1,4 +1,3 @@
-import { breadOfBakery } from '../../shared/lib/bread'
 import type { Course, CourseBakery, Transport } from './types'
 
 export const TRANSPORT_LABELS: Record<Transport, string> = {
@@ -26,7 +25,5 @@ export function describeWait(waitMinutes: number | null) {
 }
 
 export function toMapPoints(bakeries: CourseBakery[]) {
-  return bakeries.map(({ bakeryId, name, latitude, longitude }) => ({
-    id: bakeryId, name, latitude, longitude, bread: breadOfBakery(bakeryId),
-  }))
+  return bakeries.map(({ bakeryId, name, latitude, longitude }) => ({ id: bakeryId, name, latitude, longitude }))
 }

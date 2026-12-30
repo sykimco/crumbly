@@ -10,6 +10,11 @@ export interface BakerySummary {
   latitude: number
   /** 경도: 동서 위치 */
   longitude: number
+  /** 폐업한 빵집. 찜한 가게 목록에만 들어 있다. */
+  closed: boolean
+  /** 별점 평균. 리뷰가 없으면 null */
+  rating: number | null
+  reviewCount: number
 }
 
 export interface BakeryDetail {

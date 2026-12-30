@@ -30,7 +30,5 @@ export const BREADS: Record<BreadName, Bread> = {
 
 export const BREAD_NAMES = Object.keys(BREADS) as BreadName[]
 
-/** 같은 빵집은 어느 화면에서나 같은 빵과 같은 색으로 보이게 한다. */
-export function breadOfBakery(bakeryId: number): BreadName {
-  return BREAD_NAMES[(Math.max(bakeryId, 1) - 1) % BREAD_NAMES.length]
-}
+/** 공공데이터에는 메뉴가 없어서, 빵집 자리에는 모두 같은 그림을 쓴다. */
+export const BAKERY_BREAD: BreadName = 'loaf'

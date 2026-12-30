@@ -1,3 +1,9 @@
+.error {
+  margin-top: 16px;
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

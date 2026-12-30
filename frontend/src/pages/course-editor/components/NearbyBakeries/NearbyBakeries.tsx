@@ -3,7 +3,7 @@ import type { BakerySummary } from '../../../../features/bakery/types'
 import type { CourseBakery } from '../../../../features/course/types'
 import BreadTile from '../../../../shared/components/BreadTile/BreadTile'
 import IconButton from '../../../../shared/components/IconButton/IconButton'
-import { breadOfBakery } from '../../../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../../../shared/lib/bread'
 import { findNearby } from '../../findNearby'
 import styles from './NearbyBakeries.module.css'
 
@@ -29,7 +29,7 @@ function NearbyBakeries({ last, candidates, onAdd }: NearbyBakeriesProps) {
       <ul className={styles.list}>
         {bakeries.map((bakery) => (
           <li key={bakery.bakeryId} className={styles.bakery}>
-            <BreadTile bread={breadOfBakery(bakery.bakeryId)} size={48} breadSize={39} />
+            <BreadTile bread={BAKERY_BREAD} size={48} breadSize={39} />
             <div className={styles.text}>
               <strong className={styles.name}>{bakery.name}</strong>
               <span className={styles.meta}>{bakery.district}</span>

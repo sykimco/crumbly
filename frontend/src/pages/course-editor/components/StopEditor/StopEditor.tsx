@@ -6,7 +6,7 @@ import type { CourseBakery } from '../../../../features/course/types'
 import BreadImage from '../../../../shared/components/BreadImage/BreadImage'
 import BreadTile from '../../../../shared/components/BreadTile/BreadTile'
 import IconButton from '../../../../shared/components/IconButton/IconButton'
-import { breadOfBakery } from '../../../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../../../shared/lib/bread'
 import styles from './StopEditor.module.css'
 
 interface StopEditorProps {
@@ -45,7 +45,7 @@ function StopEditor({ bakeries, onMove, onRemove }: StopEditorProps) {
               setDragged(null)
             }}
           >
-            <BreadTile bread={breadOfBakery(bakery.bakeryId)} size={72} breadSize={65} order={index + 1} />
+            <BreadTile bread={BAKERY_BREAD} size={72} breadSize={65} order={index + 1} />
             <div className={styles.text}>
               <strong className={styles.name}>{bakery.name}</strong>
               <span className={styles.meta}>{bakery.district}</span>

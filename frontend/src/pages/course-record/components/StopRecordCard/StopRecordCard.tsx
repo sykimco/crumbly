@@ -2,7 +2,7 @@ import type { CourseStop } from '../../../../features/course/types'
 import BreadTile from '../../../../shared/components/BreadTile/BreadTile'
 import Button from '../../../../shared/components/Button/Button'
 import TextField from '../../../../shared/components/TextField/TextField'
-import { breadOfBakery } from '../../../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../../../shared/lib/bread'
 import styles from './StopRecordCard.module.css'
 
 interface StopRecordCardProps {
@@ -15,7 +15,7 @@ interface StopRecordCardProps {
 function StopRecordCard({ stop, onChange, onSkip }: StopRecordCardProps) {
   return (
     <li className={styles.card}>
-      <BreadTile bread={breadOfBakery(stop.bakeryId)} size={92} breadSize={78} />
+      <BreadTile bread={BAKERY_BREAD} size={92} breadSize={78} />
       <div className={styles.content}>
         <div className={styles.heading}>
           <h2 className={styles.name}>{stop.name}</h2>

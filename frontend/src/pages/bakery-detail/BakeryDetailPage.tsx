@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useRequireLogin } from '../../features/auth/loginPrompt'
+import { useSession } from '../../features/auth/session'
 import { findBakeryExtra, getBakeryDetail } from '../../features/bakery/api'
+import { useFavoriteBakeries } from '../../features/bakery/useFavoriteBakeries'
 import { getBakeryTips, getPublicCoursesWith } from '../../features/course/api'
 import CourseCard from '../../features/course/components/CourseCard/CourseCard'
 import { toMapPoints } from '../../features/course/describe'
@@ -10,7 +12,7 @@ import MapView from '../../shared/components/MapView/MapView'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
 import ViewLikeCount from '../../shared/components/ViewLikeCount/ViewLikeCount'
 import { useAsync } from '../../shared/hooks/useAsync'
-import { breadOfBakery } from '../../shared/lib/bread'
+import { BAKERY_BREAD } from '../../shared/lib/bread'
 import AuthorModal from '../components/AuthorModal'
 import BakeryHero from './components/BakeryHero/BakeryHero'
 import BakeryInfo from './components/BakeryInfo/BakeryInfo'
@@ -31,6 +33,8 @@ function BakeryDetailPage() {
   const { bakeryId = '' } = useParams()
   const navigate = useNavigate()
   const requireLogin = useRequireLogin()
+  const { profile } = useSession()
+  const { isFavorite, toggleFavorite, saveFailed } = useFavoriteBakeries(profile !== null)
   const { data, failed } = useAsync((signal) => loadPage(Number(bakeryId), signal), bakeryId)
   const [authorId, setAuthorId] = useState<number | null>(null)
 
@@ -43,6 +47,10 @@ function BakeryDetailPage() {
     if (requireLogin('코스를 만들려면 로그인이 필요해요.')) navigate(`/course/create?bakeries=${bakeryId}`)
   }
 
+  function handleFavorite() {
+    if (requireLogin('빵집을 찜하려면 로그인이 필요해요.')) void toggleFavorite(detail.bakeryId)
+  }
+
   return (
     <div className="container">
       <BackLink to="/bakery-explore">빵집 찾기</BackLink>
@@ -51,10 +59,14 @@ function BakeryDetailPage() {
         district={detail.district}
         introduction={extra?.introduction}
         imageUrl={detail.imageUrl}
-        bread={breadOfBakery(detail.bakeryId)}
+        bread={BAKERY_BREAD}
         closed={detail.closed}
         onAdd={handleAdd}
+        favorite={isFavorite(detail.bakeryId)}
+        onToggleFavorite={handleFavorite}
       />
+
+      {saveFailed && <p className={styles.error} role="alert">찜을 저장하지 못했어요. 잠시 뒤 다시 눌러주세요.</p>}
 
       <div className={styles.columns}>
         <div className={styles.main}>

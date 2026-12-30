@@ -34,6 +34,9 @@
   --color-border-field: #8a776c;
   --color-border-strong: #2e1f17;
 
+  /* Layout */
+  --header-height: 77px;
+
   /* Radius */
   --radius-hero: 32px;
   --radius-card: 24px;
