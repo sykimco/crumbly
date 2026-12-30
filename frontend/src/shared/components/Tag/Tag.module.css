@@ -1,0 +1,15 @@
+.tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.soft {
+  background-color: var(--color-surface-soft);
+}
+
+.white {
+  background-color: var(--color-surface);
+}

@@ -1,0 +1,41 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.preview {
+  padding: 16px 16px 22px;
+  border-radius: 30px;
+  background-color: var(--color-surface-soft);
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.meta {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.route {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.publish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.error {
+  color: var(--color-accent-text);
+  font-weight: 600;
+}

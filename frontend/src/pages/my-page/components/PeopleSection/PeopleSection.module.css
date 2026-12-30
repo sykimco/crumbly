@@ -1,0 +1,74 @@
+.tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  min-height: 56px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.active {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+.empty {
+  padding: 40px 0;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.text {
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.nickname,
+.introduction {
+  display: block;
+}
+
+.nickname {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.introduction {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.follow {
+  flex: none;
+  width: 96px;
+  padding: 0;
+  font-size: 15px;
+}

@@ -1,0 +1,16 @@
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.author:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,54 +1,45 @@
-.toggle {
-  width: 48px;
-  height: 28px;
-  padding: 2px;
+.touchArea {
+  flex: none;
+  width: 64px;
+  height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+}
 
-  background-color: var(--color-border);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+.track {
+  display: block;
+  height: 36px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-field);
+  transition: background-color 160ms ease;
 }
 
 .on {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.on:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background-color: var(--color-route);
 }
 
 .thumb {
   display: block;
-
-  width: 22px;
-  height: 22px;
-
-  background-color: var(--color-surface);
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-
-  transition: transform 0.2s ease;
+  background-color: var(--color-surface);
+  transition: transform 160ms ease;
 }
 
 .on .thumb {
-  transform: translateX(20px);
+  transform: translateX(28px);
 }
 
-.toggle:focus-visible {
-  outline: 3px solid var(--color-primary-light);
-  outline-offset: 2px;
+.touchArea:disabled {
+  opacity: 0.5;
 }
 
-.toggle:disabled {
-  background-color: var(--color-disabled-bg);
-  border-color: var(--color-border);
-
-  cursor: not-allowed;
-  opacity: 0.7;
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
 }

@@ -1,90 +1,60 @@
 import { createBrowserRouter, Navigate } from 'react-router'
-import HomePage from '../pages/home/HomePage'
 import LoginPage from '../pages/auth/LoginPage'
-import BakerySearchPage from '../pages/bakery-search/BakerySearchPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
+import BakeryListPage from '../pages/bakery-list/BakeryListPage'
+import CourseDetailPage from '../pages/course-detail/CourseDetailPage'
+import CourseEditorPage from '../pages/course-editor/CourseEditorPage'
+import CourseRecordPage from '../pages/course-record/CourseRecordPage'
+import HomePage from '../pages/home/HomePage'
+import MyCoursesPage from '../pages/my-courses/MyCoursesPage'
 import MyPage from '../pages/my-page/MyPage'
-import BakeryExplorePage from '../pages/bakery-explore/BakeryExplorePage'
-import ReviewPage from '../pages/review/ReviewPage'
+import PlanDetailPage from '../pages/plan-detail/PlanDetailPage'
+import ProfileEditPage from '../pages/profile-edit/ProfileEditPage'
 import ReviewCreatePage from '../pages/review-create/ReviewCreatePage'
-import RootLayout from './layouts/RootLayout'
+import ReviewPage from '../pages/review/ReviewPage'
+import StampBookPage from '../pages/stamp-book/StampBookPage'
 import RequireAuth from './guards/RequireAuth'
-import ProfileEditPage from '../pages/my-page/edit/ProfileEditPage'
-import TourPage from '../pages/tour/TourPage'
-import StampBookPage from "../pages/stamp-book/StampBookPage";
-import TourListPage from '../pages/tour-list/TourListPage'
-import CourseCreatePage from '../pages/course/course-create/CourseCreatePage'
-import CourseExplorePage from '../pages/course/course-explore/CourseExplorePage'
+import RootLayout from './layouts/RootLayout'
+
 export const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <RootLayout/>,
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'bakery-explore', element: <BakeryListPage /> },
+      { path: 'bakery-detail/:bakeryId', element: <BakeryDetailPage /> },
+      { path: 'course/:courseId', element: <CourseDetailPage /> },
+
+      {
+        element: <RequireAuth />,
         children: [
-            {
-                index: true,
-                element: <HomePage/>
-            },
-            {
-                path: '/signup',
-                element: <Navigate to="/login" replace/>
-            },
-            {
-                path: '/login',
-                element: <LoginPage/>
-            },
-            {
-                path: '/bakery-search',
-                element: <BakerySearchPage/>
-            },
-            {
-                path: 'bakery-detail/:bakeryId',
-                element: <BakeryDetailPage />
-            },
-            {
-                path: 'bakery-explore',
-                element: <BakeryExplorePage />
-            },
-            {
-                path: '/review',
-                element: <ReviewPage />
-            },
-            {
-                path: "/tour",
-                element: <TourPage/>
-            },
-            {
-                path: '/course/explore',
-                element:<CourseExplorePage/>
-            },
-            {
-                element: <RequireAuth/>,
-                children: [
-                    {
-                        path: '/mypage',
-                        element: <MyPage/>
-                    },
-                    {
-                        path: '/mypage/edit',
-                        element: <ProfileEditPage/>
-                    },
-                    {
-                        path: "/mypage/stamp",
-                        element: <StampBookPage/>
-                    },
-                    {
-                        path: "/course/my",
-                        element: <TourListPage/>
-                    },
-                    {
-                        path: "/course/create",
-                        element: <CourseCreatePage/>
-                    },
-                    {
-                        path: '/review-create',
-                        element: <ReviewCreatePage />
-                    },
-                ]
-            }
-        ]
-    },
+          { path: 'course/create', element: <CourseEditorPage /> },
+          { path: 'course/my', element: <MyCoursesPage /> },
+          { path: 'course/my/:courseId', element: <PlanDetailPage /> },
+          { path: 'course/my/:courseId/edit', element: <CourseEditorPage /> },
+          { path: 'course/my/:courseId/record', element: <CourseRecordPage /> },
+          { path: 'mypage', element: <MyPage /> },
+          { path: 'mypage/edit', element: <ProfileEditPage /> },
+        ],
+      },
+
+      // 합쳐진 화면의 예전 주소
+      { path: 'signup', element: <Navigate to="/login" replace /> },
+      { path: 'course/explore', element: <Navigate to="/" replace /> },
+      { path: 'tour', element: <Navigate to="/" replace /> },
+      { path: 'bakery-search', element: <Navigate to="/bakery-explore" replace /> },
+
+      // 아직 동작하지 않아 메뉴에서 뺀 화면
+      { path: 'review', element: <ReviewPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: 'review-create', element: <ReviewCreatePage /> },
+          { path: 'mypage/stamp', element: <StampBookPage /> },
+        ],
+      },
+    ],
+  },
 ])

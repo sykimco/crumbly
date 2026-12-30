@@ -1,0 +1,30 @@
+.tile {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.square {
+  border-radius: var(--radius-thumb);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.order {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--color-on-route);
+  background-color: var(--color-route);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 28px;
+  text-align: center;
+}

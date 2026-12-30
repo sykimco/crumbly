@@ -1,0 +1,11 @@
+.preview {
+  margin-top: 14px;
+  padding: 20px 22px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-soft);
+}
+
+.from {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}

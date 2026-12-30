@@ -1,0 +1,29 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 6px 0 22px;
+  border: 1.5px solid var(--color-border-field);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+}
+
+.field:focus-within {
+  outline: 3px solid var(--color-route);
+  outline-offset: 2px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background-color: transparent;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}

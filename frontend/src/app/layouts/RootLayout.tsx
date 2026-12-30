@@ -1,21 +1,14 @@
-import { Outlet } from "react-router";
-import Header from '../../shared/components/layouts/Header'
-import Footer from '../../shared/components/layouts/Footer'
-import styles from './RootLayout.module.css'
-function RootLayout() {
-    return(
-        <>
-            <div className={styles.layout}>
-                <Header/>
+import { Outlet, ScrollRestoration } from 'react-router'
+import Header from './Header/Header'
 
-                <main className={styles.main}>
-                <Outlet/>
-            </main>
-            
-            <Footer/>
-            </div>
-        </>
-    )
+function RootLayout() {
+  return (
+    <>
+      <Header />
+      <main><Outlet /></main>
+      <ScrollRestoration />
+    </>
+  )
 }
 
 export default RootLayout

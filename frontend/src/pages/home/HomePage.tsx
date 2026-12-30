@@ -1,66 +1,82 @@
-import { useEffect, useState } from "react";
-import styles from "./HomePage.module.css";
-import BakeryCard from "./components/BakeryCard/BakeryCard";
-import CourseCard from "./components/CourseCard/CourseCard";
-import { getBakeries } from "../../features/bakery/api";
-import type { BakerySummary } from "../../features/bakery/types";
+import { useState } from 'react'
+import { useSession } from '../../features/auth/session'
+import { getPublicCourses } from '../../features/course/api'
+import AuthorButton from '../../features/course/components/AuthorButton/AuthorButton'
+import CourseCard from '../../features/course/components/CourseCard/CourseCard'
+import type { Transport } from '../../features/course/types'
+import Button from '../../shared/components/Button/Button'
+import EmptyState from '../../shared/components/EmptyState/EmptyState'
+import PageStatus from '../../shared/components/PageStatus/PageStatus'
+import ViewLikeCount from '../../shared/components/ViewLikeCount/ViewLikeCount'
+import { useAsync } from '../../shared/hooks/useAsync'
+import { formatMonthDay } from '../../shared/lib/date'
+import AuthorModal from '../components/AuthorModal'
+import HomeHero from './components/HomeHero/HomeHero'
+import styles from './HomePage.module.css'
 
 function HomePage() {
-  const [bakeries, setBakeries] = useState<BakerySummary[]>([]);
+  const { profile } = useSession()
+  const { data: courses, failed } = useAsync(getPublicCourses, String(profile?.id))
+  const [district, setDistrict] = useState('')
+  const [transport, setTransport] = useState<Transport | ''>('')
+  const [authorId, setAuthorId] = useState<number | null>(null)
 
-  useEffect(() => {
-    async function loadBakeries() {
-      try {
-        const data = await getBakeries();
-        setBakeries(data);
-      } catch (error) {
-        console.error("빵집 목록 조회 실패:", error);
-      }
-    }
+  const visible = courses?.filter((course) =>
+    (!district || course.stops.some((stop) => stop.district === district))
+    && (!transport || course.transport === transport))
 
-    loadBakeries();
-  }, []);
+  function resetFilter() {
+    setDistrict('')
+    setTransport('')
+  }
 
   return (
-    <div className={styles.homePage}>
-      <section className={styles.hero}>
-        <div className={styles.heroImage}></div>
+    <div className="container">
+      <HomeHero
+        district={district}
+        transport={transport}
+        onDistrictChange={setDistrict}
+        onTransportChange={setTransport}
+      />
 
-        <div className={styles.heroContent}>
-          <div className={styles.heroLogo}></div>
-
-          <h1>작은 부스러기부터 시작해보세요</h1>
-          <p>대전의 빵집을 발견하고 나만의 코스를 만들어보세요.</p>
+      <section id="courses" aria-labelledby="courses-title">
+        <div className={styles.heading}>
+          <h2 id="courses-title" className="section-title">직접 다녀온 코스</h2>
+          {visible && <span className={styles.count}>{visible.length}개</span>}
         </div>
-      </section>
 
-      <section className={styles.recommended}>
-        <h2>오늘의 추천 빵집</h2>
-        <p>놓치면 후회할 엄선된 맛집들입니다.</p>
+        {!visible && <PageStatus failed={failed} failedMessage="코스를 불러오지 못했어요." />}
 
-        <div className={styles.bakeryList}>
-          {bakeries.slice(0, 2).map((bakery) => (
-            <BakeryCard
-              key={bakery.bakeryId}
-              name={bakery.name}
-              address={bakery.address}
-              imageUrl={bakery.imageUrl}
+        {visible?.length === 0 && (
+          <EmptyState
+            message="이 조건으로 다녀온 코스가 아직 없어요."
+            action={<Button variant="secondary" onClick={resetFilter}>전체 코스 보기</Button>}
+          />
+        )}
+
+        <div className="course-grid">
+          {visible?.map((course) => (
+            <CourseCard
+              key={course.courseId}
+              course={course}
+              to={`/course/${course.courseId}`}
+              footer={(
+                <>
+                  <span className={styles.author}>
+                    <AuthorButton author={course.author} onClick={setAuthorId} />
+                    {course.visitedOn && <span>{formatMonthDay(course.visitedOn)} 다녀옴</span>}
+                  </span>
+                  <ViewLikeCount views={course.viewCount} likes={course.likeCount} />
+                </>
+              )}
             />
           ))}
         </div>
       </section>
 
-      <section className={styles.popularCourses}>
-        <h2>인기 빵지순례 코스</h2>
-        <p>현지인들이 직접 구성한 검증된 코스들입니다.</p>
-
-        <div className={styles.courseList}>
-          <CourseCard />
-          <CourseCard />
-        </div>
-      </section>
+      <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} />
     </div>
-  );
+  )
 }
 
-export default HomePage;
+export default HomePage

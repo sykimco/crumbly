@@ -1,21 +1,17 @@
-.loginContainer {
-  max-width: 420px;
-  padding: 32px;
-  gap: 24px;
+.page {
+  width: min(460px, calc(100% - 32px));
+  margin: 48px auto 80px;
 }
 
-.loginButton {
-  min-height: 48px;
-  border: 1px solid #dadce0;
-  border-radius: 8px;
-  color: #1f1f1f;
-  background: #fff;
-  text-decoration: none;
+.panel {
+  overflow: hidden;
+  border-radius: var(--radius-hero);
+  box-shadow: var(--shadow-float);
 }
 
-@media (max-width: 480px) {
-  .loginContainer {
-    max-width: 100%;
-    padding: 24px 0;
-  }
+.error {
+  margin-bottom: 16px;
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-align: center;
 }

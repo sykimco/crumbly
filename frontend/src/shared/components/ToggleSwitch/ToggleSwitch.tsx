@@ -1,30 +1,28 @@
 import styles from './ToggleSwitch.module.css'
 
-type ToggleSwitchProps = {
-    checked: boolean
-    onChange: (checked: boolean) => void
-    disabled?: boolean
-    ariaLabel?: string
+interface ToggleSwitchProps {
+  checked: boolean
+  onChange: (checked: boolean) => void
+  label: string
+  disabled?: boolean
 }
 
-function ToggleSwitch({
-    checked,
-    onChange,
-    disabled=false,
-    ariaLabel='토글 스위치'
-}: ToggleSwitchProps) {
-    return(
-        <button
-            type='button'
-            className={`${styles.toggle} ${checked ? styles.on : ''}`}
-            disabled={disabled}
-            onClick={()=>onChange(!checked)}
-            aria-pressed={checked}
-            aria-label={ariaLabel}
-        >
-            <span className={styles.thumb}/>
-        </button>
-    )
+function ToggleSwitch({ checked, onChange, label, disabled = false }: ToggleSwitchProps) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      className={styles.touchArea}
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+    >
+      <span className={`${styles.track} ${checked ? styles.on : ''}`}>
+        <span className={styles.thumb} />
+      </span>
+    </button>
+  )
 }
 
 export default ToggleSwitch

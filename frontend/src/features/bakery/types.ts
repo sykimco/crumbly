@@ -1,17 +1,34 @@
-export type BakerySummary = {
-    bakeryId: number
-    name: string
-    address: string
-    district: string
-    imageUrl: string|null
-    latitude: number //위도: 남북위치
-    longitude: number//경도: 동서위치
+import type { BreadName } from '../../shared/lib/bread'
+
+export interface BakerySummary {
+  bakeryId: number
+  name: string
+  address: string
+  district: string
+  imageUrl: string | null
+  /** 위도: 남북 위치 */
+  latitude: number
+  /** 경도: 동서 위치 */
+  longitude: number
 }
 
-export type BakeryDetail = {
+export interface BakeryDetail {
   bakeryId: number
   name: string
   imageUrl: string | null
   phoneNumber: string | null
   address: string
+}
+
+export interface BreadMenuItem {
+  name: string
+  kind: BreadName
+}
+
+/** 아직 API에 없는 빵집 정보 */
+export interface BakeryExtra {
+  introduction: string
+  openingHours: string
+  closedOn: string
+  breads: BreadMenuItem[]
 }

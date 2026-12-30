@@ -1,0 +1,17 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.upload {
+  position: relative;
+  cursor: pointer;
+}
+
+.upload:focus-within {
+  outline: 3px solid var(--color-route);
+  outline-offset: 2px;
+}

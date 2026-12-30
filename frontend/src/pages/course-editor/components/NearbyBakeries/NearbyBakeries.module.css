@@ -1,0 +1,39 @@
+.section {
+  margin-top: 24px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bakery {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-cover);
+  background-color: var(--color-surface-soft);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.name,
+.meta {
+  display: block;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.meta {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}

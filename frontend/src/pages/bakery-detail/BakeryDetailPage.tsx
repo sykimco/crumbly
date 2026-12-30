@@ -1,144 +1,97 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router";
-import { getBakeryDetail } from "../../features/bakery/api";
-import type { BakeryDetail } from "../../features/bakery/types";
-import styles from "./BakeryDetailPage.module.css";
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { useRequireLogin } from '../../features/auth/loginPrompt'
+import { findBakeryExtra, getBakeries, getBakeryDetail } from '../../features/bakery/api'
+import { getBakeryTips, getPublicCoursesWith } from '../../features/course/api'
+import CourseCard from '../../features/course/components/CourseCard/CourseCard'
+import { toMapPoints } from '../../features/course/describe'
+import BackLink from '../../shared/components/BackLink/BackLink'
+import MapView from '../../shared/components/MapView/MapView'
+import PageStatus from '../../shared/components/PageStatus/PageStatus'
+import ViewLikeCount from '../../shared/components/ViewLikeCount/ViewLikeCount'
+import { useAsync } from '../../shared/hooks/useAsync'
+import { breadOfBakery } from '../../shared/lib/bread'
+import AuthorModal from '../components/AuthorModal'
+import BakeryHero from './components/BakeryHero/BakeryHero'
+import BakeryInfo from './components/BakeryInfo/BakeryInfo'
+import BreadMenu from './components/BreadMenu/BreadMenu'
+import VisitTipList from './components/VisitTipList/VisitTipList'
+import styles from './BakeryDetailPage.module.css'
+
+/** 상세 API에는 동네와 좌표가 없어서 목록에서 함께 찾는다. */
+async function loadPage(bakeryId: number, signal: AbortSignal) {
+  const [detail, bakeries, tips, courses] = await Promise.all([
+    getBakeryDetail(bakeryId, signal),
+    getBakeries(signal),
+    getBakeryTips(bakeryId),
+    getPublicCoursesWith(bakeryId),
+  ])
+  return { detail, summary: bakeries.find((bakery) => bakery.bakeryId === bakeryId), tips, courses }
+}
 
 function BakeryDetailPage() {
-  const { bakeryId } = useParams();
+  const { bakeryId = '' } = useParams()
+  const navigate = useNavigate()
+  const requireLogin = useRequireLogin()
+  const { data, failed } = useAsync((signal) => loadPage(Number(bakeryId), signal), bakeryId)
+  const [authorId, setAuthorId] = useState<number | null>(null)
 
-  const [bakery, setBakery] = useState<BakeryDetail | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  if (!data) return <PageStatus failed={failed} failedMessage="빵집 정보를 불러오지 못했어요." />
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const { detail, summary, tips, courses } = data
+  const extra = findBakeryExtra(detail.name)
 
-    async function loadBakeryDetail() {
-      if (!bakeryId) {
-        setError("빵집 정보를 찾을 수 없습니다.");
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const data = await getBakeryDetail(
-          Number(bakeryId),
-          controller.signal
-        );
-
-        setBakery(data);
-      } catch {
-        if (!controller.signal.aborted) {
-          setError("빵집 정보를 불러오지 못했습니다.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadBakeryDetail();
-
-    return () => controller.abort();
-  }, [bakeryId]);
-
-  if (isLoading) {
-    return <p>불러오는 중...</p>;
-  }
-
-  if (error) {
-    return <p>{error}</p>;
-  }
-
-  if (!bakery) {
-    return <p>빵집 정보가 없습니다.</p>;
+  function handleAdd() {
+    if (requireLogin('코스를 만들려면 로그인이 필요해요.')) navigate(`/course/create?bakeries=${bakeryId}`)
   }
 
   return (
-    <div className={styles.detailPage}>
-      <section className={styles.mainArea}>
-        <div className={styles.imageArea}>
-          <div
-            className={styles.mainImage}
-            style={
-              bakery.imageUrl
-                ? { backgroundImage: `url(${bakery.imageUrl})` }
-                : undefined
-            }
-          >
-            {!bakery.imageUrl && "이미지"}
-          </div>
+    <div className="container">
+      <BackLink to="/bakery-explore">빵집 찾기</BackLink>
+      <BakeryHero
+        name={detail.name}
+        district={summary?.district}
+        introduction={extra?.introduction}
+        imageUrl={detail.imageUrl}
+        bread={breadOfBakery(detail.bakeryId)}
+        onAdd={handleAdd}
+      />
 
-          <div className={styles.badgeList}>
-            <span>#유명한</span>
-            <span>#베이커리</span>
-          </div>
-
-          <h1>{bakery.name}</h1>
-
-          <div className={styles.summaryInfo}>
-            <span>★ 4.8</span>
-            <span>리뷰 2,451</span>
-            <span>1.2km</span>
-          </div>
+      <div className={styles.columns}>
+        <div className={styles.main}>
+          {extra && <BreadMenu breads={extra.breads} />}
+          <VisitTipList tips={tips} onAuthorClick={setAuthorId} />
         </div>
+        <aside className={styles.side}>
+          {summary && <MapView label={`${detail.name} 위치`} points={toMapPoints([summary])} />}
+          <BakeryInfo
+            address={detail.address}
+            phoneNumber={detail.phoneNumber}
+            openingHours={extra?.openingHours}
+            closedOn={extra?.closedOn}
+          />
+        </aside>
+      </div>
 
-        <div className={styles.actionArea}>
-          <div className={styles.actionButtons}>
-            <button type="button">
-              저장하기
-            </button>
-
-            <button type="button">
-              공유하기
-            </button>
+      {courses.length > 0 && (
+        <section className={styles.courses} aria-labelledby="bakery-courses-title">
+          <h2 id="bakery-courses-title" className="section-title">이 빵집이 들어간 코스</h2>
+          <div className={`course-grid ${styles.grid}`}>
+            {courses.map((course) => (
+              <CourseCard
+                key={course.courseId}
+                course={course}
+                to={`/course/${course.courseId}`}
+                footer={<ViewLikeCount views={course.viewCount} likes={course.likeCount} />}
+              />
+            ))}
           </div>
+        </section>
+      )}
 
-          <button
-            type="button"
-            className={styles.courseButton}
-          >
-            내 코스에 추가
-          </button>
-
-          <div className={styles.infoCard}>
-            <h2>기본 정보</h2>
-
-            <div className={styles.infoItem}>
-              <strong>영업시간</strong>
-              <span>08:00 - 22:00</span>
-            </div>
-
-            <div className={styles.infoItem}>
-              <strong>전화번호</strong>
-              <span>{bakery.phoneNumber ?? "-"}</span>
-            </div>
-
-            <div className={styles.infoItem}>
-              <strong>주소</strong>
-              <span>{bakery.address}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.reviewArea}>
-        <div>
-          <h2>리뷰</h2>
-          <p>방문자들의 리뷰를 확인해보세요.</p>
-        </div>
-
-        <button
-          type="button"
-          className={styles.reviewButton}
-        >
-          리뷰 전체보기 &gt;
-        </button>
-      </section>
+      <AuthorModal userId={authorId} onClose={() => setAuthorId(null)} />
     </div>
-  );
+  )
 }
 
-export default BakeryDetailPage;
+export default BakeryDetailPage
