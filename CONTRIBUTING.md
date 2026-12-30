@@ -92,7 +92,7 @@ $env:CRUMBLY_DB_PASSWORD = '로컬 MySQL 비밀번호'
 docker compose up --build -d
 ```
 
-다른 터미널에서 프런트엔드를 실행하고 `http://localhost:5173/login`을 엽니다. Vite가 OAuth 요청과 인증 API를 백엔드로 전달합니다. 배포 환경에서도 `/oauth2/authorization/`, `/login/oauth2/code/`, `/api/auth/`를 백엔드로 전달하고, `CRUMBLY_FRONTEND_URL` 및 Google 리디렉션 URI를 배포 주소에 맞춥니다.
+다른 터미널에서 프런트엔드를 실행하고 `http://localhost:5173/login`을 엽니다. Vite가 OAuth 요청과 `/api` 요청을 백엔드로 전달합니다. 배포 환경에서도 `/oauth2/authorization/`, `/login/oauth2/code/`, `/api/`를 백엔드로 전달하고, `CRUMBLY_FRONTEND_URL` 및 Google 리디렉션 URI를 배포 주소에 맞춥니다.
 
 ## Frontend Directory Convention
 
