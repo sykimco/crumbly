@@ -4,7 +4,12 @@ import styles from './Composer.module.css'
 
 interface ComposerProps {
   label: string
-  placeholder: string
+  placeholder?: string
+  /** 이미 쓴 글을 고칠 때의 원래 글 */
+  initialText?: string
+  submitLabel?: string
+  /** 있으면 취소 버튼을 보여준다. */
+  onCancel?: () => void
   /** 글을 저장했으면 true. true면 적은 내용을 비운다. */
   onSubmit: (text: string) => Promise<boolean>
   /** 글 말고 더 필요한 것이 있으면 false */
@@ -16,8 +21,10 @@ interface ComposerProps {
 const MAX_LENGTH = 300
 
 /** 댓글과 리뷰를 쓰는 칸 */
-function Composer({ label, placeholder, onSubmit, ready = true, children }: ComposerProps) {
-  const [draft, setDraft] = useState('')
+function Composer({
+  label, placeholder, initialText = '', submitLabel = '등록', onCancel, onSubmit, ready = true, children,
+}: ComposerProps) {
+  const [draft, setDraft] = useState(initialText)
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
   const text = draft.trim()
@@ -50,7 +57,10 @@ function Composer({ label, placeholder, onSubmit, ready = true, children }: Comp
       />
       <div className={styles.footer}>
         <span className={styles.count}>{draft.length} / {MAX_LENGTH}</span>
-        <Button type="submit" disabled={!text || !ready || sending}>등록</Button>
+        <div className={styles.buttons}>
+          {onCancel && <Button variant="text" onClick={onCancel}>취소</Button>}
+          <Button type="submit" disabled={!text || !ready || sending}>{submitLabel}</Button>
+        </div>
       </div>
       {failed && <p className="error-text" role="alert">저장하지 못했어요. 다시 시도해주세요.</p>}
     </form>

@@ -1,7 +1,7 @@
 import { http } from '../../shared/api/http'
 import { today } from '../../shared/lib/date'
-import { findSampleAuthor } from '../../shared/samples/people'
-import { bakeryExtras, sampleReviews, type StoredReview } from './samples'
+import type { Author } from '../../shared/types/author'
+import { bakeryExtras, sampleReviews } from './samples'
 import type { BakeryDetail, BakeryExtra, BakeryReview, BakerySummary, ReviewInput } from './types'
 
 export async function getBakeries(signal?: AbortSignal) {
@@ -33,17 +33,12 @@ export function findBakeryExtra(bakeryName: string): BakeryExtra | null {
 /* 리뷰 API가 생기면 아래 두 함수의 안쪽만 http 요청으로 바꾼다. */
 
 export async function getBakeryReviews(bakeryName: string): Promise<BakeryReview[]> {
-  return sampleReviews.filter((review) => review.bakeryName === bakeryName).map(toReview)
+  return sampleReviews.filter((review) => review.bakeryName === bakeryName)
 }
 
 export async function addBakeryReview(bakeryName: string, input: ReviewInput): Promise<BakeryReview> {
-  const review: StoredReview = {
-    ...input, reviewId: sampleReviews.length + 1, bakeryName, authorId: 'me', writtenOn: today(),
-  }
+  const { data: author } = await http.get<Author>('/api/users/me')
+  const review = { ...input, reviewId: sampleReviews.length + 1, bakeryName, author, writtenOn: today() }
   sampleReviews.unshift(review)
-  return toReview(review)
-}
-
-function toReview({ reviewId, authorId, rating, kind, traits, text, writtenOn }: StoredReview): BakeryReview {
-  return { reviewId, author: findSampleAuthor(authorId), rating, kind, traits, text, writtenOn }
+  return review
 }

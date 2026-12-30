@@ -1,7 +1,6 @@
 import { isAxiosError } from 'axios'
 import { useEffect, useState, type ReactNode } from 'react'
 import { http, setCsrfToken } from '../../shared/api/http'
-import { signInSampleMe, signOutSampleMe } from '../../shared/samples/people'
 import { SessionContext, type SessionProfile } from './session'
 
 function SessionProvider({ children }: { children: ReactNode }) {
@@ -14,8 +13,6 @@ function SessionProvider({ children }: { children: ReactNode }) {
 
         http.get<SessionProfile>('/api/auth/me', { signal: controller.signal })
             .then(({ data }) => {
-                // 사용자 API가 생기면 예시 사용자를 맞추는 코드를 지운다.
-                signInSampleMe(data.id, data.nickname)
                 setCsrfToken(data.csrfHeader, data.csrfToken)
                 setProfile(data)
             })
@@ -36,7 +33,6 @@ function SessionProvider({ children }: { children: ReactNode }) {
     async function logout() {
         if (!profile) return
         await http.post('/api/auth/logout')
-        signOutSampleMe()
         setProfile(null)
     }
 

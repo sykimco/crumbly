@@ -1,6 +1,7 @@
 package com.crumbly.backend.course.dto;
 
 import com.crumbly.backend.course.entity.Transport;
+import com.crumbly.backend.user.AuthorResponse;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

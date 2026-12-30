@@ -1,10 +1,10 @@
 import Avatar from '../../../../shared/components/Avatar/Avatar'
-import type { ProfileInput } from '../../types'
+import type { Profile } from '../../types'
 import TasteTags from '../TasteTags/TasteTags'
 import styles from './ProfilePreview.module.css'
 
 /** 프로필을 고치는 동안 다른 사람에게 보일 모습을 보여준다. */
-function ProfilePreview({ profile }: { profile: ProfileInput }) {
+function ProfilePreview({ profile }: { profile: Profile }) {
   return (
     <div className={styles.card}>
       <Avatar bread={profile.avatar} photoUrl={profile.photoUrl} size="hero" />

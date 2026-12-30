@@ -40,6 +40,11 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         """)
     Optional<Course> findWithStops(long courseId);
 
+    /** 공개한 코스이거나 내가 만든 코스. 로그인하지 않았으면 viewerId가 null이다. */
+    default Optional<Course> findVisible(long courseId, Long viewerId) {
+        return findById(courseId).filter(course -> course.isPublic() || course.isOwnedBy(viewerId));
+    }
+
     /** 공개한 한 줄. 코스를 공개하지 않은 사람의 것도 들어 있다. */
     @Query("""
         select stop from CourseStop stop
@@ -87,18 +92,9 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         """)
     List<CourseCount> countTakers(Collection<Long> courseIds);
 
-    @Query(value = "select id, nickname from users where id in (:userIds)", nativeQuery = true)
-    List<Nickname> findNicknames(Collection<Long> userIds);
-
     interface CourseCount {
         Long getId();
 
         Long getTotal();
-    }
-
-    interface Nickname {
-        Long getId();
-
-        String getNickname();
     }
 }

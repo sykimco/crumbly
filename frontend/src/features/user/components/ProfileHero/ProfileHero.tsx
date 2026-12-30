@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import Avatar from '../../../../shared/components/Avatar/Avatar'
-import type { ProfileInput } from '../../types'
+import type { Profile } from '../../types'
 import TasteTags from '../TasteTags/TasteTags'
 import styles from './ProfileHero.module.css'
 
 interface ProfileHeroProps {
-  profile: ProfileInput
+  profile: Profile
   /** 오른쪽에 놓는 숫자나 버튼 */
   children: ReactNode
 }

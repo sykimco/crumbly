@@ -5,6 +5,8 @@ import com.crumbly.backend.course.dto.StopRequest;
 import com.crumbly.backend.course.dto.VisitRequest;
 import com.crumbly.backend.course.dto.VisitRequest.StopRecord;
 import com.crumbly.backend.course.entity.Transport;
+import com.crumbly.backend.user.ProfileRequest;
+import com.crumbly.backend.user.UserService;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -26,7 +28,13 @@ import java.util.List;
 public class SampleCourseLoader implements ApplicationRunner {
 
     private static final long FIRST_USER_ID = 9001;
-    private static final List<String> NICKNAMES = List.of("민지", "도윤", "하린", "서준", "지우", "은서");
+    private static final List<ProfileRequest> USERS = List.of(
+        new ProfileRequest("민지", "pastry", "빵집은 문 열 때 가는 편이에요", List.of("pastry", "morning"), List.of("겉바속촉", "바삭한")),
+        new ProfileRequest("도윤", "campagne", "소금빵 한 우물만 팝니다", List.of("morning"), List.of("짭짤고소")),
+        new ProfileRequest("하린", "cake", "예쁜 빵이 맛도 좋아요", List.of("cake", "cookie"), List.of("달콤한", "상큼한")),
+        new ProfileRequest("서준", "snack", "대전역에서 시작하는 빵지순례", List.of("snack", "pastry"), List.of("짭짤고소")),
+        new ProfileRequest("지우", "cookie", "", List.of("morning"), List.of()),
+        new ProfileRequest("은서", "snack", "아이와 천천히 다녀요", List.of("campagne"), List.of("담백한")));
 
     /** V7이 넣은 예시 빵집 */
     private static final String CRUMBLE = "크럼블 베이커리";
@@ -36,23 +44,35 @@ public class SampleCourseLoader implements ApplicationRunner {
 
     private final JdbcTemplate jdbc;
     private final CourseService courses;
+    private final UserService users;
 
-    public SampleCourseLoader(JdbcTemplate jdbc, CourseService courses) {
+    public SampleCourseLoader(JdbcTemplate jdbc, CourseService courses, UserService users) {
         this.jdbc = jdbc;
         this.courses = courses;
+        this.users = users;
     }
 
     @Override
     @Transactional
     public void run(ApplicationArguments arguments) {
-        Integer loaded = jdbc.queryForObject("select count(*) from users where id = ?", Integer.class, FIRST_USER_ID);
-        if (loaded != null && loaded > 0) return;
-
-        for (int index = 0; index < NICKNAMES.size(); index++) {
+        boolean firstRun = count("select count(*) from users where id = ?") == 0;
+        for (int index = 0; firstRun && index < USERS.size(); index++) {
             jdbc.update("insert into users (id, name, nickname) values (?, '예시 사용자', ?)",
-                FIRST_USER_ID + index, NICKNAMES.get(index));
+                FIRST_USER_ID + index, USERS.get(index).nickname());
         }
+        // 프로필이 생기기 전에 넣은 예시 사용자도 한 번 채운다.
+        if (count("select count(*) from users where id = ? and introduction is null") > 0) {
+            for (int index = 0; index < USERS.size(); index++) users.updateProfile(FIRST_USER_ID + index, USERS.get(index));
+        }
+        if (firstRun) addCourses();
+    }
 
+    private int count(String sql) {
+        Integer found = jdbc.queryForObject(sql, Integer.class, FIRST_USER_ID);
+        return found == null ? 0 : found;
+    }
+
+    private void addCourses() {
         long walk = add(0, "원도심 걸어서 두 곳", Transport.WALK, "2026-12-20", List.of("원도심", "오전출발"),
             stop(CRUMBLE, "10:00", 25, "문 여는 시간에 맞춰 갔는데도 줄이 있었어요. 소금빵은 갓 나온 걸로 받았어요."),
             stop(TODAY, "10:50", 0, "앉을 자리가 있어서 여기서 쉬었어요. 크루아상은 데워달라고 하세요."));

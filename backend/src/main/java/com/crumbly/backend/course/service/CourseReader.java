@@ -1,6 +1,5 @@
 package com.crumbly.backend.course.service;
 
-import com.crumbly.backend.course.dto.AuthorResponse;
 import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.CourseResponse.SourceResponse;
 import com.crumbly.backend.course.dto.CourseResponse.StopResponse;
@@ -10,14 +9,14 @@ import com.crumbly.backend.course.entity.CourseStop;
 import com.crumbly.backend.course.entity.CourseTag;
 import com.crumbly.backend.course.repository.CourseRepository;
 import com.crumbly.backend.course.repository.CourseRepository.CourseCount;
-import com.crumbly.backend.course.repository.CourseRepository.Nickname;
+import com.crumbly.backend.user.AuthorResponse;
+import com.crumbly.backend.user.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalTime;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -33,9 +32,11 @@ import java.util.stream.Stream;
 public class CourseReader {
 
     private final CourseRepository courses;
+    private final UserService users;
 
-    public CourseReader(CourseRepository courses) {
+    public CourseReader(CourseRepository courses, UserService users) {
         this.courses = courses;
+        this.users = users;
     }
 
     public List<CourseResponse> getPublicCourses(Long viewerId) {
@@ -58,8 +59,8 @@ public class CourseReader {
         List<CourseStop> stops = courses.findPublicTips().stream()
             .filter(stop -> bakeryId == null || bakeryId.equals(stop.getBakery().getId()))
             .toList();
-        var nicknames = findNicknames(stops.stream().map(stop -> stop.getCourse().getUserId()));
-        return stops.stream().map(stop -> toTip(stop, nicknames)).toList();
+        var authors = findAuthors(stops.stream().map(stop -> stop.getCourse().getUserId()));
+        return stops.stream().map(stop -> toTip(stop, authors)).toList();
     }
 
     static ResponseStatusException notFound() {
@@ -73,7 +74,7 @@ public class CourseReader {
         Map<Long, Course> sources = courses.findAllById(
                 found.stream().map(Course::getSourceCourseId).filter(Objects::nonNull).distinct().toList())
             .stream().filter(Course::isPublic).collect(Collectors.toMap(Course::getId, Function.identity()));
-        Map<Long, String> nicknames = findNicknames(
+        Map<Long, AuthorResponse> authors = findAuthors(
             Stream.concat(found.stream(), sources.values().stream()).map(Course::getUserId));
         List<Long> courseIds = found.stream().map(Course::getId).toList();
         Map<Long, Long> likes = toMap(courses.countLikes(courseIds));
@@ -87,20 +88,18 @@ public class CourseReader {
                 course.getId(), course.getTitle(), Objects.requireNonNullElse(course.getIntroduction(), ""),
                 course.getTransport(), course.getEstimatedMinutes(),
                 course.getTags().stream().map(CourseTag::getName).toList(),
-                toAuthor(course, nicknames),
+                authors.get(course.getUserId()),
                 course.getStops().stream().map(stop -> toStop(stop, showTips)).toList(),
                 course.getCoverImageUrl(), course.getVisitedOn(), course.isPublic(), course.isTipPublic(),
                 course.getViewCount(), likes.getOrDefault(course.getId(), 0L), liked.contains(course.getId()),
                 takers.getOrDefault(course.getId(), 0L),
                 source == null ? null
-                    : new SourceResponse(source.getId(), source.getTitle(), nicknames.get(source.getUserId())));
+                    : new SourceResponse(source.getId(), source.getTitle(), authors.get(source.getUserId()).nickname()));
         }).toList();
     }
 
-    private Map<Long, String> findNicknames(Stream<Long> userIds) {
-        Collection<Long> ids = userIds.collect(Collectors.toSet());
-        if (ids.isEmpty()) return Map.of();
-        return courses.findNicknames(ids).stream().collect(Collectors.toMap(Nickname::getId, Nickname::getNickname));
+    private Map<Long, AuthorResponse> findAuthors(Stream<Long> userIds) {
+        return users.findAuthors(userIds.collect(Collectors.toSet()));
     }
 
     private static Map<Long, Long> toMap(List<CourseCount> counts) {
@@ -116,17 +115,13 @@ public class CourseReader {
             showTip && stop.getTip() != null ? stop.getTip() : "");
     }
 
-    private static TipResponse toTip(CourseStop stop, Map<Long, String> nicknames) {
+    private static TipResponse toTip(CourseStop stop, Map<Long, AuthorResponse> authors) {
         var course = stop.getCourse();
         var bakery = stop.getBakery();
         return new TipResponse(
             course.isPublic() ? course.getId() : null, course.isPublic() ? course.getTitle() : null,
-            bakery.getId(), bakery.getName(), bakery.getDistrict(), toAuthor(course, nicknames),
+            bakery.getId(), bakery.getName(), bakery.getDistrict(), authors.get(course.getUserId()),
             course.getVisitedOn(), toText(stop.getArrivedAt()), stop.getWaitMinutes(), stop.getTip());
-    }
-
-    private static AuthorResponse toAuthor(Course course, Map<Long, String> nicknames) {
-        return new AuthorResponse(course.getUserId(), nicknames.get(course.getUserId()));
     }
 
     /** LocalTime은 초가 0이면 "09:30"으로 바뀐다. */
