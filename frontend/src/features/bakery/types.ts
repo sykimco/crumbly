@@ -18,6 +18,11 @@ export interface BakeryDetail {
   imageUrl: string | null
   phoneNumber: string | null
   address: string
+  district: string
+  latitude: number
+  longitude: number
+  /** 폐업한 빵집. 목록에는 나오지 않지만 이미 만든 코스에서 열 수 있다. */
+  closed: boolean
 }
 
 export interface BreadMenuItem {

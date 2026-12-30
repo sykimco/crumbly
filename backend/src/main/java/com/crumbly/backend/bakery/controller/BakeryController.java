@@ -6,6 +6,7 @@ import com.crumbly.backend.bakery.service.BakeryService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -21,8 +22,11 @@ public class BakeryController {
     }
 
     @GetMapping
-    public List<BakeryListResponse> getBakeries() {
-        return bakeryService.getBakeries();
+    public List<BakeryListResponse> getBakeries(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String district
+    ) {
+        return bakeryService.getOpenBakeries(keyword, district);
     }
 
     @GetMapping("/{bakeryId}")

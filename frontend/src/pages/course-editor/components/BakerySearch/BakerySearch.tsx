@@ -8,6 +8,8 @@ import SearchField from '../../../../shared/components/SearchField/SearchField'
 import { breadOfBakery } from '../../../../shared/lib/bread'
 import styles from './BakerySearch.module.css'
 
+const MAX_RESULTS = 20
+
 interface BakerySearchProps {
   bakeries: BakerySummary[]
   isAdded: (bakeryId: number) => boolean
@@ -30,7 +32,7 @@ function BakerySearch({ bakeries, isAdded, onAdd }: BakerySearchProps) {
             {results.length > 0 ? `검색 결과 ${results.length}곳` : '찾는 빵집이 없어요. 다른 이름으로 검색해보세요.'}
           </p>
           <ul>
-            {results.map((bakery) => {
+            {results.slice(0, MAX_RESULTS).map((bakery) => {
               const added = isAdded(bakery.bakeryId)
               const breads = findBakeryExtra(bakery.name)?.breads.map((bread) => bread.name).join(', ')
               return (
@@ -51,6 +53,9 @@ function BakerySearch({ bakeries, isAdded, onAdd }: BakerySearchProps) {
               )
             })}
           </ul>
+          {results.length > MAX_RESULTS && (
+            <p className={styles.count}>먼저 {MAX_RESULTS}곳만 보여줘요. 이름을 더 적으면 좁혀져요.</p>
+          )}
         </div>
       )}
     </section>

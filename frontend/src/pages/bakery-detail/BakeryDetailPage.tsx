@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useRequireLogin } from '../../features/auth/loginPrompt'
-import { findBakeryExtra, getBakeries, getBakeryDetail } from '../../features/bakery/api'
+import { findBakeryExtra, getBakeryDetail } from '../../features/bakery/api'
 import { getBakeryTips, getPublicCoursesWith } from '../../features/course/api'
 import CourseCard from '../../features/course/components/CourseCard/CourseCard'
 import { toMapPoints } from '../../features/course/describe'
@@ -18,15 +18,13 @@ import BreadMenu from './components/BreadMenu/BreadMenu'
 import VisitTipList from './components/VisitTipList/VisitTipList'
 import styles from './BakeryDetailPage.module.css'
 
-/** 상세 API에는 동네와 좌표가 없어서 목록에서 함께 찾는다. */
 async function loadPage(bakeryId: number, signal: AbortSignal) {
-  const [detail, bakeries, tips, courses] = await Promise.all([
+  const [detail, tips, courses] = await Promise.all([
     getBakeryDetail(bakeryId, signal),
-    getBakeries(signal),
     getBakeryTips(bakeryId),
     getPublicCoursesWith(bakeryId),
   ])
-  return { detail, summary: bakeries.find((bakery) => bakery.bakeryId === bakeryId), tips, courses }
+  return { detail, tips, courses }
 }
 
 function BakeryDetailPage() {
@@ -38,7 +36,7 @@ function BakeryDetailPage() {
 
   if (!data) return <PageStatus failed={failed} failedMessage="빵집 정보를 불러오지 못했어요." />
 
-  const { detail, summary, tips, courses } = data
+  const { detail, tips, courses } = data
   const extra = findBakeryExtra(detail.name)
 
   function handleAdd() {
@@ -50,10 +48,11 @@ function BakeryDetailPage() {
       <BackLink to="/bakery-explore">빵집 찾기</BackLink>
       <BakeryHero
         name={detail.name}
-        district={summary?.district}
+        district={detail.district}
         introduction={extra?.introduction}
         imageUrl={detail.imageUrl}
         bread={breadOfBakery(detail.bakeryId)}
+        closed={detail.closed}
         onAdd={handleAdd}
       />
 
@@ -63,7 +62,7 @@ function BakeryDetailPage() {
           <VisitTipList tips={tips} onAuthorClick={setAuthorId} />
         </div>
         <aside className={styles.side}>
-          {summary && <MapView label={`${detail.name} 위치`} points={toMapPoints([summary])} />}
+          <MapView label={`${detail.name} 위치`} points={toMapPoints([detail])} />
           <BakeryInfo
             address={detail.address}
             phoneNumber={detail.phoneNumber}
