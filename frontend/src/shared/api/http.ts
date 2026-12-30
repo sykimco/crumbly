@@ -1,5 +1,4 @@
 import axios from "axios"
 
-export const http = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL,
-})
+// 개발 환경에서는 Vite가 /api 요청을 백엔드로 전달한다.
+export const http = axios.create()

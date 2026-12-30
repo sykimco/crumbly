@@ -1,12 +1,74 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import { getBakeryDetail } from "../../features/bakery/api";
+import type { BakeryDetail } from "../../features/bakery/types";
 import styles from "./BakeryDetailPage.module.css";
 
 function BakeryDetailPage() {
+  const { bakeryId } = useParams();
+
+  const [bakery, setBakery] = useState<BakeryDetail | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadBakeryDetail() {
+      if (!bakeryId) {
+        setError("빵집 정보를 찾을 수 없습니다.");
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const data = await getBakeryDetail(
+          Number(bakeryId),
+          controller.signal
+        );
+
+        setBakery(data);
+      } catch {
+        if (!controller.signal.aborted) {
+          setError("빵집 정보를 불러오지 못했습니다.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadBakeryDetail();
+
+    return () => controller.abort();
+  }, [bakeryId]);
+
+  if (isLoading) {
+    return <p>불러오는 중...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+  if (!bakery) {
+    return <p>빵집 정보가 없습니다.</p>;
+  }
+
   return (
     <div className={styles.detailPage}>
       <section className={styles.mainArea}>
         <div className={styles.imageArea}>
-          <div className={styles.mainImage}>
-            이미지
+          <div
+            className={styles.mainImage}
+            style={
+              bakery.imageUrl
+                ? { backgroundImage: `url(${bakery.imageUrl})` }
+                : undefined
+            }
+          >
+            {!bakery.imageUrl && "이미지"}
           </div>
 
           <div className={styles.badgeList}>
@@ -14,7 +76,7 @@ function BakeryDetailPage() {
             <span>#베이커리</span>
           </div>
 
-          <h1>빵집 이름</h1>
+          <h1>{bakery.name}</h1>
 
           <div className={styles.summaryInfo}>
             <span>★ 4.8</span>
@@ -51,12 +113,12 @@ function BakeryDetailPage() {
 
             <div className={styles.infoItem}>
               <strong>전화번호</strong>
-              <span>1588-8069</span>
+              <span>{bakery.phoneNumber ?? "-"}</span>
             </div>
 
             <div className={styles.infoItem}>
               <strong>주소</strong>
-              <span>대전광역시 중구 대종로480번길 15</span>
+              <span>{bakery.address}</span>
             </div>
           </div>
         </div>

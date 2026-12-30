@@ -1,6 +1,37 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { getBakeries } from "../../features/bakery/api";
+import type { BakerySummary } from "../../features/bakery/types";
 import styles from "./BakeryExplorePage.module.css";
 import BakeryCard from "../../shared/components/BakeryCard/BakeryCard";
+
 function BakeryExplorePage() {
+  const [bakeries, setBakeries] = useState<BakerySummary[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadBakeries() {
+      try {
+        setBakeries(await getBakeries(controller.signal));
+      } catch {
+        if (!controller.signal.aborted) {
+          setError("빵집 목록을 불러오지 못했습니다.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadBakeries();
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <div className={styles.explorePage}>
       <section className={styles.searchArea}>
@@ -25,28 +56,18 @@ function BakeryExplorePage() {
         <div className={styles.bakeryArea}>
           <h2>빵집 목록</h2>
 
-          <div className={styles.bakeryList}>
-               <BakeryCard
-                  name="빵집 이름"
-                  description="빵집 설명"
-                  meta={
-                    <>
-                      <span>1.2km</span>
-                      <span>★ 4.9</span>
-                    </>
-                  }
-                />
+          {isLoading && <p role="status">불러오는 중...</p>}
+          {error && <p role="alert">{error}</p>}
+          {!isLoading && !error && bakeries.length === 0 && (
+            <p>등록된 빵집이 없습니다.</p>
+          )}
 
-                <BakeryCard
-                  name="다른 빵집"
-                  description="다른 빵집 설명"
-                  meta={
-                    <>
-                      <span>3.5km</span>
-                      <span>★ 4.7</span>
-                    </>
-                  }
-                />
+          <div className={styles.bakeryList}>
+            {bakeries.map((bakery) => (
+              <Link key={bakery.bakeryId} to={`/bakery-detail/${bakery.bakeryId}`}>
+                <BakeryCard name={bakery.name} description={bakery.address} />
+              </Link>
+            ))}
           </div>
         </div>
 

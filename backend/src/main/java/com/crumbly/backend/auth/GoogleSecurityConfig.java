@@ -9,6 +9,7 @@ import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 
 @Configuration
@@ -22,6 +23,7 @@ public class GoogleSecurityConfig {
     ) {
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers("/oauth2/**", "/login/oauth2/**", "/error").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/bakeries/**").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(errors -> errors
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
