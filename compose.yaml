@@ -12,6 +12,9 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       CRUMBLY_FRONTEND_URL: ${CRUMBLY_FRONTEND_URL:-http://localhost:5173}
       PUBLIC_BAKERY_API_KEY: ${PUBLIC_BAKERY_API_KEY:-}
+      TMAP_APP_KEY: ${TMAP_APP_KEY:-}
+      # 예시 사용자와 공개 코스를 넣는다. 배포할 때는 false로 둔다.
+      CRUMBLY_SAMPLE_DATA: ${CRUMBLY_SAMPLE_DATA:-true}
     depends_on:
       db:
         condition: service_healthy

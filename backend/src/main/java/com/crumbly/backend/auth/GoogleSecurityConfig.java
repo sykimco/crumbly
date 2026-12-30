@@ -23,7 +23,8 @@ public class GoogleSecurityConfig {
     ) {
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers("/oauth2/**", "/login/oauth2/**", "/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/bakeries/**").permitAll()
+                .requestMatchers(HttpMethod.GET,
+                    "/api/bakeries/**", "/api/courses/**", "/api/routes", "/api/users/**").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(errors -> errors
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
