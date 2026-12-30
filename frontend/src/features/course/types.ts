@@ -49,6 +49,21 @@ export interface Course extends CourseContent {
   source: { courseId: number; title: string; authorNickname: string } | null
 }
 
+/** 공개 코스를 거르는 조건. 넣지 않은 것은 거르지 않는다. */
+export interface CourseFilter {
+  /** 코스가 지나는 동네. 예: '중구' */
+  district?: string
+  /** 대표 이동수단 */
+  transport?: Transport
+}
+
+/** 공개 코스 수. 코스가 없는 동네와 이동수단은 들어 있지 않다. */
+export interface CourseCounts {
+  total: number
+  districts: Partial<Record<string, number>>
+  transports: Partial<Record<Transport, number>>
+}
+
 export interface CourseComment {
   commentId: number
   author: Author

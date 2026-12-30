@@ -1,31 +1,31 @@
 import resetIcon from '../../../../assets/icons/reset.svg'
 import { TRANSPORT_OPTIONS } from '../../../../features/course/describe'
+import type { CourseFilter as Filter } from '../../../../features/course/types'
 import ChipGroup from '../../../../shared/components/ChipGroup/ChipGroup'
 import IconButton from '../../../../shared/components/IconButton/IconButton'
 import { DISTRICTS } from '../../../../shared/lib/district'
-import { NO_FILTER, type CourseFilterValue } from '../../filterCourses'
 import styles from './CourseFilter.module.css'
 
 const DISTRICT_TAGS = withAll('#전체', DISTRICTS.map((name) => ({ value: name, label: name })))
 const MODE_OPTIONS = withAll('#모든 이동수단', TRANSPORT_OPTIONS)
 
 interface CourseFilterProps {
-  filter: CourseFilterValue
-  onChange: (filter: CourseFilterValue) => void
+  filter: Filter
+  onChange: (filter: Filter) => void
 }
 
 function CourseFilter({ filter, onChange }: CourseFilterProps) {
-  const change = (next: Partial<CourseFilterValue>) => onChange({ ...filter, ...next })
+  const change = (next: Filter) => onChange({ ...filter, ...next })
   return (
     <aside className={styles.filter} aria-label="코스 거르기">
       <div className={styles.reset}>
-        <IconButton icon={resetIcon} label="조건 지우기" onClick={() => onChange(NO_FILTER)} />
+        <IconButton icon={resetIcon} label="조건 지우기" onClick={() => onChange({})} />
       </div>
       <div className={styles.group}>
-        <ChipGroup label="동네" look="quiet" options={DISTRICT_TAGS} selected={filter.district} onSelect={(district) => change({ district })} />
+        <ChipGroup label="동네" look="quiet" options={DISTRICT_TAGS} selected={filter.district ?? ''} onSelect={(district) => change({ district: district || undefined })} />
       </div>
       <div className={styles.group}>
-        <ChipGroup label="이동수단" look="quiet" options={MODE_OPTIONS} selected={filter.transport} onSelect={(transport) => change({ transport })} />
+        <ChipGroup label="이동수단" look="quiet" options={MODE_OPTIONS} selected={filter.transport ?? ''} onSelect={(transport) => change({ transport: transport || undefined })} />
       </div>
     </aside>
   )

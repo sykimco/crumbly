@@ -1,6 +1,6 @@
 import { TRANSPORT_LABELS, TRANSPORTS } from '../../../../features/course/describe'
 import { TRANSPORT_ICONS } from '../../../../features/course/transportIcons'
-import type { Transport } from '../../../../features/course/types'
+import type { CourseCounts, Transport } from '../../../../features/course/types'
 import Icon from '../../../../shared/components/Icon/Icon'
 import styles from './TransportTiles.module.css'
 
@@ -11,12 +11,13 @@ const DESCRIPTIONS: Record<Transport, string> = {
 }
 
 interface TransportTilesProps {
-  countOf: (transport: Transport) => number
+  /** 아직 모르면 null이고, 그동안은 수를 적지 않는다. */
+  counts: CourseCounts['transports'] | null
   selected: Transport
   onSelect: (transport: Transport) => void
 }
 
-function TransportTiles({ countOf, selected, onSelect }: TransportTilesProps) {
+function TransportTiles({ counts, selected, onSelect }: TransportTilesProps) {
   return (
     <div className={styles.tiles} role="group" aria-label="이동수단">
       {TRANSPORTS.map((transport) => (
@@ -30,7 +31,8 @@ function TransportTiles({ countOf, selected, onSelect }: TransportTilesProps) {
           <span className={styles.icon}><Icon src={TRANSPORT_ICONS[transport]} size={34} /></span>
           <span>
             <strong className={styles.name}>
-              {TRANSPORT_LABELS[transport]} <span className={styles.count}>{countOf(transport)}</span>
+              {TRANSPORT_LABELS[transport]}{' '}
+              {counts && <span className={styles.count}>{counts[transport] ?? 0}</span>}
             </strong>
             <span className="muted">{DESCRIPTIONS[transport]}</span>
           </span>
