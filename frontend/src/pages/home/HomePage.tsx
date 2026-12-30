@@ -1,8 +1,26 @@
+import { useEffect, useState } from "react";
 import styles from "./HomePage.module.css";
 import BakeryCard from "./components/BakeryCard/BakeryCard";
 import CourseCard from "./components/CourseCard/CourseCard";
+import { getBakeries } from "../../features/bakery/api";
+import type { BakerySummary } from "../../features/bakery/types";
 
 function HomePage() {
+  const [bakeries, setBakeries] = useState<BakerySummary[]>([]);
+
+  useEffect(() => {
+    async function loadBakeries() {
+      try {
+        const data = await getBakeries();
+        setBakeries(data);
+      } catch (error) {
+        console.error("빵집 목록 조회 실패:", error);
+      }
+    }
+
+    loadBakeries();
+  }, []);
+
   return (
     <div className={styles.homePage}>
       <section className={styles.hero}>
@@ -21,8 +39,14 @@ function HomePage() {
         <p>놓치면 후회할 엄선된 맛집들입니다.</p>
 
         <div className={styles.bakeryList}>
-          <BakeryCard />
-          <BakeryCard />
+          {bakeries.slice(0, 2).map((bakery) => (
+            <BakeryCard
+              key={bakery.bakeryId}
+              name={bakery.name}
+              address={bakery.address}
+              imageUrl={bakery.imageUrl}
+            />
+          ))}
         </div>
       </section>
 

@@ -40,7 +40,7 @@ export const router = createBrowserRouter([
                 element: <BakerySearchPage/>
             },
             {
-                path: 'bakery-detail',
+                path: 'bakery-detail/:bakeryId',
                 element: <BakeryDetailPage />
             },
             {
