@@ -29,4 +29,4 @@ function StampDetail() {
   );
 }
 
-export default StampDetail;
+export default StampDetail;

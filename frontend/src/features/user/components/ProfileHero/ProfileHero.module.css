@@ -1,0 +1,35 @@
+.band {
+  padding-block: 44px;
+  background-color: var(--color-surface-wash);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 32px;
+}
+
+.text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.nickname {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 42px;
+}
+
+.introduction {
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

@@ -13,4 +13,4 @@ function RegionFilter({ name, count }: RegionFilterProps) {
   );
 }
 
-export default RegionFilter;
+export default RegionFilter;

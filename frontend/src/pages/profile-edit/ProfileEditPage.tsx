@@ -5,7 +5,6 @@ import ProfileForm from './components/ProfileForm/ProfileForm'
 
 function ProfileEditPage() {
   const { data: profile, failed } = useAsync(getMyProfile)
-
   if (!profile) return <PageStatus failed={failed} failedMessage="프로필을 불러오지 못했어요." />
   return <ProfileForm initial={profile} />
 }

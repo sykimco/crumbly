@@ -1,7 +1,13 @@
-import BreadImage from '../../../../shared/components/BreadImage/BreadImage'
 import { buttonClass } from '../../../../shared/components/Button/buttonClass'
+import { BREADS, type BreadKind } from '../../../../shared/lib/bread'
 import { rememberReturnPath } from '../../returnPath'
 import styles from './LoginPanel.module.css'
+
+const PICTURES: { bread: BreadKind; size: number }[] = [
+  { bread: 'cookie', size: 104 },
+  { bread: 'morning', size: 130 },
+  { bread: 'cake', size: 104 },
+]
 
 interface LoginPanelProps {
   reason: string
@@ -13,15 +19,13 @@ function LoginPanel({ reason, returnPath }: LoginPanelProps) {
   return (
     <div>
       <div className={styles.breads}>
-        <BreadImage bread="loaf" size={104} />
-        <BreadImage bread="croissant" size={156} />
-        <BreadImage bread="bagel" size={104} />
+        {PICTURES.map(({ bread, size }) => <img key={bread} src={BREADS[bread].image} width={size} height={size} alt="" />)}
       </div>
       <div className={styles.body}>
         <h1 className={styles.title}>빵지순례, 같이 갈까요?</h1>
         <p className="muted">{reason}</p>
         <a
-          className={buttonClass({ variant: 'secondary', className: styles.google })}
+          className={buttonClass({ variant: 'secondary', size: 'large', className: styles.google })}
           href="/oauth2/authorization/google"
           onClick={() => rememberReturnPath(returnPath ?? window.location.pathname + window.location.search)}
         >

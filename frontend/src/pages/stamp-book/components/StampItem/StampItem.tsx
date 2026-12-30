@@ -12,4 +12,4 @@ function StampItem({ collected }: StampItemProps) {
   );
 }
 
-export default StampItem;
+export default StampItem;

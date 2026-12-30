@@ -1,0 +1,22 @@
+.stats {
+  display: flex;
+  gap: 28px;
+  margin-right: 18px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  text-align: center;
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
