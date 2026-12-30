@@ -1,260 +1,225 @@
 ---
 name: Crumbly (크럼블리)
-description: 다녀온 빵지순례 코스를 고르고 가져가는 밝은 커뮤니티 화면; 흰 바탕, 도트 빵이 놓인 파스텔 색면, 주황 버튼, 번호로 이어지는 목록과 지도
+description: 다녀온 빵지순례 코스를 고르고 가져가는 밝은 커뮤니티 화면; 흰 바탕, 갈색 강조, 크림색 구역, 초콜릿 버튼, 도트 빵
 colors:
   bg: "#ffffff"
-  surface: "#ffffff"
-  surface-soft: "#faf5f1"
-  text: "#2e1f17"
-  muted: "#6f5c52"
+  surface-soft: "#faf4ec"
+  surface-wash: "#fff5e2"
+  surface-pill: "#faf1e6"
+  text-primary: "#2e1f17"
+  text-secondary: "#6f5c52"
+  text-tertiary: "#75645a"
   brand: "#8c4d12"
-  primary: "#ff9a2e"
-  on-primary: "#2e1f17"
-  route: "#d1440c"
-  on-route: "#ffffff"
-  accent-text: "#a83508"
-  border: "#f0e6df"
-  border-field-divider: "#e5d8cf"
-  border-soft: "#cbb8ac"
-  border-strong: "#2e1f17"
-  timeline: "#e2b48a"
-  switch-off: "#8a776c"
-  tile-butter: "#ffdc80"
-  tile-sky: "#c4e4ee"
-  tile-peach: "#ffd0c1"
-  tile-sage: "#d6e8bd"
+  on-brand: "#ffffff"
+  primary: "#3b2417"
+  primary-hover: "#5a3a27"
+  on-primary: "#ffffff"
+  star: "#e8a317"
+  no-wait: "#4f6b2f"
+  error: "#b0432a"
+  border: "#eadfd6"
+  border-soft: "#f0e6df"
+  border-option: "#d9c8ba"
+  border-section: "#a08a7d"
+  border-field: "#8a776c"
+  tile-cream: "#faf1e6"
+  tile-peach: "#ffe0d6"
+  tile-sand: "#f6e2c4"
+  tile-butter: "#ffe9a6"
+  tile-sage: "#dcefd2"
+  backdrop: "rgba(0, 0, 0, .4)"
 typography:
-  family: "'Gothic A1', 'Noto Sans KR', sans-serif"
-  logo-family: "Fredoka, 'Gothic A1', sans-serif"
-  hero-title: "clamp(38px, 5vw, 56px) / 900 / -0.04em"
-  course-title: "clamp(34px, 4.4vw, 48px) / 900 / -0.04em"
-  page-title: "34-42px / 900 / -0.04em"
-  section-title: "26-30px / 900 / -0.03em"
-  card-title: "20-22px / 800 / -0.02em"
-  body: "16px / 400 / line-height 1.6"
-  meta: "15px / 600"
-  button: "16px / 800"
-  field-label: "15px / 700"
-  minimum: "14px"
+  family: "'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif"
+  logo-family: "Fredoka, 'Pretendard Variable', sans-serif"
+  letter-spacing: "-0.02em"
+  banner-title: "40px / 800 / line-height 48px"
+  page-title: "38px / 800 / line-height 48px; 640px 이하 32px"
+  section-title: "25px / 700 / line-height 36px"
+  row-title: "22px / 700"
+  card-title: "19-20px / 700"
+  tab: "20px / 700"
+  field-label: "18px / 700"
+  body: "16-17px / 400 / line-height 1.5"
+  meta: "15px / 400"
+  minimum: "14px (개수 표시만 13px)"
 rounded:
-  pill: "half of the control height"
-  hero: "32px"
-  panel: "30px"
-  card: "24px"
-  cover: "20px"
-  thumb: "16px"
-  field: "14px"
+  control: "6px"
+  image: "12px"
+  option: "16px"
+  card: "20px"
+  pill: "999px"
 shadows:
-  card: "0 2px 16px rgba(90, 60, 30, .13)"
-  search: "0 10px 28px rgba(122, 74, 10, .16)"
-  pin: "0 4px 12px rgba(46, 31, 23, .28)"
-  modal: "0 24px 60px rgba(46, 31, 23, .3)"
+  header: "1px 1px 6px rgba(26, 26, 26, .12)"
+  card: "0 0 20px rgba(122, 74, 10, .13)"
+  float: "0 12px 40px rgba(46, 31, 23, .24)"
 layout:
-  header: "14px 24px padding; 1px bottom border; not sticky"
-  content-max-width: "1200px; 1120px on the record page"
-  content-padding: "24-44px 24px 72-80px"
-  course-grid: "auto-fill, min 330px; gap 44px 28px"
-  map-ratio: "10 / 9"
+  header: "높이 90px, 최대 폭 1280px; 640px 이하 두 줄"
+  content: "최대 폭 1200px, 좌우 여백 40px; 640px 이하 20px"
+  content-exceptions: "홈 1280px, 전체 코스와 코스 상세 1120px"
+  course-grid: "auto-fill, 최소 300px; 간격 40px 24px"
+  bakery-panel: "405px"
+  breakpoints: "640px, 900px, 960px"
 components:
-  button-primary: "min-height 48px; 0 22px padding; pill; 60px high for the final action of a page"
-  button-secondary: "min-height 46px; 1.5px dark border; pill"
-  icon-button: "44px circle"
-  field-control: "min-height 48px; 0 16px padding; 14px radius"
-  switch: "64px x 36px track; 44px touch area"
-  course-cover: "236px high; 20px radius"
-  map-pin: "44px cream circle with a salt bread, 60px with a route-colored ring when selected; 44px brand-colored circle with a white number for course order or cluster count"
-  modal: "460px max width; 32px radius; 190px bread header; rgba(46, 31, 23, .55) backdrop"
-  bakery-row: "88px tile; 20px radius; 44px star and add buttons on the right"
+  button: "높이 46px, 모서리 6px; large 56px"
+  icon-button: "44px 원"
+  chip: "높이 44px, 알약"
+  choice: "높이 54px, 모서리 6px"
+  field: "높이 54px, 모서리 6px"
+  avatar: "54px / 86px / 124px 원"
+  map-pin: "소금빵 44px, 선택 60px, 번호 40px"
 ---
 
 # Crumbly 디자인 규칙
 
-이 문서는 화면 개편 시안의 디자인 기준을 기록하고, 이후 화면을 만들거나 수정할 때의 판단 규칙을 정한다. 위 frontmatter의 값은 시안에서 정했고, 프런트엔드 코드의 `variables.css`와 공통 컴포넌트에 적용했다. 아래에서 권장 규칙이라고 표시한 내용은 시안에 없던 보완 사항이며, 적용한 것은 그 자리에 적었다.
+화면을 만들거나 고칠 때 따르는 기준이다. 위 frontmatter의 값은 `frontend/src/shared/styles/variables.css`와 공통 컴포넌트에 적용되어 있다.
 
-시안: [Crumbly 화면 개편 시안](https://claude.ai/artifact/AL6DGLd9EXNt2kqNzRTJqR) (공유를 켜기 전에는 만든 사람만 볼 수 있다)
+시안: [Crumbly 화면 개편 시안](https://claude.ai/artifact/AL6DGLd9EXNt2kqNzRTJqR)의 "구석구석 토큰 적용" 페이지 (공유를 켜기 전에는 만든 사람만 볼 수 있다). 화면 구성은 한국관광공사 대한민국 구석구석을 참고했고, 색은 Crumbly 로고의 갈색에서 시작했다.
 
 ## 기준 파일과 화면 범위
 
-시안에 있는 화면은 열네 개다. 모바일 화면은 시안이 없고 코드에서 960px과 720px을 기준으로 배치를 바꾼다.
+- 색, 모서리, 그림자: `shared/styles/variables.css`
+- 기본 요소: `shared/styles/global.css`
+- 본문 폭처럼 컴포넌트로 만들 만큼 크지 않은 클래스: `shared/styles/utilities.css`
+- 공통 컴포넌트: `shared/components/`
+- 헤더와 화면 틀: `app/layouts/`
+- 화면 하나에서만 쓰는 스타일: 그 화면이나 컴포넌트의 `*.module.css`
 
 | 시안 | 화면 | 라우트 |
 | --- | --- | --- |
-| 1 코스 둘러보기 (홈) | `pages/home` | `/` |
-| 2 빵집 찾기 | `pages/bakery-list` | `/bakery-explore` |
-| 3 코스 상세 | `pages/course-detail` | `/course/:courseId` |
-| 4 빵집 상세 | `pages/bakery-detail` | `/bakery-detail/:bakeryId` |
-| 5 로그인 | `features/auth`의 모달. 로그인이 필요한 주소를 바로 열면 `pages/auth` | `/login` |
-| 6 처음 가입할 때 | 아직 없음. 첫 가입 여부와 닉네임 변경 API가 필요함 | 없음 |
-| 7 다른 사람 정보 | `features/user`의 `UserProfileModal` | 없음 |
-| 8, 9 코스 만들기 | `pages/course-editor` | `/course/create`, `/course/my/:courseId/edit` |
-| 10 다녀온 기록 남기기 | `pages/course-record` | `/course/my/:courseId/record` |
-| 11 내 코스 | `pages/my-courses` | `/course/my` |
-| 12 갈 코스 상세 | `pages/plan-detail`. 작성자만 볼 수 있음 | `/course/my/:courseId` |
-| 13 마이페이지 | `pages/my-page` | `/mypage` |
-| 14 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
+| A 홈 | `pages/home` | `/` |
+| B, C 메뉴, D 담은 빵집 | `app/layouts/Header` | 모든 화면 |
+| E 전체 코스 | `pages/course-list` | `/course/explore` |
+| F 인기 코스 | `pages/course-popular` | `/course/popular` |
+| G 동네별 코스 | `pages/course-district` | `/course/district` |
+| H 이동수단별 코스 | `pages/course-transport` | `/course/transport` |
+| I 코스 상세 | `pages/course-detail` | `/course/:courseId` |
+| J 빵집 지도 | `pages/bakery-list` | `/bakery-explore` |
+| K 빵집 상세 | `pages/bakery-detail` | `/bakery-detail/:bakeryId` |
+| L 다녀온 사람의 한 줄 | `pages/bakery-tips` | `/bakery-tips` |
+| M 내 코스 | `pages/my-courses` | `/course/my`, `/course/my?tab=visited` |
+| N 코스 만들기 | `pages/course-editor` | `/course/create`, `/course/my/:courseId/edit` |
+| O 마이페이지 | `pages/my-page` | `/mypage` |
+| P 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
+| Q 다른 사람 | `pages/user` | `/user/:userId` |
 
-코드에서 기준이 되는 파일은 다음과 같다.
+갈 코스 상세(`pages/plan-detail`), 다녀온 기록(`pages/course-record`), 로그인(`features/auth`, `pages/auth`)은 새 시안이 없어서 같은 토큰과 컴포넌트로 맞췄다. 리뷰와 스탬프 화면(`pages/review`, `pages/review-create`, `pages/stamp-book`)은 메뉴에 없고 이 기준을 아직 적용하지 않았다.
 
-- 공통 색상: `frontend/src/shared/styles/variables.css`
-- 전역 기본 요소: `frontend/src/shared/styles/global.css`
-- 재사용 클래스: `frontend/src/shared/styles/utilities.css`
-- 공통 UI: `frontend/src/shared/components/`
-- 화면 틀: `frontend/src/app/layouts/`
-- 화면별 스타일: 각 페이지와 컴포넌트의 `*.module.css`
+## 이름 붙인 규칙
 
-## Overview
-
-Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골라, 내 코스로 가져오고, 다녀온 뒤 다시 공유하는 커뮤니티다. 화면은 고르는 재미를 먼저 주고, 그다음 순서와 시간을 분명하게 알려준다. 흰 바탕 위에 빵 그림이 놓인 파스텔 색면으로 분위기를 만들고, 글자는 진한 갈색으로 또렷하게 쓴다. 행동을 부르는 색은 주황 하나다.
-
-### 이름 붙인 규칙
-
-- **빵이 주인공**: 빵집 썸네일, 지도 핀, 프로필에 빵 그림을 쓴다. 코스 표지는 사용자가 올린 사진이 먼저다. 색면만 있고 빵이 없는 장식은 만들지 않는다.
+- **갈색은 지금 상태, 초콜릿은 다음 행동**: 고른 탭, 방문 번호, 아이콘, 태그 글자는 `brand`다. 저장, 가져오기, 만들기처럼 앞으로 나아가는 버튼은 `primary`다. 두 색의 역할을 바꾸지 않는다.
+- **크림색 구역으로 나누기**: 화면 위쪽의 프로필과 한 줄 소개, 요약, 빈 상태는 `surface-wash`로 칠한다. 카드를 여러 겹 겹치지 않는다.
 - **번호는 하나로 이어지게**: 목록의 방문 번호와 지도 핀의 번호를 항상 맞춘다. 순서를 바꾸면 둘이 함께 바뀐다.
-- **주황 버튼은 다음 행동에만**: 가져오기, 저장, 다녀왔어요처럼 흐름을 앞으로 보내는 동작에 쓴다. 장식이나 상태 표시에 쓰지 않는다.
-- **경험을 숫자 옆에**: 도착 시각과 대기 시간, 한 줄 팁을 빵집 이름 가까이에 둔다.
-- **공개 여부는 글자로도 말하기**: 색이나 스위치 모양만으로 공개 상태를 전달하지 않는다.
+- **기다린 시간을 먼저**: 다녀온 사람의 한 줄은 기다린 시간을 카드 맨 위에 둔다. 바로 입장은 `no-wait` 초록이며 글자로도 적는다.
+- **모르는 값은 비우기**: 적지 않은 시각, 대기, 별점을 0이나 추정값으로 채우지 않는다.
 
 ## Colors
 
-- **배경과 표면**: 페이지 바탕과 카드는 흰색이다. 갈 코스 묶음, 입력칸, 선택하지 않은 버튼에는 `surface-soft`를 쓴다.
-- **글자**: 본문과 제목은 `text`, 보조 설명은 `muted`를 쓴다. "25분 기다림", "공개 중"처럼 눈에 띄어야 하는 짧은 글자는 `accent-text`를 쓴다.
-- **브랜드 갈색**: `brand`는 로고와 링크 hover에 쓴다. 버튼 바탕으로 쓰지 않는다.
-- **주황**: `primary`는 기본 버튼 바탕이다. 그 위의 글자는 반드시 `on-primary`(진한 갈색)를 쓴다. 흰 글자는 대비가 2.1:1이라 쓰지 않는다.
-- **경로 색**: `route`는 방문 번호, 지도 선, 켜진 공개 스위치, 키보드 초점 테두리에 쓴다.
-- **파스텔 색면**: `tile-butter`, `tile-sky`, `tile-peach`, `tile-sage` 네 가지를 화면 위쪽 큰 영역과 썸네일의 바탕으로 쓴다. 분위기를 위한 색이며 지역이나 상태를 뜻하지 않는다. 메뉴를 알 수 없는 빵집 자리에는 모두 `tile-peach` 바탕의 식빵을 쓴다.
-- **경계**: 헤더 아래는 `border`, 홈 검색 칸 사이는 `border-field-divider`, 빈 카드의 점선은 `border-soft`, 보조 버튼은 `border-strong`을 쓴다.
-
-확인한 대비는 다음과 같다. 일반 크기 글자는 4.5:1 이상을 기준으로 한다.
-
 | 글자 | 바탕 | 대비 |
 | --- | --- | --- |
-| `text` | `bg` | 15.9:1 |
-| `on-primary` | `primary` | 7.5:1 |
-| `text` | 파스텔 색면 네 가지 | 11.4:1 이상 |
-| `muted` | `bg` / `surface-soft` | 6.3:1 / 5.8:1 |
-| `accent-text` | `bg` / `surface-soft` | 6.6:1 / 6.1:1 |
-| `on-route` | `route` | 4.6:1 |
+| `text-primary` | `bg` / 빵 그림 바탕 | 15.9:1 / 12.5:1 이상 |
+| `text-secondary` | `bg` / `surface-wash` / `surface-pill` | 6.3:1 / 5.8:1 / 5.6:1 |
+| `text-tertiary` | `bg` / `surface-soft` | 5.6:1 / 5.2:1 |
+| `on-primary` | `primary` | 14.5:1 |
+| `on-brand` | `brand` | 6.6:1 |
+| `brand` | `bg` / `surface-wash` / `surface-pill` | 6.6:1 / 6.1:1 / 5.9:1 |
+| 흰색 | `no-wait` | 6.0:1 |
+| `error` | `bg` / `surface-wash` | 5.7:1 / 5.3:1 |
 
-### 코드 변수
-
-색은 `frontend/src/shared/styles/variables.css`의 변수로만 쓴다. frontmatter의 이름 앞에 `--color-`를 붙이면 대부분 같은 이름이고, 글자색만 `--color-text-primary`, `--color-text-secondary`다. `--color-primary`는 버튼 바탕에만 쓰고, 그 위의 글자는 `--color-on-primary`를 쓴다.
-
-### 권장 규칙
-
-- 기본 버튼의 hover 색은 `#f58a14`(`--color-primary-hover`)다.
-- 입력칸에는 `#8a776c`(`--color-border-field`) 1px 테두리를 둔다.
-- 오류, 성공, 경고 색은 아직 없다. 필요한 화면을 만들 때 뜻과 함께 정의한다.
-- 새로운 갈색이나 회색을 추가하기 전에 기존 변수가 같은 역할을 하는지 확인한다.
+- 색은 `variables.css`의 변수로만 쓴다. frontmatter의 이름 앞에 `--color-`를 붙이면 변수 이름이다(`bg`만 `--color-background`). 사진 위의 글자와 화살표, 네이버 지도에 넘기는 선 색만 예외다.
+- `star`는 별 모양에만 쓴다. 대비가 낮으므로 옆에 점수를 글자로 적는다.
+- 선은 역할로 고른다. 목록의 시작은 `border-section`, 줄 사이는 `border`, 카드 안쪽은 `border-soft`, 입력칸은 `border-field`, 고르는 버튼은 `border-option`이다.
+- 빵 그림 바탕색(`tile-*`)에 지역이나 상태 같은 뜻을 붙이지 않는다.
 
 ## Typography
 
-본문과 제목은 Gothic A1, 로고는 Fredoka를 쓴다. 굵기 차이로 계층을 만든다. 제목은 900, 카드 제목과 버튼은 800, 보조 정보는 600, 본문은 400이다. 제목의 자간은 -0.02em에서 -0.04em으로 좁힌다. 한국어 단어가 중간에 끊기지 않도록 `word-break: keep-all`을 쓴다.
+본문과 제목은 Pretendard, 로고만 Fredoka를 쓴다. 두 글꼴은 `frontend/index.html`에서 불러온다. 굵기는 제목 800, 소제목과 버튼 700, 이름표 600, 본문 400이다. 한국어 단어가 중간에 끊기지 않도록 `word-break: keep-all`을 쓴다.
 
-### 권장 규칙
+한 화면에 `h1`은 하나다. 제목은 직접 스타일을 쓰지 않고 `PageHeader`와 `SectionTitle`을 쓴다.
 
-- 한 화면에서 가장 중요한 제목은 하나의 `h1`로 표시한다.
-- 14px보다 작은 글자를 쓰지 않는다. 14px은 홈 검색 칸의 이름과 빵집의 지역처럼 짧은 글자에만 쓴다.
-- 구현할 때 제목 크기를 섹션 28px, 카드 21px로 통일한다. 시안에는 1~2px씩 다른 값이 섞여 있다.
-- 글꼴은 필요한 굵기만 불러온다.
+## Layout
 
-## Layout and elevation
+헤더에는 로고, 메뉴(코스, 빵집, 내 코스), 담은 빵집·지도·마이페이지 아이콘을 둔다. 코스와 빵집은 누르면 아래로 넓게 펼쳐지고 뒤 화면을 어둡게 한다. Esc나 바깥을 누르면 닫힌다. 지금 보는 메뉴는 갈색 글자와 아래 2px 선으로 표시한다.
 
-헤더와 본문은 최대 1200px 안에서 왼쪽 끝을 맞춘다. 기록 화면만 1120px이다. 화면의 시작에는 32px 모서리의 큰 색면(홈, 코스 상세)이나 제목을 둔다.
+- 900px 이하: 두 단으로 나눈 화면과 펼친 메뉴를 한 단으로 바꾼다. 지도 화면은 지도가 위로 올라간다.
+- 960px 이하: 코스 만들기, 기록, 프로필 수정의 오른쪽 칸이 아래로 내려간다.
+- 640px 이하: 헤더 메뉴를 둘째 줄로 내리고 양 끝을 맞춘다. 본문 여백은 20px이다.
 
-헤더 메뉴는 "코스 둘러보기", "빵집 찾기", "내 코스"다. 로그인 전에는 "내 코스"를 숨기고 오른쪽에 "로그인"을 둔다. 로그인 후에는 오른쪽 프로필 동그라미 안에 마이페이지와 로그아웃을 둔다.
-
-빵집 찾기, 코스 상세, 코스 만들기는 목록을 왼쪽, 지도를 오른쪽에 둔다. 폭이 좁으면 지도가 목록 아래로 내려가고, 빵집 찾기만 지도가 위에 온다. 코스 카드는 최소 330px 너비로 채우며 넓은 화면에서 세 열이 된다.
-
-그림자는 옮기거나 입력할 수 있는 카드(`card`), 홈 검색과 떠 있는 메뉴(`search`), 지도 핀(`pin`), 모달(`modal`), 빵집 이름표에만 쓴다. 코스 카드와 갈 코스 묶음에는 그림자가 없다.
-
-### 권장 규칙
-
-- 리뷰와 스탬프처럼 아직 동작하지 않는 기능은 메뉴에 넣지 않는다.
-- 720px 이하에서 헤더, 홈 검색, 기록 화면의 배치를 따로 확인한다. 현재 코드의 기준 폭은 420px부터 960px까지 여러 값이 섞여 있으므로 새 화면은 720px과 960px을 먼저 쓴다.
+그림자는 떠 있는 것(`float`), 한 줄 카드와 순위 카드(`card`), 헤더에만 쓴다. 코스 카드에는 그림자가 없다.
 
 ## Components
 
-### Buttons
+새 화면을 만들기 전에 `shared/components/`를 먼저 본다.
 
-기본 버튼은 주황 바탕에 진한 갈색 글자를 쓰는 알약 모양이다. 보조 버튼은 흰 바탕에 진한 1.5px 테두리다. 화면을 끝내는 동작(이 코스 가져오기, 저장하고 공개하기)은 60px 높이로 키운다. 한 묶음 안에 기본 버튼은 하나만 둔다. 문구는 "저장하고 공개하기", "나만 보게 저장하기"처럼 결과를 알 수 있게 쓴다.
+| 하는 일 | 컴포넌트 |
+| --- | --- |
+| 화면 제목, 소제목 | `PageHeader`, `SectionTitle`, `BackLink`, `MoreLink` |
+| 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton` |
+| 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬) |
+| 여러 개 고르기 | `ChoiceGrid`(빵 종류), `TraitPicker`(특징 태그), `TagInput`(직접 적는 태그) |
+| 입력 | `Field`, `TextField`, `TextArea`, `SearchField`, `ToggleSwitch` |
+| 보여주기 | `Cover`(사진 또는 식빵), `Avatar`, `Tag`, `HashTags`, `StepNumber`, `ViewLikeCount`, `ResultCount` |
+| 글 쓰고 보기 | `Composer`, `PostItem` (댓글과 리뷰) |
+| 상태 | `EmptyState`, `PageStatus` |
+| 지도, 창 | `MapView`, `Modal` |
 
-순서 바꾸기, 빼기, 담기는 44px 원형 아이콘 버튼이다. 빵집 이름을 넣은 `aria-label`을 반드시 붙인다.
+코스와 빵집 모양은 `features/`에 있다. 코스 묶음은 `CourseGrid`, 사진이 왼쪽인 줄은 `CourseRow`, 지도와 순서 카드는 `StopExplorer`, 한 줄은 `TipGrid`, 빵집은 `BakeryRow`와 `BakeryCard`, 사람은 `ProfileHero`와 `PersonRow`를 쓴다.
 
-### Course card
+### 버튼
 
-표지, 제목, 지역·이동 수단·시간, 방문 순서, 작성자와 다녀온 날, 조회 수와 좋아요 수 순서다.
+- `primary`: 화면의 주된 행동. 한 묶음에 하나만 둔다.
+- `secondary`: 흰 바탕에 갈색 테두리. 되돌릴 수 있거나 덜 중요한 행동.
+- `soft`: 카드 안에서 다른 화면으로 가는 작은 버튼.
+- `text`: 취소, 빼기처럼 눈에 띄지 않아도 되는 행동.
+- 화면을 끝내는 버튼만 `large`로 키운다. 누를 수 없을 때는 무엇이 필요한지 옆이나 아래에 적는다.
 
-- 표지는 사용자가 올린 대표 사진이다. 사진은 표지 영역을 꽉 채우고 넘치는 부분을 자른다.
-- 대표 사진이 없으면 모든 코스에 같은 기본 이미지 하나를 쓴다. 연한 베이지(`#f6ebdf`) 바탕 가운데에 104px 식빵 하나를 놓은 그림이다. 코스마다 다른 빵이나 색을 쓰지 않는다.
-- 조회 수는 눈, 좋아요 수는 하트 아이콘과 숫자로 카드 맨 아래에 적는다. 아이콘에는 "조회 128", "좋아요 24"처럼 읽을 이름을 붙인다. 나만 보는 코스에는 적지 않는다.
-- 작성자를 누르면 그 사람의 정보 모달을 띄운다. 카드 링크 안에 버튼을 넣지 않고 따로 둔다.
+### 빵 종류와 태그
 
-대표 사진은 다녀온 기록을 남길 때 올리고, 바꾸거나 뺄 수 있다. 좋아요는 코스 상세에서 누르며 로그인이 필요하다.
+빵은 여섯 가지로만 나눈다. 소금빵, 바게트 같은 세부 이름은 고르게 하지 않는다. 이름과 그림은 `shared/lib/bread.ts`에 있다.
 
-내 코스에서는 갈 코스와 다녀온 코스에 같은 카드를 쓴다. 갈 코스 카드를 누르면 지도와 빵집별 팁이 있는 갈 코스 상세로 이동하고, 카드 아래 동작은 "다녀왔어요"다. 다녀온 코스는 제목 옆에 "공개 중" 또는 "나만 보기"를 적는다.
+| 분류 | 프로필 그림 |
+| --- | --- |
+| 식빵·모닝빵 | 산 모양 식빵 |
+| 식사빵·하드계열 | 칼집 낸 하드빵 |
+| 페이스트리 | 크루아상 |
+| 간식·조리빵 | 소시지빵 |
+| 구움과자 | 초코칩 쿠키 |
+| 케이크·디저트 | 딸기 케이크 |
 
-### My page and profile
+특징 태그는 맛·풍미, 식감, 재료·식이, 상황·보관으로 묶고 다섯 개까지 고른다(`shared/lib/trait.ts`). 상황·보관은 취향이 아니라 빵의 정보라서 리뷰에만 있다. 프로필의 취향 태그는 직접 적을 수도 있다.
 
-마이페이지에는 내 프로필과 팔로워·팔로잉 목록을 둔다. 목록은 사람 수가 적힌 두 버튼으로 바꿔 보고, 각 줄에 프로필 그림, 닉네임, 한 줄 소개, 팔로우 버튼을 놓는다. 팔로우하지 않은 사람은 주황 "팔로우", 이미 팔로우한 사람은 흰 "팔로잉" 버튼이다. 팔로잉을 취소한 사람은 잘못 눌렀을 때 되돌릴 수 있게 목록을 다시 열 때까지 남겨둔다. 프로필 수정은 마이페이지의 버튼으로 들어간다.
+재료·식이는 먹어본 사람이 고른 정보라 틀릴 수 있다. 리뷰에서는 알레르기가 있으면 가게에 확인하라는 안내를 항상 함께 보여준다.
 
-프로필 그림은 빵 그림 여덟 가지 중에서 고르거나 사진을 올린다. 닉네임(2~10자), 한 줄 소개(100자), 좋아하는 빵(세 가지까지)을 고칠 수 있고, 다른 사람에게 보일 모습을 옆에서 바로 보여준다. 로그인 계정은 본인에게만 보이며 고칠 수 없다.
+### 코스
 
-### Stop list and map
+- 대표 사진이 없으면 모든 코스에 크림색 바탕의 같은 식빵을 쓴다.
+- 코스 상세에서 지도 핀이나 순서 카드를 누르면 아래에 그 빵집의 기록이 나온다. 다녀온 코스의 선은 실선, 갈 코스는 점선이다.
+- 여러 동네를 지나는 코스는 동네별 화면에서 지나는 동네마다 보여준다.
+- 갈 코스는 나만 볼 수 있다. 다녀온 날이 있고 빵집이 두 곳 이상이어야 공개할 수 있으며, 안 될 때는 이유를 적는다.
 
-빵집 썸네일의 왼쪽 위에 방문 번호를 겹쳐 놓고, 코스 상세에서는 빵집 사이를 점선으로 잇는다. 지도 핀은 소금빵이 든 동그라미로 통일한다. 순서가 있는 코스에서는 소금빵 대신 번호를 적는다. 다녀온 코스의 경로는 실선, 계획 코스의 경로는 점선이다. 지도는 네이버 지도이고 모든 화면이 `shared/components/MapView`를 쓴다.
+### 빵집
 
-순서는 끌어서 바꿀 수 있고, 같은 일을 하는 위아래 버튼을 항상 함께 둔다.
+- 목록 한 줄에는 이름, 동네, 별점, 리뷰 수, 찜, 담기를 둔다. 리뷰가 없으면 "별점 없음"이라고 적는다.
+- 별은 찜이고 마이페이지에 모인다. 가방은 담기이고 헤더의 담은 빵집에 모여 코스 만들기로 이어진다. 담기는 로그인하지 않아도 되며 이 탭에만 저장된다.
+- 지도를 옮기면 목록도 지금 보이는 지역으로 바뀐다. 가까운 핀은 개수가 적힌 동그라미로 묶는다.
+- 공공데이터에는 메뉴가 없으므로 지도 목록에 빵 종류 필터를 두지 않는다.
 
-### Bakery finder
+### 사람
 
-왼쪽 460px에는 검색, 동네 버튼, 빵집 목록을 두고 오른쪽은 지도로 꽉 채운다. 페이지는 스크롤하지 않고 목록만 스크롤한다. 960px보다 좁으면 지도가 위로 올라가고 페이지 전체가 스크롤된다.
+닉네임을 누르면 `/user/:userId`로 간다. 프로필 그림, 소개, 좋아하는 빵, 취향 태그, 팔로워 수, 공개한 코스, 남긴 한 줄을 보여준다. 이메일, 갈 코스, 나만 보는 코스는 보여주지 않는다.
 
-목록 한 줄에는 이름, 별점 평균과 리뷰 수, 주소, 다녀온 사람의 한 줄을 적는다. 리뷰가 없으면 0점으로 보이지 않게 "별점 없음"이라고 적는다. 별을 누르면 찜한 가게가 되고 마이페이지에 모인다. `+`로 담은 빵집은 목록 아래 막대에 모이고, 거기서 코스 만들기로 이어진다. 찜과 담기는 색과 함께 채운 별, 체크 모양으로도 상태를 보여준다.
+팔로우를 취소한 사람은 잘못 눌렀을 때 되돌릴 수 있게, 마이페이지를 다시 열 때까지 목록에 남긴다.
 
-목록의 빵집에 마우스를 올리거나 지도 핀을 누르면 그 빵집의 줄 배경과 핀 테두리가 함께 강조된다. 가까운 핀은 개수가 적힌 갈색 동그라미 하나로 묶고, 누르면 확대한다. 지도를 옮기면 목록도 지금 보이는 지역의 빵집으로 바뀌고 "지도 안에 12곳"처럼 적는다. 지도에서 누른 빵집은 목록 맨 앞에 보여준다.
+### 로그인
 
-공공데이터에는 메뉴가 없으므로 빵 종류로 거르는 기능은 두지 않는다.
+가입과 로그인은 "Google로 계속하기" 하나다. 로그인이 필요한 버튼을 누르면 보던 화면 위에 창을 띄우고 이유를 한 줄로 알려준다. 로그인이 필요한 주소를 바로 열면 같은 내용을 `/login`에서 보여준다.
 
-### Course editor
+### 빵 그림
 
-빵집은 "빵집 추가하기" 검색창에서 찾아 추가한다. 빵집 이름, 빵 이름, 동네로 검색하고, 이미 담은 빵집은 "추가됨"으로 표시해 두 번 담지 못하게 한다. 지도 아래에는 마지막 빵집에서 가까운 곳을 추천하고, 추천한 이유를 제목에 적는다.
+26×26칸 도트 SVG다. 진한 갈색(`#6b3a1e`) 외곽선, 왼쪽 위의 밝은 면, 오른쪽 아래의 어두운 면을 쓰고 같은 눈·입·볼터치를 넣는다. 파일은 `frontend/src/assets/breads/`에 있다.
 
-새로 만들 때는 빈 상태로 시작한다. 빵집이 미리 담겨 있는 것은 다른 사람의 코스를 가져왔을 때와 빵집 찾기에서 담아 왔을 때뿐이며, 가져온 코스는 원본을 표시한다. 이름과 빵집이 있어야 저장할 수 있고, 저장할 수 없을 때는 무엇이 필요한지 적는다.
-
-### User modal
-
-댓글, 코스 작성자, 빵집 한 줄의 닉네임을 누르면 그 사람의 프로필 그림, 닉네임, 한 줄 소개, 좋아하는 빵, 팔로워 수, 팔로잉 수, 공개한 코스를 모달로 보여준다. 팔로우 버튼도 여기에 두며, 로그인하지 않았으면 로그인 모달을 띄운다. 이메일, 갈 코스, 나만 보는 코스는 보여주지 않는다. 내 닉네임이면 팔로우 버튼 대신 마이페이지로 가는 버튼을 둔다. 누를 수 있는 닉네임에는 밑줄을 긋고, 코스 카드에서는 프로필 그림과 굵은 닉네임으로 보여준다.
-
-### Login modal
-
-로그인은 별도 페이지로 옮기지 않고 보던 화면 위에 모달로 띄운다. 가입과 로그인 버튼은 "Google로 계속하기" 하나다. 처음 온 사람에게만 닉네임(2~10자)을 받는다. 코스 만들기, 코스 가져오기, 글 남기기를 로그인 없이 누르면 같은 모달을 띄우고 로그인이 필요한 이유를 한 줄로 알려준다. 둘러보기는 로그인 없이 할 수 있다.
-
-모달은 닫기 버튼과 Esc로 닫는다. **권장 규칙:** 모달이 열리면 초점을 안으로 옮기고, 닫으면 눌렀던 버튼으로 돌려보낸다. Google 버튼은 구현할 때 Google의 공식 로고와 버튼 지침을 따른다.
-
-### Fields
-
-입력칸 위에 이름을 둔다. 다녀온 기록에서 도착한 시각, 기다린 시간, 한 줄 팁은 모두 선택 입력이다. 비워 둔 값은 0이나 추정값으로 채우지 않는다.
-
-### Publish switch
-
-공개 스위치 아래에는 현재 상태와 이유를 글자로 적는다. 다녀온 날이 없거나 빵집이 두 곳보다 적으면 켤 수 없고, 무엇이 필요한지 알려준다. 저장 버튼의 문구도 공개 여부에 따라 바뀐다.
-
-**권장 규칙:** 새 기록의 공개 스위치는 꺼진 상태로 시작한다. 시안에서는 모습을 보여주기 위해 켜 두었다.
-
-### Empty states
-
-결과가 없을 때는 이유와 다음 행동을 함께 보여준다. 예: "이 조건으로 다녀온 코스가 아직 없어요." + "전체 코스 보기".
-
-### Bread illustrations
-
-빵 그림은 소금빵, 크루아상, 식빵, 마들렌, 바게트, 베이글, 소보로, 과일 크림빵 여덟 가지다. 26×26칸 도트이고 SVG 파일 하나에 빵 하나를 담는다. 진한 갈색(`#6b3a1e`) 외곽선, 왼쪽 위의 밝은 면, 오른쪽 아래의 어두운 면을 쓰고, 모두 같은 눈·입·볼터치를 넣는다. 새 그림도 이 방식을 따른다.
-
-- 크기는 26의 배수(26, 52, 78, 104, 130, 156, 182, 208, 260, 312px)를 먼저 쓴다. 자리가 맞지 않을 때만 13의 배수(39, 65, 117, 195px)를 쓴다. 그 밖의 크기는 칸 굵기가 고르지 않게 보인다.
+- 크기는 13의 배수(39, 52, 65, 78, 91, 104, 130, 182, 208, 260px)만 쓴다. 그 밖의 크기는 칸 굵기가 고르지 않게 보인다.
 - 회전하거나 비율을 바꾸지 않는다.
-- 여러 개를 함께 놓을 때 빵끼리 얼굴을 가리지 않게 놓는다.
-- 도트는 빵 그림에만 쓴다. 글자, 버튼, 아이콘, 지도는 도트로 만들지 않는다.
-
-그림 파일은 `frontend/src/assets/breads/`에 있고, 이름과 색은 `frontend/src/shared/lib/bread.ts`에서 잇는다.
+- 도트는 빵 그림에만 쓴다. 아이콘은 24×24 선 그림(`assets/icons/`)이고 색은 글자색을 따른다.
 
 ## Voice
 
@@ -264,34 +229,19 @@ Crumbly는 다른 사람이 직접 다녀온 대전 빵지순례 코스를 골�
 | --- | --- |
 | 이 코스 가져오기 | 코스 복제 |
 | 다녀왔어요 | 방문 인증 |
-| 다녀온 코스 | 인증된 코스 |
-| 다음 사람에게 한 줄 | 리뷰 작성 |
+| 갈 코스로 저장하기 | 제출 |
 
 방문 날짜는 사용자가 직접 적은 값이므로 "인증"이라고 표현하지 않는다.
 
-## Interaction and accessibility
+## Accessibility
 
-시안의 초점 테두리는 `route` 색 3px 실선, 간격 2px이다. 버튼, 링크, 입력, 선택 상자, 스위치에 모두 보여야 한다. 누르는 영역은 최소 44px로 한다. 의미 없는 빵 그림은 `alt=""`로 두고, 지도에는 무엇을 보여주는지 설명을 붙인다.
-
-**권장 규칙:** 움직임은 상태 변화를 이해하는 데 필요한 만큼만 쓰고 `prefers-reduced-motion`을 따른다. 시안에는 움직임이 없다.
-
-## Do's and Don'ts
-
-### Do
-
-- 새 화면에서는 기존 CSS 변수와 `frontend/src/shared/components/`의 컴포넌트를 먼저 확인한다.
-- 목록과 지도에서 같은 빵집은 같은 번호로 보여준다.
-- 데스크톱과 720px 이하에서 내용의 넘침과 버튼 크기를 확인한다.
-- 샘플 데이터와 실제 데이터를 구분한다.
-
-### Don't
-
-- 주황 버튼 위에 흰 글자를 쓰지 않는다.
-- 파스텔 색에 지역, 상태, 등급 같은 뜻을 붙이지 않는다.
-- 화면마다 새 16진수 색이나 새 모서리 값을 만들지 않는다.
-- 색만으로 공개 여부, 대기, 품절을 설명하지 않는다.
-- 사용자가 적지 않은 시간이나 대기를 지어내어 보여주지 않는다.
+- 초점 테두리는 `brand` 3px, 간격 2px이다. 없애지 않는다.
+- 누르는 영역은 44px 이상이다. 640px 이하의 코스 순서 버튼만 폭이 38px이다.
+- 고른 상태는 `aria-pressed`로 알리고 스타일도 이 속성에 맞춰 준다. 색과 함께 채운 아이콘, 밑줄, 글자 중 하나를 같이 바꾼다.
+- 아이콘만 있는 버튼에는 대상 이름을 넣는다. 예: "골목식빵 담기".
+- 장식인 빵 그림과 사진은 `alt=""`로 둔다.
+- 움직임은 상태 변화에만 쓰고 `prefers-reduced-motion`을 따른다.
 
 ## 문서 유지 방법
 
-시안의 값을 코드에 적용하면 첫 문단의 적용 상태와 해당 설명을 함께 고친다. `권장 규칙`을 적용했다면 현재 구현 기준으로 표현을 바꾸고 관련 파일을 적는다. 공통 색상, 글꼴, 버튼, 레이아웃 기준을 바꾸면 frontmatter도 함께 갱신한다. 화면 하나에서만 실험한 값은 공통 규칙으로 기록하지 않는다.
+토큰이나 공통 컴포넌트를 바꾸면 이 문서와 `variables.css`를 같은 변경에서 고친다. 화면 하나에서만 쓰는 값은 공통 규칙으로 적지 않는다.
