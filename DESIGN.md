@@ -102,7 +102,7 @@ components:
 | P 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
 | Q 다른 사람 | `pages/user` | `/user/:userId` |
 
-갈 코스 상세(`pages/plan-detail`), 다녀온 기록(`pages/course-record`), 로그인(`features/auth`, `pages/auth`)은 새 시안이 없어서 같은 토큰과 컴포넌트로 맞췄다. 리뷰와 스탬프 화면(`pages/review`, `pages/review-create`, `pages/stamp-book`)은 메뉴에 없고 이 기준을 아직 적용하지 않았다.
+갈 코스 상세(`pages/plan-detail`), 다녀온 기록(`pages/course-record`), 로그인(`features/auth`, `pages/auth`)은 새 시안이 없어서 같은 토큰과 컴포넌트로 맞췄다. 오류 화면과 없는 주소 화면(`pages/error`)도 마찬가지다.
 
 ## 이름 붙인 규칙
 
@@ -154,11 +154,11 @@ components:
 | --- | --- |
 | 화면 제목, 소제목 | `PageHeader`, `SectionTitle`, `BackLink`, `MoreLink` |
 | 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton`, `CopyLinkButton` |
-| 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬) |
+| 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬), `Dropdown`(펼쳐서 고르기) |
 | 여러 개 고르기 | `ChoiceGrid`(빵 종류), `TraitPicker`(특징 태그), `TagInput`(직접 적는 태그) |
 | 입력 | `Field`, `TextField`, `TextArea`, `SearchField`, `ToggleSwitch` |
 | 보여주기 | `Cover`(사진 또는 식빵), `Avatar`, `Tag`, `HashTags`, `StepNumber`, `ViewLikeCount`, `ResultCount` |
-| 글 쓰고 보기 | `Composer`, `PostItem` (댓글과 리뷰) |
+| 글 쓰고 보기 | `Composer`, `PostItem`, `EditablePost`(내 글이면 고치고 지우기) (댓글과 리뷰) |
 | 상태 | `EmptyState`, `PageStatus` |
 | 지도, 창 | `MapView`, `Modal`, `ConfirmDialog` |
 
@@ -215,9 +215,11 @@ components:
 
 팔로우를 취소한 사람은 잘못 눌렀을 때 되돌릴 수 있게, 마이페이지를 다시 열 때까지 목록에 남긴다.
 
-### 댓글
+### 댓글과 리뷰
 
-내가 쓴 댓글에만 "고치기"와 "지우기"를 둔다. 고칠 때는 그 자리에서 `Composer`로 바꾸고, 고친 댓글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
+내가 쓴 글에만 "고치기"와 "지우기"를 둔다. 고칠 때는 그 자리에서 `Composer`로 바꾸고, 고친 글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
+
+리뷰는 한 사람이 빵집마다 하나만 쓴다. 이미 썼으면 쓰는 칸 대신 내 리뷰에서 고칠 수 있다고 알려준다.
 
 ### 로그인
 

@@ -22,7 +22,7 @@ Crumbly는 대전의 빵집을 탐색하고, 사용자가 직접 만든 빵지�
 | 위치 | 현재 역할 |
 | --- | --- |
 | `frontend/src/app/` | React Router, 앱 진입점, 레이아웃 |
-| `frontend/src/pages/` | 홈, 회원, 빵집, 코스, 리뷰, 스탬프 화면 |
+| `frontend/src/pages/` | 홈, 회원, 빵집, 코스, 오류 화면 |
 | `frontend/src/shared/` | 공용 UI, 스타일, Axios 설정 |
 | `backend/src/main/java/com/crumbly/backend/` | Spring Boot 앱 진입점 |
 | `backend/src/main/resources/db/migration/` | Flyway SQL 마이그레이션 |
@@ -30,8 +30,8 @@ Crumbly는 대전의 빵집을 탐색하고, 사용자가 직접 만든 빵지�
 
 - 프런트엔드는 React 19, TypeScript, Vite, React Router, CSS Modules를 사용한다. 버전과 스크립트는 `frontend/package.json`을 확인한다.
 - 백엔드는 Java 17, Spring Boot, Spring Data JPA, Spring Security, MySQL 8.0, Flyway를 사용한다. 의존성과 버전은 `backend/build.gradle`을 확인하고 Gradle Wrapper로 실행한다.
-- 백엔드 `auth/`에 Google 가입·로그인과 세션 확인을 구현했다. `bakery/`에 빵집 목록·상세 조회와 찜 API가 있다. 목록의 별점과 리뷰 수는 `review` 테이블에서 계산하지만 리뷰를 쓰는 API는 아직 없다. `course/`에 코스 만들기·조회·수정·삭제, 다녀온 기록, 공개, 좋아요, 예상 소요시간, 동네·이동수단별 목록과 인기 순위 API가 있고 `route/`가 TMAP에서 받은 길을 돌려준다. `course/`의 `CommentController`에 댓글, `user/`에 프로필 조회·수정 API가 있다. 리뷰 작성, 팔로우, 사진 업로드 API는 아직 없어서 화면이 이 탭의 메모리에만 저장한다.
-- Flyway V1~V6가 사용자, 빵집, 코스, 리뷰, 방문·스탬프, 소셜 계정 스키마를 정의하고 V7이 개발용 빵집 데이터를 넣는다. V8은 공공데이터 관리번호와 폐업 시각을 추가하며, `BakerySyncJob`이 대전의 영업 중인 빵집을 매일 맞춘다. V9는 코스의 대표 이동수단과 다녀온 기록을 추가하고, V10은 바뀐 우회계수로 저장된 코스의 예상 시간을 다시 계산한다. V11은 프로필 그림, 취향 태그, 코스 댓글을 추가한다. 테이블 정의와 실제 기능 동작 여부를 구분한다.
+- 백엔드 `auth/`에 Google 가입·로그인과 세션 확인을 구현했다. `bakery/`에 빵집 목록·상세 조회와 찜 API가 있다. `review/`에 리뷰 쓰기·조회·수정·삭제 API가 있고, 빵집 목록의 별점과 리뷰 수는 `review` 테이블에서 계산한다. `course/`에 코스 만들기·조회·수정·삭제, 다녀온 기록, 공개, 좋아요, 예상 소요시간, 동네·이동수단별 목록과 인기 순위 API가 있고 `route/`가 TMAP에서 받은 길을 돌려준다. `course/`의 `CommentController`에 댓글, `user/`에 프로필 조회·수정과 팔로우 API가 있다. 사진 업로드 API는 아직 없어서 화면이 이 탭의 메모리에만 저장한다.
+- Flyway V1~V6가 사용자, 빵집, 코스, 리뷰, 방문·스탬프, 소셜 계정 스키마를 정의하고 V7이 개발용 빵집 데이터를 넣는다. 이 빵집은 V13에서 다시 뺀다. V8은 공공데이터 관리번호와 폐업 시각을 추가하며, `BakerySyncJob`이 대전의 영업 중인 빵집을 매일 맞춘다. V9는 코스의 대표 이동수단과 다녀온 기록을 추가하고, V10은 바뀐 우회계수로 저장된 코스의 예상 시간을 다시 계산한다. V11은 프로필 그림, 취향 태그, 코스 댓글을, V12는 리뷰의 빵 종류와 팔로우를 추가하고, V14는 빵 종류의 값을 분류 이름으로 바꾼다. V15는 리뷰 하나에 빵 종류를 여러 개 담게 한다. 테이블 정의와 실제 기능 동작 여부를 구분한다.
 
 ## 3. 에이전트 작업 원칙
 
