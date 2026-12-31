@@ -78,7 +78,7 @@ public class PostService {
     }
 
     public void setLiked(long userId, long postId, boolean liked) {
-        var post = posts.findById(postId).orElseThrow(PostService::notFound);
+        var post = findVisible(postId, userId);
         if (liked) {
             if (posts.countLike(postId, userId) == 0) {
                 posts.addLike(postId, userId);
@@ -90,8 +90,8 @@ public class PostService {
 
     @Transactional(readOnly = true)
     public List<PostCommentResponse> getComments(long postId, Long viewerId, CommentSort sort) {
-        requireExists(postId);
-        var found = comments.findByPostIdOrderById(postId);
+        findVisible(postId, viewerId);
+        var found = comments.findByPostIdOrderById(postId).stream().filter(comment -> comment.isVisibleTo(viewerId)).toList();
         var authors = users.findAuthors(found.stream().map(PostComment::getUserId).collect(Collectors.toSet()));
         var stats = likes.stats(CommentLikes.Kind.POST, found.stream().map(PostComment::getId).toList(), viewerId);
         Comparator<PostCommentResponse> order = sort == CommentSort.LIKES
@@ -103,7 +103,7 @@ public class PostService {
     }
 
     public PostCommentResponse addComment(long userId, long postId, String text) {
-        var post = posts.findById(postId).orElseThrow(PostService::notFound);
+        var post = findVisible(postId, userId);
         var comment = comments.save(new PostComment(postId, userId, text.strip(), now()));
         notifications.record(new NotificationEvent(post.getUserId(), userId, NotificationType.POST_COMMENT,
             comment.getId(), postId));
@@ -121,8 +121,9 @@ public class PostService {
     }
 
     public PostCommentResponse setCommentLiked(long userId, long postId, long commentId, boolean liked) {
-        requireExists(postId);
-        var comment = comments.findByIdAndPostId(commentId, postId).orElseThrow(PostService::notFound);
+        findVisible(postId, userId);
+        var comment = comments.findByIdAndPostId(commentId, postId).filter(found -> found.isVisibleTo(userId))
+            .orElseThrow(PostService::notFound);
         boolean created = likes.setLiked(CommentLikes.Kind.POST, commentId, userId, liked);
         if (created) notifications.record(new NotificationEvent(comment.getUserId(), userId,
             NotificationType.POST_COMMENT_LIKE, commentId, postId));
@@ -138,7 +139,7 @@ public class PostService {
     private static PostCommentResponse toComment(PostComment comment, com.crumbly.backend.user.AuthorResponse author,
                                                   CommentLikes.Stats stats) {
         return new PostCommentResponse(comment.getId(), author, toKoreaTime(comment.getCreatedAt()),
-            comment.getEditedAt() != null, comment.getText(), stats.count(), stats.liked());
+            comment.getEditedAt() != null, comment.isHidden(), comment.getText(), stats.count(), stats.liked());
     }
 
     static ResponseStatusException notFound() {
@@ -153,8 +154,8 @@ public class PostService {
         return LocalDateTime.now(KOREA);
     }
 
-    private void requireExists(long postId) {
-        if (!posts.existsById(postId)) throw notFound();
+    private Post findVisible(long postId, Long viewerId) {
+        return posts.findById(postId).filter(post -> post.isVisibleTo(viewerId)).orElseThrow(PostService::notFound);
     }
 
     /** 남의 글은 없는 글과 똑같이 404로 응답한다. */
@@ -170,7 +171,7 @@ public class PostService {
 
     private void requireAttachable(long userId, Long courseId) {
         if (courseId != null && courses.findById(courseId)
-                .filter(Course::isPublic).filter(course -> course.isOwnedBy(userId)).isEmpty()) {
+                .filter(Course::isOpen).filter(course -> course.isOwnedBy(userId)).isEmpty()) {
             throw badRequest("내가 공개한 코스만 붙일 수 있습니다.");
         }
     }

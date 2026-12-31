@@ -16,6 +16,8 @@ public record ReviewResponse(
     /** 기다린 시간(분). 적지 않았으면 null */
     Integer waitMinutes,
     LocalDate writtenOn,
-    boolean edited
+    boolean edited,
+    /** 관리자가 숨겼는지. 숨긴 리뷰는 쓴 사람에게만 주고, 별점과 대기시간 평균에서도 뺀다. */
+    boolean hidden
 ) {
 }

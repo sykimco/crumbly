@@ -40,7 +40,7 @@ public class PostReader {
     }
 
     public List<PostResponse> getRecent(Long viewerId) {
-        return toResponses(posts.findByOrderByIdDesc(Limit.of(PAGE_SIZE)), viewerId, false);
+        return toResponses(posts.findByHiddenAtIsNullOrderByIdDesc(Limit.of(PAGE_SIZE)), viewerId, false);
     }
 
     public List<PostResponse> getFollowing(long viewerId) {
@@ -51,11 +51,12 @@ public class PostReader {
         if (users.findAuthors(List.of(userId)).isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다.");
         }
-        return toResponses(posts.findByUserIdOrderByIdDesc(userId), viewerId, false);
+        return toResponses(posts.findByUserIdOrderByIdDesc(userId).stream().filter(post -> post.isVisibleTo(viewerId)).toList(),
+            viewerId, false);
     }
 
     public PostResponse getPost(long postId, Long viewerId) {
-        return posts.findById(postId)
+        return posts.findById(postId).filter(post -> post.isVisibleTo(viewerId))
             .map(post -> toResponses(List.of(post), viewerId, true).get(0))
             .orElseThrow(PostService::notFound);
     }
@@ -73,19 +74,19 @@ public class PostReader {
 
         return found.stream().map(post -> new PostResponse(
             post.getId(), authors.get(post.getUserId()), PostService.toKoreaTime(post.getCreatedAt()),
-            post.getEditedAt() != null, post.getTitle(), withContent ? post.getText() : RichContent.preview(post.getText()),
+            post.getEditedAt() != null, post.isHidden(), post.getTitle(), withContent ? post.getText() : RichContent.preview(post.getText()),
             withContent ? post.getContent() : null, post.getCoverImageId(),
             List.copyOf(post.getLinks()), attached.get(post.getCourseId()),
             liked.contains(post.getId()),
             likes.getOrDefault(post.getId(), 0L), comments.getOrDefault(post.getId(), 0L))).toList();
     }
 
-    /** 글을 쓴 뒤 비공개로 바꾼 코스는 보여주지 않는다. */
+    /** 글을 쓴 뒤 비공개로 바꾸거나 관리자가 숨긴 코스는 보여주지 않는다. */
     private Map<Long, AttachedCourse> findCourses(List<Post> found) {
         var courseIds = found.stream().map(Post::getCourseId).filter(Objects::nonNull).collect(Collectors.toSet());
         var result = new HashMap<Long, AttachedCourse>();
         if (courseIds.isEmpty()) return result;
-        courses.findAllWithStops(courseIds).stream().filter(Course::isPublic)
+        courses.findAllWithStops(courseIds).stream().filter(Course::isOpen)
             .forEach(course -> result.put(course.getId(), toAttached(course)));
         return result;
     }

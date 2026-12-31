@@ -81,6 +81,10 @@ public class Course {
     @Column(name = "cover_image_id")
     private Long coverImageId;
 
+    /** 관리자가 숨긴 시각. 숨기고 되돌리는 일은 moderation 패키지가 DB에서 바로 한다. */
+    @Column(name = "hidden_at", insertable = false, updatable = false)
+    private LocalDateTime hiddenAt;
+
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("visitOrder")
     private List<CourseStop> stops = new ArrayList<>();
@@ -147,6 +151,15 @@ public class Course {
     /** 빵집이 두 곳 이상 있어야 공개할 수 있다. */
     public boolean canBePublic() {
         return stops.size() >= MIN_PUBLIC_STOPS;
+    }
+
+    /** 다른 사람도 볼 수 있는지. 공개했어도 관리자가 숨겼으면 만든 사람만 본다. */
+    public boolean isOpen() {
+        return isPublic && !isHidden();
+    }
+
+    public boolean isHidden() {
+        return hiddenAt != null;
     }
 
     public boolean isOwnedBy(Long userId) {

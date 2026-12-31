@@ -14,14 +14,14 @@ import java.util.Optional;
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
     /**
-     * 공개한 코스를 최근 작성 순서로 찾는다. 조건이 null이면 거르지 않는다.
+     * 다른 사람에게 보이는 코스를 최근 작성 순서로 찾는다. 조건이 null이면 거르지 않는다.
      * 시·도를 stop.bakery.region으로 바로 거르면 다른 곳의 빵집이 코스에서 빠지므로, 그곳을 지나는지만 따로 묻는다.
      */
     @Query("""
         select course from Course course
         join fetch course.stops stop
         join fetch stop.bakery
-        where course.isPublic
+        where course.isPublic and course.hiddenAt is null
             and (:transport is null or course.transport = :transport)
             and (:region is null or exists (
                 select 1 from CourseStop passed where passed.course = course and passed.bakery.region = :region))
@@ -58,14 +58,14 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     /** 공개한 코스이거나 내가 만든 코스. 로그인하지 않았으면 viewerId가 null이다. */
     default Optional<Course> findVisible(long courseId, Long viewerId) {
-        return findById(courseId).filter(course -> course.isPublic() || course.isOwnedBy(viewerId));
+        return findById(courseId).filter(course -> course.isOpen() || course.isOwnedBy(viewerId));
     }
 
     /** 만든 사람이 자기 코스를 볼 때는 세지 않는다. */
     @Modifying
     @Query("""
         update Course course set course.viewCount = course.viewCount + 1
-        where course.id = :courseId and course.isPublic and (:viewerId is null or course.userId <> :viewerId)
+        where course.id = :courseId and course.isPublic and course.hiddenAt is null and (:viewerId is null or course.userId <> :viewerId)
         """)
     void addView(long courseId, Long viewerId);
 

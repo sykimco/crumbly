@@ -51,7 +51,7 @@ public class CourseReader {
     /** 비공개 코스는 있다는 사실도 알려주지 않도록 403이 아니라 404로 응답한다. */
     public CourseResponse getCourse(long courseId, Long viewerId) {
         return courses.findWithStops(courseId)
-            .filter(course -> course.isPublic() || course.isOwnedBy(viewerId))
+            .filter(course -> course.isOpen() || course.isOwnedBy(viewerId))
             .map(course -> toResponses(List.of(course), viewerId, true).get(0))
             .orElseThrow(CourseReader::notFound);
     }
@@ -74,7 +74,7 @@ public class CourseReader {
 
         Map<Long, Course> sources = courses.findAllById(
                 found.stream().map(Course::getSourceCourseId).filter(Objects::nonNull).distinct().toList())
-            .stream().filter(Course::isPublic).collect(Collectors.toMap(Course::getId, Function.identity()));
+            .stream().filter(Course::isOpen).collect(Collectors.toMap(Course::getId, Function.identity()));
         Map<Long, AuthorResponse> authors = findAuthors(
             Stream.concat(found.stream(), sources.values().stream()).map(Course::getUserId));
         List<Long> courseIds = found.stream().map(Course::getId).toList();
@@ -91,7 +91,7 @@ public class CourseReader {
                 course.getTags().stream().map(CourseTag::getName).toList(),
                 authors.get(course.getUserId()),
                 course.getStops().stream().map(CourseReader::toStop).toList(),
-                course.getCoverImageId(), course.getCreatedAt(), course.isPublic(),
+                course.getCoverImageId(), course.getCreatedAt(), course.isPublic(), course.isHidden(),
                 course.getViewCount(), likes.getOrDefault(course.getId(), 0L), liked.contains(course.getId()),
                 takers.getOrDefault(course.getId(), 0L),
                 source == null ? null

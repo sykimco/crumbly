@@ -30,8 +30,8 @@ public class ReviewController {
     }
 
     @GetMapping
-    public List<ReviewResponse> getReviews(@PathVariable long bakeryId) {
-        return reviews.getReviews(bakeryId);
+    public List<ReviewResponse> getReviews(@AuthenticationPrincipal OidcUser user, @PathVariable long bakeryId) {
+        return reviews.getReviews(bakeryId, user == null ? null : accounts.getCurrent(user).id());
     }
 
     @PostMapping
@@ -39,7 +39,7 @@ public class ReviewController {
     public ReviewResponse add(
             @AuthenticationPrincipal OidcUser user, @PathVariable long bakeryId, @Valid @RequestBody ReviewRequest request
     ) {
-        return reviews.add(accounts.getCurrent(user).id(), bakeryId, request);
+        return reviews.add(accounts.getWriter(user).id(), bakeryId, request);
     }
 
     @PutMapping("/{reviewId}")
@@ -47,7 +47,7 @@ public class ReviewController {
             @AuthenticationPrincipal OidcUser user, @PathVariable long bakeryId, @PathVariable long reviewId,
             @Valid @RequestBody ReviewRequest request
     ) {
-        return reviews.edit(accounts.getCurrent(user).id(), bakeryId, reviewId, request);
+        return reviews.edit(accounts.getWriter(user).id(), bakeryId, reviewId, request);
     }
 
     @DeleteMapping("/{reviewId}")

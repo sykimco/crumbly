@@ -40,10 +40,12 @@ public class ReviewService {
         this.users = users;
     }
 
+    /** 로그인하지 않았으면 viewerId가 null이다. */
     @Transactional(readOnly = true)
-    public List<ReviewResponse> getReviews(long bakeryId) {
+    public List<ReviewResponse> getReviews(long bakeryId, Long viewerId) {
         requireBakery(bakeryId);
-        List<Review> found = reviews.findByBakeryIdOrderByIdDesc(bakeryId);
+        List<Review> found = reviews.findByBakeryIdOrderByIdDesc(bakeryId).stream()
+            .filter(review -> review.isVisibleTo(viewerId)).toList();
         var authors = users.findAuthors(found.stream().map(Review::getUserId).collect(Collectors.toSet()));
         return found.stream().map(review -> toResponse(review, authors)).toList();
     }
@@ -106,7 +108,7 @@ public class ReviewService {
         return new ReviewResponse(review.getId(), authors.get(review.getUserId()), review.getRating(), inOrder(review.getKinds()),
             review.getTraits().stream().map(ReviewTag::getName).toList(),
             review.getShopPoints().stream().sorted().toList(), review.getText(), review.getWaitMinutes(),
-            review.getCreatedAt().toLocalDate(), review.getEditedAt() != null);
+            review.getCreatedAt().toLocalDate(), review.getEditedAt() != null, review.isHidden());
     }
 
     /** 고른 순서와 상관없이 화면의 분류 순서로 늘어놓는다. */

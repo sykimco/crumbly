@@ -11,7 +11,7 @@ import java.util.List;
 /** 목록은 모두 최근에 쓴 글부터 준다. */
 public interface PostRepository extends JpaRepository<Post, Long> {
 
-    List<Post> findByOrderByIdDesc(Limit limit);
+    List<Post> findByHiddenAtIsNullOrderByIdDesc(Limit limit);
 
     List<Post> findByUserIdOrderByIdDesc(long userId);
 
@@ -19,7 +19,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query(value = """
         select user_post.* from user_post
         join user_follow follow on follow.following_id = user_post.user_id
-        where follow.follower_id = :userId
+        where follow.follower_id = :userId and user_post.hidden_at is null
         order by user_post.id desc limit :size
         """, nativeQuery = true)
     List<Post> findByFollowings(long userId, int size);
@@ -49,7 +49,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     @Query("""
         select comment.postId as id, count(comment.id) as total from PostComment comment
-        where comment.postId in :postIds group by comment.postId
+        where comment.postId in :postIds and comment.hiddenAt is null group by comment.postId
         """)
     List<PostCount> countComments(Collection<Long> postIds);
 

@@ -48,7 +48,8 @@ public class CommentService {
     @Transactional(readOnly = true)
     public List<CommentResponse> getComments(long courseId, Long viewerId, CommentSort sort) {
         requireVisible(courseId, viewerId);
-        List<CourseComment> found = comments.findByCourseIdOrderById(courseId);
+        List<CourseComment> found = comments.findByCourseIdOrderById(courseId).stream()
+            .filter(comment -> comment.isVisibleTo(viewerId)).toList();
         var authors = users.findAuthors(found.stream().map(CourseComment::getUserId).collect(Collectors.toSet()));
         var stats = likes.stats(CommentLikes.Kind.COURSE, found.stream().map(CourseComment::getId).toList(), viewerId);
         var order = sort == CommentSort.LIKES
@@ -80,7 +81,7 @@ public class CommentService {
 
     public CommentResponse setLiked(long userId, long courseId, long commentId, boolean liked) {
         requireVisible(courseId, userId);
-        var comment = comments.findByIdAndCourseId(commentId, courseId)
+        var comment = comments.findByIdAndCourseId(commentId, courseId).filter(found -> found.isVisibleTo(userId))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "댓글을 찾을 수 없습니다."));
         boolean created = likes.setLiked(CommentLikes.Kind.COURSE, commentId, userId, liked);
         if (created) notifications.record(new NotificationEvent(comment.getUserId(), userId,
@@ -109,7 +110,8 @@ public class CommentService {
 
     private static CommentResponse toResponse(CourseComment comment, Map<Long, AuthorResponse> authors, CommentLikes.Stats stats) {
         return new CommentResponse(comment.getId(), authors.get(comment.getUserId()),
-            comment.getCreatedAt().toLocalDate(), comment.getEditedAt() != null, comment.getText(), stats.count(), stats.liked());
+            comment.getCreatedAt().toLocalDate(), comment.getEditedAt() != null, comment.isHidden(),
+            comment.getText(), stats.count(), stats.liked());
     }
 
     private static LocalDateTime now() {

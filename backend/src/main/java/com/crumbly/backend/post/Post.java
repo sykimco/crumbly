@@ -61,6 +61,10 @@ public class Post {
     @Column(name = "edited_at")
     private LocalDateTime editedAt;
 
+    /** 관리자가 숨긴 시각. 숨기고 되돌리는 일은 moderation 패키지가 DB에서 바로 한다. */
+    @Column(name = "hidden_at", insertable = false, updatable = false)
+    private LocalDateTime hiddenAt;
+
     protected Post() {
     }
 
@@ -81,6 +85,15 @@ public class Post {
 
     public void markEdited(LocalDateTime editedAt) {
         this.editedAt = editedAt;
+    }
+
+    public boolean isHidden() {
+        return hiddenAt != null;
+    }
+
+    /** 숨긴 글은 쓴 사람만 볼 수 있다. 로그인하지 않았으면 viewerId가 null이다. */
+    public boolean isVisibleTo(Long viewerId) {
+        return !isHidden() || userId.equals(viewerId);
     }
 
     public boolean isWrittenBy(long userId) {
