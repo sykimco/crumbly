@@ -9,17 +9,18 @@ export interface DraftStop extends CourseBakery {
 export interface CourseDraft extends CourseContent {
   stops: DraftStop[]
   source: Course['source']
+  isPublic: boolean
 }
 
 export const EMPTY_DRAFT: CourseDraft = {
-  title: '', transport: 'WALK', introduction: '', tags: [], stops: [], source: null,
+  title: '', transport: 'WALK', introduction: '', content: null, coverImageId: null, tags: [], stops: [], source: null, isPublic: true,
 }
 
 /** 만들고 있는 코스의 상태와 바꾸는 방법. 화면 모양은 모른다. */
 export function useCourseDraft(initial: CourseDraft) {
   const [draft, setDraft] = useState(initial)
 
-  function change(next: Partial<CourseContent>) {
+  function change(next: Partial<CourseDraft>) {
     setDraft((current) => ({ ...current, ...next }))
   }
 
@@ -29,6 +30,7 @@ export function useCourseDraft(initial: CourseDraft) {
 
   return {
     draft,
+    changed: draft !== initial,
     missing: findMissing(draft),
     change,
     has: (bakeryId: number) => draft.stops.some((stop) => stop.bakeryId === bakeryId),
@@ -53,7 +55,7 @@ export function useCourseDraft(initial: CourseDraft) {
 
 /** 저장하려면 더 필요한 것. 다 채웠으면 null */
 function findMissing({ title, stops }: CourseDraft) {
-  if (stops.length === 0) return '빵집을 추가하면 저장할 수 있어요.'
-  if (!title.trim()) return '코스 이름을 적으면 저장할 수 있어요.'
+  if (stops.length === 0) return '빵집을 추가하면 등록할 수 있어요.'
+  if (!title.trim()) return '코스 이름을 적으면 등록할 수 있어요.'
   return null
 }

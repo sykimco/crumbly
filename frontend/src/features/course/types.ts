@@ -5,6 +5,7 @@ export type Transport = 'WALK' | 'TRANSIT' | 'CAR'
 export interface CourseBakery {
   bakeryId: number
   name: string
+  region: string
   district: string
   latitude: number
   longitude: number
@@ -25,7 +26,12 @@ export interface CourseContent {
   title: string
   /** 대표 이동수단. 구간마다 따로 고르지 않으면 이 값을 쓴다. */
   transport: Transport
+  /** 서식을 뺀 글. 목록에는 앞부분만 온다. */
   introduction: string
+  /** 편집기가 만든 서식 있는 글(JSON). 목록이거나, 서식 없이 쓴 옛 코스면 null */
+  content: string | null
+  /** 대표 사진. coverUrl로 주소를 만든다. */
+  coverImageId: number | null
   tags: string[]
 }
 
@@ -35,8 +41,8 @@ export interface Course extends CourseContent {
   stops: CourseStop[]
   /** 이동시간과 머무는 시간을 더한 예상 총 소요시간(분). 서버가 계산한다. */
   estimatedMinutes: number
-  coverImageUrl: string | null
-  /** 값이 있으면 다녀온 코스, 없으면 갈 코스 */
+  createdAt: string
+  /** 예전에 저장한 방문 기록의 날짜 */
   visitedOn: string | null
   isPublic: boolean
   isTipPublic: boolean
@@ -51,17 +57,10 @@ export interface Course extends CourseContent {
 
 /** 공개 코스를 거르는 조건. 넣지 않은 것은 거르지 않는다. */
 export interface CourseFilter {
-  /** 코스가 지나는 동네. 예: '중구' */
-  district?: string
+  /** 코스가 지나는 시·도. 예: '대전' */
+  region?: string
   /** 대표 이동수단 */
   transport?: Transport
-}
-
-/** 공개 코스 수. 코스가 없는 동네와 이동수단은 들어 있지 않다. */
-export interface CourseCounts {
-  total: number
-  districts: Partial<Record<string, number>>
-  transports: Partial<Record<Transport, number>>
 }
 
 export interface CourseComment {
@@ -71,6 +70,8 @@ export interface CourseComment {
   /** 쓴 뒤에 고쳤는지 */
   edited: boolean
   text: string
+  likeCount: number
+  liked: boolean
 }
 
 /** 다녀온 사람이 빵집에 남긴 한 줄 */
@@ -80,6 +81,7 @@ export interface BakeryTip {
   courseTitle: string | null
   bakeryId: number
   bakeryName: string
+  region: string
   district: string
   author: Author
   visitedOn: string
@@ -97,6 +99,7 @@ export interface PlanStop {
 export interface PlanInput extends CourseContent {
   stops: PlanStop[]
   sourceCourseId: number | null
+  isPublic: boolean
 }
 
 export interface Estimate {
@@ -108,7 +111,6 @@ export interface Estimate {
 export interface VisitInput {
   visitedOn: string
   stops: CourseStop[]
-  coverImageUrl: string | null
   isPublic: boolean
   isTipPublic: boolean
 }

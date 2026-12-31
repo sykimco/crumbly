@@ -23,20 +23,6 @@
   line-height: 30px;
 }
 
-.photo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-top: 16px;
-}
-
-.photoNote {
-  margin-top: 8px;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-}
-
 .publish {
   display: grid;
   gap: 16px;

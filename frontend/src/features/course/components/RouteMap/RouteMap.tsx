@@ -10,13 +10,15 @@ interface RouteMapProps {
   stops: (CourseBakery & { transportToNext: Transport | null })[]
   selectedId?: number
   onSelect?: (bakeryId: number) => void
+  /** 카드 맨 위에 붙일 때. 높이를 줄이고 모서리는 카드에 맡긴다. */
+  compact?: boolean
 }
 
 /** 빵집을 실제 길로 이은 지도 */
-function RouteMap({ label, stops, selectedId, onSelect }: RouteMapProps) {
+function RouteMap({ label, stops, selectedId, onSelect, compact = false }: RouteMapProps) {
   const { route, hasStraightLeg } = useRoute(stops)
   return (
-    <div>
+    <div className={compact ? styles.compact : undefined}>
       <div className={styles.map}>
         <MapView label={label} points={toMapPoints(stops)} route={route} selectedId={selectedId} onSelect={onSelect} />
       </div>

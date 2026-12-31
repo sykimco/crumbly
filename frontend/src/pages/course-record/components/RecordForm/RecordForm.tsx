@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { saveVisit } from '../../../../features/course/api'
+import CourseActionsMenu from '../../../../features/course/components/CourseActionsMenu/CourseActionsMenu'
 import type { Course } from '../../../../features/course/types'
 import PageHeader from '../../../../shared/components/PageHeader/PageHeader'
 import TextField from '../../../../shared/components/TextField/TextField'
@@ -14,7 +15,7 @@ function RecordForm({ course }: { course: Course }) {
   const navigate = useNavigate()
   const {
     record, publicBlocker, canSave,
-    setVisitedOn, setCoverImageUrl,
+    setVisitedOn,
     setPublic, setTipPublic,
     updateStop, skipStop,
   } = useVisitRecord(course)
@@ -26,7 +27,7 @@ function RecordForm({ course }: { course: Course }) {
     setFailed(false)
     try {
       await saveVisit(course.courseId, record)
-      navigate('/course/my?tab=visited')
+      navigate('/mypage?courses=visited')
     } catch {
       setFailed(true)
       setSaving(false)
@@ -35,7 +36,7 @@ function RecordForm({ course }: { course: Course }) {
 
   return (
     <div className="container">
-      <PageHeader eyebrow="내 코스" title="빵지순례, 어땠어요?" description="기억나는 것만 적어도 충분해요." />
+      <PageHeader eyebrow="내 코스" title="빵지순례, 어땠어요?" description="기억나는 것만 적어도 충분해요." action={course.visitedOn && <CourseActionsMenu course={course} />} />
       <div className={styles.columns}>
         <section className={styles.main} aria-label="다녀온 기록">
           <div className={styles.date}>
@@ -64,7 +65,6 @@ function RecordForm({ course }: { course: Course }) {
           publicBlocker={publicBlocker}
           canSave={canSave && !saving}
           failed={failed}
-          onCoverChange={setCoverImageUrl}
           onTipPublicChange={setTipPublic}
           onPublicChange={setPublic}
           onSave={handleSave}

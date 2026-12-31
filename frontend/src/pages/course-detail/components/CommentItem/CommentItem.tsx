@@ -1,7 +1,9 @@
 import type { CourseComment } from '../../../../features/course/types'
+import CommentLikeButton from '../../../../shared/components/CommentLikeButton/CommentLikeButton'
 import Composer from '../../../../shared/components/Composer/Composer'
 import EditablePost from '../../../../shared/components/EditablePost/EditablePost'
 import Tag from '../../../../shared/components/Tag/Tag'
+import { formatMonthDay } from '../../../../shared/lib/date'
 
 interface CommentItemProps {
   comment: CourseComment
@@ -9,24 +11,28 @@ interface CommentItemProps {
   byCourseAuthor: boolean
   onEdit: (text: string) => Promise<void>
   onDelete: () => Promise<void>
+  onLike: () => void
 }
 
-function CommentItem({ comment, mine, byCourseAuthor, onEdit, onDelete }: CommentItemProps) {
-  const { author, writtenOn, edited, text } = comment
+function CommentItem({ comment, mine, byCourseAuthor, onEdit, onDelete, onLike }: CommentItemProps) {
+  const { author, writtenOn, edited, text, likeCount, liked } = comment
   return (
     <EditablePost
+      id={`comment-${comment.commentId}`}
       author={author}
-      writtenOn={writtenOn}
+      when={formatMonthDay(writtenOn)}
       edited={edited}
       text={text}
       badge={byCourseAuthor && <Tag>작성자</Tag>}
       mine={mine}
-      deleteTitle="댓글을 지울까요?"
-      deleteMessage="지운 댓글은 되돌릴 수 없어요."
+      deleteTitle="댓글을 삭제할까요?"
+      deleteMessage="삭제한 댓글은 되돌릴 수 없어요."
       onDelete={onDelete}
+      actions={<CommentLikeButton liked={liked} count={likeCount} onClick={onLike} />}
       renderEditor={(close) => (
         <Composer
-          label="수정"
+          compact
+          label="댓글 수정"
           initialText={text}
           submitLabel="저장"
           onCancel={close}

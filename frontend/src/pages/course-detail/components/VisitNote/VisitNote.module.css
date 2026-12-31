@@ -1,11 +1,11 @@
 .when {
-  margin-top: 8px;
   color: var(--color-text-secondary);
+  font-size: 14px;
 }
 
 .tip {
-  max-width: 620px;
-  margin-top: 22px;
-  font-size: 18px;
-  line-height: 30px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 23px;
+  overflow-wrap: anywhere;
 }

@@ -4,11 +4,9 @@
   gap: 10px;
 }
 
-.introduction {
-  margin-top: 20px;
-  font-size: 17px;
-  overflow-wrap: anywhere;
-  white-space: pre-line;
+.story {
+  max-width: 800px;
+  margin-top: 56px;
 }
 
 .tags {

@@ -4,6 +4,7 @@ import Cover from '../../../../shared/components/Cover/Cover'
 import Icon from '../../../../shared/components/Icon/Icon'
 import MoreLink from '../../../../shared/components/MoreLink/MoreLink'
 import { formatMonthDay } from '../../../../shared/lib/date'
+import { formatPlace } from '../../../../shared/lib/region'
 import { describeWait } from '../../describe'
 import type { BakeryTip } from '../../types'
 import styles from './TipCard.module.css'
@@ -20,7 +21,7 @@ function TipCard({ tip }: { tip: BakeryTip }) {
         <Cover imageUrl={null} breadSize={39} className={styles.picture} />
         <span>
           <strong className={styles.name}>{tip.bakeryName}</strong>
-          <span className={styles.district}>{tip.district}</span>
+          <span className={styles.district}>{formatPlace(tip)}</span>
         </span>
       </Link>
       <p className={styles.text}>{tip.text}</p>

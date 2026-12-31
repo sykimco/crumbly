@@ -1,0 +1,78 @@
+/* 글을 쓸 때와 읽을 때의 서식을 똑같이 맞춘다. */
+.richText h1 {
+  margin-block: 36px 10px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.richText h2 {
+  margin-block: 30px 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.richText h3 {
+  margin-block: 24px 6px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.richText ul,
+.richText ol {
+  margin-block: 4px;
+  padding-left: 24px;
+}
+
+.richText ul {
+  list-style: disc;
+}
+
+.richText ol {
+  list-style: decimal;
+}
+
+.richText blockquote {
+  margin: 8px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--color-border-option);
+  color: var(--color-text-secondary);
+}
+
+.richText code {
+  padding: 2px 6px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-pill);
+  font-size: 15px;
+}
+
+.richText a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.richText :global(.tiptap) > :first-child {
+  margin-top: 0;
+}
+
+.richText hr {
+  margin-block: 28px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.richText img {
+  display: block;
+  max-width: 100%;
+  /* 세로로 긴 사진도 한 화면에 다 보이게 한다. */
+  max-height: 80vh;
+  margin: 20px auto;
+  border-radius: var(--radius-image);
+}
+
+/* 편집기가 맨 끝에 늘 붙이는 빈 줄은 읽을 때 숨긴다. */
+.richText [contenteditable='false'] > p:last-child:not(:first-child):has(> br:only-child) {
+  display: none;
+}

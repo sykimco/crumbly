@@ -2,6 +2,7 @@ import type { CourseStop } from '../../../../features/course/types'
 import Button from '../../../../shared/components/Button/Button'
 import StepNumber from '../../../../shared/components/StepNumber/StepNumber'
 import TextField from '../../../../shared/components/TextField/TextField'
+import WaitField from '../../../../shared/components/WaitField/WaitField'
 import styles from './StopRecordCard.module.css'
 
 interface StopRecordCardProps {
@@ -28,15 +29,7 @@ function StopRecordCard({ order, stop, onChange, onSkip }: StopRecordCardProps) 
           value={stop.arrivedAt ?? ''}
           onChange={(event) => onChange({ arrivedAt: event.target.value || null })}
         />
-        <TextField
-          label="기다린 시간(분)"
-          note="선택"
-          type="number"
-          min={0}
-          max={600}
-          value={stop.waitMinutes ?? ''}
-          onChange={(event) => onChange({ waitMinutes: toMinutes(event.target.value) })}
-        />
+        <WaitField value={stop.waitMinutes} onChange={(waitMinutes) => onChange({ waitMinutes })} />
       </div>
       <TextField
         label="다음 사람에게 한 줄"
@@ -48,10 +41,6 @@ function StopRecordCard({ order, stop, onChange, onSkip }: StopRecordCardProps) 
       />
     </li>
   )
-}
-
-function toMinutes(value: string) {
-  return value === '' ? null : Math.max(0, Math.trunc(Number(value)))
 }
 
 export default StopRecordCard

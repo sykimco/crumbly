@@ -1,5 +1,6 @@
 import type { BakeryTip, CourseStop } from '../../../../features/course/types'
 import { formatMonthDay } from '../../../../shared/lib/date'
+import { formatPlace } from '../../../../shared/lib/region'
 import styles from './PlanNote.module.css'
 
 interface PlanNoteProps {
@@ -12,7 +13,7 @@ interface PlanNoteProps {
 function PlanNote({ stop, tip }: PlanNoteProps) {
   return (
     <>
-      <p className={styles.meta}>{stop.district}</p>
+      <p className={styles.meta}>{formatPlace(stop)}</p>
       <p className={styles.tip}>{tip ? tip.text : '아직 다녀온 사람이 남긴 한 줄이 없어요.'}</p>
       {tip && <p className={styles.meta}>{tip.author.nickname} · {formatMonthDay(tip.visitedOn)}</p>}
     </>

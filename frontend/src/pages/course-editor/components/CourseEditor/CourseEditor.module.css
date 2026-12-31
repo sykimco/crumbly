@@ -1,9 +1,18 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px 20px 96px;
+}
+
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
   align-items: start;
   gap: 48px 56px;
-  margin-top: 36px;
+  margin-top: 12px;
 }
 
 .fields {
@@ -13,12 +22,38 @@
   min-width: 0;
 }
 
+/* 글을 쓰는 동안에도 동선을 볼 수 있게 지도가 따라온다. */
 .side {
+  position: sticky;
+  top: 12px;
   min-width: 0;
+}
+
+.storyTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-section);
+}
+
+.storyTitle {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.count {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
 }
 
 @media (max-width: 960px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
   }
 }

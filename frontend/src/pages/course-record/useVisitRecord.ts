@@ -6,7 +6,6 @@ import type { Course, CourseStop, VisitInput } from '../../features/course/types
 export function useVisitRecord(course: Course) {
   const [visitedOn, setVisitedOn] = useState(course.visitedOn ?? '')
   const [stops, setStops] = useState(course.stops)
-  const [coverImageUrl, setCoverImageUrl] = useState(course.coverImageUrl)
   const [wantsPublic, setWantsPublic] = useState(course.isPublic)
   const [wantsTipPublic, setWantsTipPublic] = useState(course.isTipPublic)
 
@@ -14,7 +13,6 @@ export function useVisitRecord(course: Course) {
   const record: VisitInput = {
     visitedOn,
     stops,
-    coverImageUrl,
     isPublic: wantsPublic && publicBlocker === null,
     isTipPublic: wantsTipPublic && publicBlocker === null,
   }
@@ -24,7 +22,6 @@ export function useVisitRecord(course: Course) {
     publicBlocker,
     canSave: visitedOn !== '' && stops.length > 0,
     setVisitedOn,
-    setCoverImageUrl,
     setPublic: setWantsPublic,
     setTipPublic: setWantsTipPublic,
     updateStop: (bakeryId: number, change: Partial<CourseStop>) =>

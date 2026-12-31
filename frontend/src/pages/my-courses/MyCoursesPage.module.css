@@ -1,7 +1,0 @@
-.tabs {
-  margin-top: 32px;
-}
-
-.tabs:has(+ :not(ul)) {
-  margin-bottom: 28px;
-}

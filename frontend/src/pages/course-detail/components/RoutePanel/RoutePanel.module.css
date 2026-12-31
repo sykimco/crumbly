@@ -1,0 +1,126 @@
+/* 글을 읽는 동안 따라온다. 빵집이 많으면 순서만 안에서 넘겨서 버튼이 늘 보인다. */
+.panel {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.panel > :first-child {
+  flex: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px 20px 20px;
+}
+
+.facts {
+  display: flex;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border-soft);
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stops {
+  min-height: 120px;
+  padding-top: 16px;
+  overflow-y: auto;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+/* 번호와 번호 사이를 점선으로 잇는다. */
+.stop:not(:last-child)::before {
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 14px;
+  border-left: 2px dotted var(--color-border-option);
+  content: '';
+}
+
+.place {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.name:hover {
+  color: var(--color-brand);
+}
+
+.district,
+.note {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.note {
+  line-height: 21px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.take {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 12px;
+}
+
+/* 한 단으로 바뀌면 카드는 글 위에 놓이고, 가져오기 버튼은 화면 아래에 늘 보인다. */
+@media (max-width: 960px) {
+  .panel {
+    position: static;
+    max-height: none;
+  }
+
+  .pinned {
+    position: fixed;
+    z-index: 4;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+}

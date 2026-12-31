@@ -1,9 +1,9 @@
 import { describeCourse } from '../../../../features/course/describe'
 import type { Course } from '../../../../features/course/types'
+import { coverUrl } from '../../../../shared/api/images'
 import Button from '../../../../shared/components/Button/Button'
 import Cover from '../../../../shared/components/Cover/Cover'
 import Field from '../../../../shared/components/Field/Field'
-import PhotoButton from '../../../../shared/components/PhotoButton/PhotoButton'
 import ToggleSwitch from '../../../../shared/components/ToggleSwitch/ToggleSwitch'
 import { formatMonthDay } from '../../../../shared/lib/date'
 import styles from './PublishPanel.module.css'
@@ -13,7 +13,6 @@ interface PublishPanelProps {
   publicBlocker: string | null
   canSave: boolean
   failed: boolean
-  onCoverChange: (imageUrl: string | null) => void
   onTipPublicChange: (isPublic: boolean) => void
   onPublicChange: (isPublic: boolean) => void
   onSave: () => void
@@ -21,24 +20,19 @@ interface PublishPanelProps {
 
 function PublishPanel({
   course, publicBlocker, canSave, failed,
-  onCoverChange, onTipPublicChange, onPublicChange, onSave,
+  onTipPublicChange, onPublicChange, onSave,
 }: PublishPanelProps) {
-  const { title, coverImageUrl, isPublic, isTipPublic, visitedOn, author } = course
+  const { title, coverImageId, isPublic, isTipPublic, visitedOn, author } = course
   return (
     <aside className={styles.panel} aria-label="공개 설정">
       <Field label="공개하면 이렇게 보여요">
         <div className={styles.preview}>
-          <Cover imageUrl={coverImageUrl} className={styles.cover} />
+          <Cover imageUrl={coverUrl(coverImageId)} className={styles.cover} />
           <strong className={styles.title}>{title}</strong>
           <p className="muted">{describeCourse(course)}</p>
           <p className="muted">
             {author.nickname} · {visitedOn ? `${formatMonthDay(visitedOn)}에 다녀왔어요` : '다녀온 날을 적어주세요'}
           </p>
-          <div className={styles.photo}>
-            <PhotoButton label={coverImageUrl ? '사진 바꾸기' : '대표 사진 올리기'} onSelect={onCoverChange} />
-            {coverImageUrl && <Button variant="text" onClick={() => onCoverChange(null)}>사진 빼기</Button>}
-          </div>
-          <p className={styles.photoNote}>사진은 아직 이 탭에서만 보여요. 새로고침하면 사라져요.</p>
         </div>
       </Field>
 

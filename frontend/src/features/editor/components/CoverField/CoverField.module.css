@@ -1,0 +1,26 @@
+.cover {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+/* 목록 카드의 사진과 같은 비율이다. */
+.preview {
+  flex: none;
+  width: 240px;
+  aspect-ratio: 16 / 9;
+}
+
+.side {
+  flex: 1;
+  min-width: 220px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
