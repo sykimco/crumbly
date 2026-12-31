@@ -1,16 +1,18 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
+import { centerBesideCover } from './centerBesideCover'
 import { clusterPoints } from './clusterPoints'
-import { createPin } from './createPin'
+import { REGION_LABELS } from '../../lib/region'
+import { createPin, createRegionPin } from './createPin'
 import type { MapPoint, MapViewProps } from './MapView'
 import styles from './MapView.module.css'
 
-const DAEJEON = { lat: 36.3504, lng: 127.3845 }
-const CITY_ZOOM = 12
+const KOREA = { lat: 36.1, lng: 127.8 }
+const COUNTRY_ZOOM = 7
 const PLACE_ZOOM = 16
 const FIT_MARGIN = { top: 32, right: 28, bottom: 34, left: 28, maxZoom: PLACE_ZOOM }
 
 const CLUSTER_RADIUS = 56
-const PIN_SIZE = { bakery: 44, numbered: 40, selected: 60 }
+const PIN_SIZE = { bakery: 44, numbered: 40, selected: 60, region: 60, regionCompact: 32 }
 /** 이만큼 확대하면 핀마다 빵집 이름을 적는다. */
 const NAME_ZOOM = 15
 /** 이보다 확대하면 핀을 묶지 않는다. */
@@ -29,24 +31,44 @@ interface Pin {
 
 /** 네이버 지도를 만들고 props와 맞춘다. 스크립트를 다 불러온 뒤에만 그려야 한다. */
 function NaverMap({
-  label, points, route, selectedId, onSelect, onBoundsChange, fitKey = 0,
+  label, points, route, selectedId, onSelect, regions, focus, onBoundsChange, fitKey = 0,
 }: MapViewProps) {
   const elementRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<naver.maps.Map | null>(null)
   const markersRef = useRef(new Map<string, naver.maps.Marker>())
   // points는 그릴 때마다 새 배열이라, 빵집과 순서가 정말 바뀌었는지 비교할 값을 만든다.
   const pointsKey = points.map((point) => point.id).join(',')
+  const regionsKey = regions && JSON.stringify(regions.counts)
   const routeKey = route?.map(({ path }) => `${path.length}:${path[Math.floor(path.length / 2)]?.latitude}`).join(',')
 
   const fitPoints = useEffectEvent((map: naver.maps.Map) => {
-    if (points.length > 1) {
+    if (regions) {
+      map.fitBounds(Object.values(REGION_LABELS).map(toLatLng), FIT_MARGIN)
+    } else if (points.length > 1) {
       const paths = route?.flatMap((leg) => leg.path) ?? []
       map.fitBounds([...points, ...paths].map(toLatLng), FIT_MARGIN)
     } else {
-      map.setCenter(points.length === 1 ? toLatLng(points[0]) : DAEJEON)
-      map.setZoom(points.length === 1 ? PLACE_ZOOM : CITY_ZOOM)
+      map.setCenter(points.length === 1 ? toLatLng(points[0]) : KOREA)
+      map.setZoom(points.length === 1 ? PLACE_ZOOM : COUNTRY_ZOOM)
     }
   })
+
+  function listRegions(zoom: number, { counts, onSelect: select }: NonNullable<MapViewProps['regions']>): Pin[] {
+    // 휴대폰처럼 지도가 작으면 더 멀리서 보게 되므로, 겹치지 않게 이름만 작게 적는다.
+    const compact = zoom < COUNTRY_ZOOM
+    const size = compact ? PIN_SIZE.regionCompact : PIN_SIZE.region
+    return Object.entries(REGION_LABELS).filter(([region]) => counts[region] > 0).map(([region, position]) => {
+      const onClick = () => select(region)
+      return {
+        key: `region:${region}:${counts[region]}:${size}`,
+        ...position,
+        zIndex: 1,
+        size,
+        onClick,
+        createElement: () => createRegionPin({ region, count: counts[region], size, compact, onClick }),
+      }
+    })
+  }
 
   const listPins = useEffectEvent((map: naver.maps.Map): Pin[] => {
     if (route) {
@@ -72,6 +94,8 @@ function NaverMap({
     }
 
     const zoom = map.getZoom()
+    if (regions) return listRegions(zoom, regions)
+
     const clusters = zoom > MAX_CLUSTER_ZOOM
       ? points.map((point) => ({ ...point, points: [point] }))
       : clusterPoints(points, zoom, CLUSTER_RADIUS, selectedId)
@@ -97,6 +121,7 @@ function NaverMap({
             label: clustered ? `빵집 ${grouped.length}곳 묶음, 눌러서 확대` : first.name,
             size,
             selected,
+            bread: first.bread,
             number: clustered ? grouped.length : undefined,
             name: showName ? first.name : undefined,
             onClick,
@@ -147,8 +172,8 @@ function NaverMap({
   useEffect(() => {
     if (!elementRef.current) return
     const map = new naver.maps.Map(elementRef.current, {
-      center: DAEJEON,
-      zoom: CITY_ZOOM,
+      center: KOREA,
+      zoom: COUNTRY_ZOOM,
       // 작은 안내용 지도에서는 휠이 페이지를 넘기도록 확대를 끈다.
       scrollWheel: allowWheelZoom(),
       zoomControl: true,
@@ -171,11 +196,24 @@ function NaverMap({
     if (!map) return
     fitPoints(map)
     drawPins(map)
-  }, [pointsKey, routeKey, fitKey])
+  }, [pointsKey, regionsKey, routeKey, fitKey])
 
   useEffect(() => {
     if (mapRef.current) drawPins(mapRef.current)
   }, [selectedId])
+
+  const focusId = focus?.id
+  const revealFocused = useEffectEvent((map: naver.maps.Map) => {
+    const point = points.find(({ id }) => id === focus?.id)
+    const cover = focus?.cover.current?.getBoundingClientRect()
+    if (!point || !cover || !elementRef.current) return
+    const center = centerBesideCover(point, elementRef.current.getBoundingClientRect(), cover, map.getBounds() as naver.maps.LatLngBounds)
+    if (center) map.panTo(toLatLng(center))
+  })
+
+  useEffect(() => {
+    if (mapRef.current && focusId !== undefined) revealFocused(mapRef.current)
+  }, [focusId])
 
   const listLegs = useEffectEvent(() => (route ?? []).map(({ path }, index) => ({
     path: (path.length > 1 ? path : points.slice(index, index + 2)).map(toLatLng),

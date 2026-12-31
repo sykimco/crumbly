@@ -5,7 +5,8 @@
   margin-bottom: 14px;
 }
 
-.option {
+.option,
+.photo {
   padding: 0;
   border: 3px solid transparent;
   border-radius: 50%;
@@ -13,6 +14,14 @@
   line-height: 0;
 }
 
-.option[aria-pressed='true'] {
+.option[aria-pressed='true'],
+.photo {
   border-color: var(--color-brand);
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }

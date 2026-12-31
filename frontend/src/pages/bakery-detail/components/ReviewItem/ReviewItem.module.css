@@ -9,3 +9,9 @@
   display: inline-flex;
   color: var(--color-star);
 }
+
+.wait {
+  margin-left: 8px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}

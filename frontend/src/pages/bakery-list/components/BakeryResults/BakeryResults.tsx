@@ -1,34 +1,38 @@
-import { useRequireLogin } from '../../../../features/auth/loginPrompt'
-import { useSession } from '../../../../features/auth/session'
 import BakeryRow from '../../../../features/bakery/components/BakeryRow/BakeryRow'
-import { useFavoriteBakeries } from '../../../../features/bakery/useFavoriteBakeries'
 import Button from '../../../../shared/components/Button/Button'
 import EmptyState from '../../../../shared/components/EmptyState/EmptyState'
+import PageStatus from '../../../../shared/components/PageStatus/PageStatus'
 import type { BakeryBrowser } from '../../useBakeryBrowser'
 import styles from './BakeryResults.module.css'
 
-function BakeryResults({ browser }: { browser: BakeryBrowser }) {
-  const requireLogin = useRequireLogin()
-  const { profile } = useSession()
-  const { isFavorite, toggleFavorite, saveFailed } = useFavoriteBakeries(profile !== null)
-  const { matched, visible, selected } = browser
+interface BakeryResultsProps {
+  browser: BakeryBrowser
+  isFavorite: (bakeryId: number) => boolean
+  favoriteFailed: boolean
+  onToggleFavorite: (bakeryId: number) => void
+}
 
-  function handleFavorite(bakeryId: number) {
-    if (requireLogin('빵집을 찜하려면 로그인이 필요해요.')) void toggleFavorite(bakeryId)
+function BakeryResults({ browser, isFavorite, favoriteFailed, onToggleFavorite }: BakeryResultsProps) {
+  const { matched, visible, selected, loading, failed, regionCounts } = browser
+
+  if (loading) return <PageStatus failed={failed} failedMessage="빵집을 불러오지 못했어요." />
+  if (regionCounts && visible.length === 0) {
+    return <EmptyState look="plain" message="지도에서 지역을 누르면 그곳의 빵집이 나와요" />
   }
 
   return (
     <>
-      {saveFailed && <p className={`error-text ${styles.error}`} role="alert">찜을 저장하지 못했어요. 잠시 뒤 다시 눌러주세요.</p>}
+      {favoriteFailed && <p className={`error-text ${styles.error}`} role="alert">찜을 저장하지 못했어요. 잠시 뒤 다시 눌러주세요.</p>}
 
       {visible.map((bakery) => (
         <BakeryRow
           key={bakery.bakeryId}
           bakery={bakery}
           favorite={isFavorite(bakery.bakeryId)}
-          onToggleFavorite={() => handleFavorite(bakery.bakeryId)}
+          onToggleFavorite={() => onToggleFavorite(bakery.bakeryId)}
           highlighted={bakery === selected}
           onHighlight={() => browser.highlight(bakery.bakeryId)}
+          onOpen={() => browser.open(bakery.bakeryId)}
         />
       ))}
 

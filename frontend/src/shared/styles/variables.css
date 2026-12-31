@@ -24,6 +24,10 @@
   --color-tile-butter: #ffe9a6;
   --color-tile-sage: #dcefd2;
 
+  /* 몇 명이 골랐는지 보여주는 막대 */
+  --color-bar: #f1dcc0;
+  --color-bar-first: #e6c08f;
+
   /* Text */
   --color-text-primary: #2e1f17;
   --color-text-secondary: #6f5c52;
@@ -42,7 +46,7 @@
   --color-border-field: #8a776c;
 
   /* Layout */
-  --header-height: 90px;
+  --header-height: 68px;
 
   /* Radius */
   --radius-control: 6px;

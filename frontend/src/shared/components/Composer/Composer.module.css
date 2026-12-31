@@ -33,3 +33,24 @@
   color: var(--color-text-tertiary);
   font-size: 14px;
 }
+
+.compact {
+  margin-top: 8px;
+  padding: 12px 14px 8px;
+  border-color: var(--color-brand);
+}
+
+/* 칸이 작아서 초점 표시를 글 칸이 아니라 상자 전체에 그린다. */
+.compact:has(.text:focus-visible) {
+  box-shadow: 0 0 0 1px var(--color-brand);
+}
+
+.compact .text {
+  outline: 0;
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.compact .footer {
+  margin-top: 4px;
+}

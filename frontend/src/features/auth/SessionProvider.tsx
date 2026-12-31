@@ -30,14 +30,12 @@ function SessionProvider({ children }: { children: ReactNode }) {
         return () => controller.abort()
     }, [])
 
-    async function logout() {
-        if (!profile) return
-        await http.post('/api/auth/logout')
-        setProfile(null)
+    function updateProfile(change: Pick<SessionProfile, 'nickname' | 'avatar' | 'photoUrl'>) {
+        setProfile((current) => current && { ...current, ...change })
     }
 
     return (
-        <SessionContext value={{ profile, loading, checkFailed, logout }}>
+        <SessionContext value={{ profile, loading, checkFailed, updateProfile }}>
             {children}
         </SessionContext>
     )

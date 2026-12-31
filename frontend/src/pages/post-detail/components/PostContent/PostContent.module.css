@@ -1,0 +1,45 @@
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-image);
+  color: var(--color-brand);
+  background-color: var(--color-surface-soft);
+  font-weight: 600;
+}
+
+.link span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reactions {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin-top: 20px;
+  padding: 28px 20px;
+  border-radius: var(--radius-card);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-soft);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  color: var(--color-text-primary);
+}

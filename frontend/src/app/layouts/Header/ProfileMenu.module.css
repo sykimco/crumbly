@@ -1,0 +1,40 @@
+.menu {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 200px;
+  padding: 8px;
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.nickname {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 6px;
+  padding: 8px 14px 12px;
+  border-bottom: 1px solid var(--color-border-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-image);
+  background-color: transparent;
+  font-weight: 600;
+}
+
+.item:hover {
+  background-color: var(--color-surface-pill);
+}
+
+.error {
+  padding: 4px 14px 8px;
+}

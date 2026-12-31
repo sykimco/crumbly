@@ -16,13 +16,15 @@ interface ComposerProps {
   ready?: boolean
   /** 글 칸 위에 놓을 입력. 예: 별점 */
   children?: ReactNode
+  /** 이미 쓴 글을 그 자리에서 고칠 때처럼 작게 보여준다. */
+  compact?: boolean
 }
 
 const MAX_LENGTH = 300
 
 /** 댓글과 리뷰를 쓰는 칸 */
 function Composer({
-  label, placeholder, initialText = '', submitLabel = '등록', onCancel, onSubmit, ready = true, children,
+  label, placeholder, initialText = '', submitLabel = '등록', onCancel, onSubmit, ready = true, children, compact = false,
 }: ComposerProps) {
   const [draft, setDraft] = useState(initialText)
   const [sending, setSending] = useState(false)
@@ -44,12 +46,12 @@ function Composer({
   }
 
   return (
-    <form className={styles.box} onSubmit={handleSubmit}>
+    <form className={`${styles.box} ${compact ? styles.compact : ''}`} onSubmit={handleSubmit}>
       {children}
       <textarea
         className={styles.text}
         aria-label={label}
-        rows={3}
+        rows={compact ? 2 : 3}
         maxLength={MAX_LENGTH}
         placeholder={placeholder}
         value={draft}

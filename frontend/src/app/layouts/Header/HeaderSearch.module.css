@@ -1,0 +1,41 @@
+.search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 340px;
+  min-width: 0;
+  min-height: 46px;
+  margin-left: auto;
+  padding-left: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface);
+}
+
+.search:focus-within {
+  border-color: var(--color-brand);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background-color: transparent;
+}
+
+@media (max-width: 900px) {
+  .search {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* 좁은 화면에서는 빵집 지도 안의 검색칸을 쓴다. */
+@media (max-width: 640px) {
+  .search {
+    display: none;
+  }
+}

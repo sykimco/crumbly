@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
+import { useSession } from '../../../../features/auth/session'
 import { updateMyProfile } from '../../../../features/user/api'
 import ProfilePreview from '../../../../features/user/components/ProfilePreview/ProfilePreview'
 import type { Profile, ProfileInput } from '../../../../features/user/types'
@@ -10,7 +11,7 @@ import Field from '../../../../shared/components/Field/Field'
 import PageHeader from '../../../../shared/components/PageHeader/PageHeader'
 import TextArea from '../../../../shared/components/TextField/TextArea'
 import TextField from '../../../../shared/components/TextField/TextField'
-import { BREAD_OPTIONS } from '../../../../shared/lib/bread'
+import { BREAD_OPTIONS, type BreadKind } from '../../../../shared/lib/bread'
 import AccountInfo from '../AccountInfo/AccountInfo'
 import AvatarPicker from '../AvatarPicker/AvatarPicker'
 import TasteField from '../TasteField/TasteField'
@@ -22,8 +23,11 @@ const MAX_BREADS = 3
 
 function ProfileForm({ initial }: { initial: Profile }) {
   const navigate = useNavigate()
+  const { updateProfile } = useSession()
   const { nickname, avatar, introduction, favoriteBreads, traits } = initial
   const [profile, setProfile] = useState<ProfileInput>({ nickname, avatar, introduction, favoriteBreads, traits })
+  /** 저장하기 전에 미리 보여줄 사진 */
+  const [photoUrl, setPhotoUrl] = useState(initial.photoUrl)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
   /** 다른 사람이 쓰고 있어서 저장하지 못한 닉네임 */
@@ -34,6 +38,17 @@ function ProfileForm({ initial }: { initial: Profile }) {
     setProfile((current) => ({ ...current, ...next }))
   }
 
+  function changePhoto(photo: Blob) {
+    change({ photo })
+    setPhotoUrl(URL.createObjectURL(photo))
+  }
+
+  /** 빵 그림을 고르면 사진 대신 그 그림을 쓴다. */
+  function changeAvatar(next: BreadKind) {
+    change({ avatar: next, photo: null })
+    setPhotoUrl(null)
+  }
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (nicknameError) return
@@ -41,7 +56,9 @@ function ProfileForm({ initial }: { initial: Profile }) {
     setFailed(false)
     try {
       const input = { ...profile, nickname: profile.nickname.trim(), introduction: profile.introduction.trim() }
-      if (await updateMyProfile(input) === 'saved') {
+      const saved = await updateMyProfile(input)
+      if (saved !== 'taken') {
+        updateProfile({ nickname: saved.nickname, avatar: saved.avatar, photoUrl: saved.photoUrl })
         navigate('/mypage')
         return
       }
@@ -57,7 +74,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
       <PageHeader eyebrow="마이페이지" title="프로필 수정" description="다른 사람에게 보이는 내 모습을 바꿔보세요." />
       <div className={styles.columns}>
         <div className={styles.fields}>
-          <AvatarPicker avatar={profile.avatar} onChange={(next) => change({ avatar: next })} />
+          <AvatarPicker avatar={profile.avatar} photoUrl={photoUrl} onPhotoChange={changePhoto} onAvatarChange={changeAvatar} />
           <TextField
             label="닉네임"
             value={profile.nickname}
@@ -90,7 +107,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
         </div>
 
         <aside className={styles.side} aria-label="미리보기">
-          <Field label="이렇게 보여요"><ProfilePreview profile={{ ...initial, ...profile }} /></Field>
+          <Field label="이렇게 보여요"><ProfilePreview profile={{ ...initial, ...profile, photoUrl }} /></Field>
           <Button type="submit" size="large" disabled={nicknameError !== null || saving}>저장하기</Button>
           <ButtonLink variant="text" to="/mypage">취소</ButtonLink>
           {failed && <p className="error-text" role="alert">저장하지 못했어요. 다시 시도해주세요.</p>}

@@ -23,10 +23,14 @@
   color: var(--color-brand);
 }
 
-.bag,
-.bag:hover {
-  color: var(--color-on-brand);
-  background-color: var(--color-brand);
+.avatar {
+  display: flex;
+  border-radius: 50%;
+}
+
+.active .avatar {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 .count {

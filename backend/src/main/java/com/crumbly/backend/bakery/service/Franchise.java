@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * 전국 프랜차이즈와 마트 안 빵 코너를 가게 이름으로 구분한다.
- * 공공데이터에는 프랜차이즈 여부가 없다. 성심당, 하레하레처럼 대전에서 시작한 빵집은 지점이 많아도 넣지 않는다.
+ * 공공데이터에는 프랜차이즈 여부가 없다. 성심당, 하레하레처럼 한 지역에서 시작한 빵집은 지점이 많아도 넣지 않는다.
  */
 final class Franchise {
     private static final List<String> BRANDS = List.of(

@@ -1,0 +1,63 @@
+.bar {
+  position: sticky;
+  z-index: 9;
+  bottom: 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 14px 20px;
+}
+
+.info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.title,
+.info > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 18px;
+}
+
+.summary {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.submit {
+  min-width: 180px;
+}
+
+/* 좁은 화면에서는 요약을 버튼 위에 한 줄로 둔다. */
+@media (max-width: 640px) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 10px 12px;
+  }
+
+  .info {
+    flex-basis: 100%;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .submit {
+    flex: 1;
+  }
+}

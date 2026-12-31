@@ -14,8 +14,8 @@ import java.util.Optional;
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
     /**
-     * 공개한 코스를 최근에 다녀온 순서로 찾는다. 조건이 null이면 거르지 않는다.
-     * 동네를 stop.bakery.district로 바로 거르면 다른 동네의 빵집이 코스에서 빠지므로, 그 동네를 지나는지만 따로 묻는다.
+     * 공개한 코스를 최근 작성 순서로 찾는다. 조건이 null이면 거르지 않는다.
+     * 시·도를 stop.bakery.region으로 바로 거르면 다른 곳의 빵집이 코스에서 빠지므로, 그곳을 지나는지만 따로 묻는다.
      */
     @Query("""
         select course from Course course
@@ -23,22 +23,11 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         join fetch stop.bakery
         where course.isPublic
             and (:transport is null or course.transport = :transport)
-            and (:district is null or exists (
-                select 1 from CourseStop passed where passed.course = course and passed.bakery.district = :district))
-        order by course.visitedOn desc, course.id desc, stop.visitOrder
+            and (:region is null or exists (
+                select 1 from CourseStop passed where passed.course = course and passed.bakery.region = :region))
+        order by course.createdAt desc, course.id desc, stop.visitOrder
         """)
-    List<Course> findPublic(String district, Transport transport);
-
-    /** 좋아요를 받은 공개 코스의 번호를 많이 받은 순서로 찾는다. 좋아요가 같으면 많이 본 코스, 최근 코스가 먼저다. */
-    @Query(value = """
-        select course.id from course
-        join course_like on course_like.course_id = course.id
-        where course.is_public
-        group by course.id
-        order by count(*) desc, course.view_count desc, course.visited_on desc, course.id desc
-        limit :size
-        """, nativeQuery = true)
-    List<Long> findPopularIds(int size);
+    List<Course> findPublic(String region, Transport transport);
 
     @Query("""
         select course from Course course
@@ -48,20 +37,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         order by stop.visitOrder
         """)
     List<Course> findAllWithStops(Collection<Long> courseIds);
-
-    /** 동네마다 지나는 공개 코스 수. 여러 동네를 지나는 코스는 동네마다 센다. */
-    @Query("""
-        select stop.bakery.district as name, count(distinct course.id) as total
-        from Course course join course.stops stop
-        where course.isPublic group by stop.bakery.district
-        """)
-    List<NamedCount> countPublicByDistrict();
-
-    @Query("""
-        select course.transport as transport, count(course.id) as total
-        from Course course where course.isPublic group by course.transport
-        """)
-    List<TransportCount> countPublicByTransport();
 
     @Query("""
         select course from Course course
@@ -86,16 +61,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         return findById(courseId).filter(course -> course.isPublic() || course.isOwnedBy(viewerId));
     }
 
-    /** 공개한 한 줄. 코스를 공개하지 않은 사람의 것도 들어 있다. */
-    @Query("""
-        select stop from CourseStop stop
-        join fetch stop.course course
-        join fetch stop.bakery
-        where course.isTipPublic and course.visitedOn is not null and stop.tip is not null
-        order by course.visitedOn desc, course.id desc, stop.visitOrder
-        """)
-    List<CourseStop> findPublicTips();
-
     /** 만든 사람이 자기 코스를 볼 때는 세지 않는다. */
     @Modifying
     @Query("""
@@ -110,6 +75,9 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         on duplicate key update course_id = course_id
         """, nativeQuery = true)
     void addLike(long userId, long courseId);
+
+    @Query(value = "select count(*) from course_like where user_id = :userId and course_id = :courseId", nativeQuery = true)
+    long countLike(long userId, long courseId);
 
     @Modifying
     @Query(value = "delete from course_like where user_id = :userId and course_id = :courseId", nativeQuery = true)
@@ -132,18 +100,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         group by source.id
         """)
     List<CourseCount> countTakers(Collection<Long> courseIds);
-
-    interface NamedCount {
-        String getName();
-
-        Long getTotal();
-    }
-
-    interface TransportCount {
-        Transport getTransport();
-
-        Long getTotal();
-    }
 
     interface CourseCount {
         Long getId();

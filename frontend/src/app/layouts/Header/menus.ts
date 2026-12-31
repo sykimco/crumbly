@@ -1,57 +1,12 @@
-import heartIcon from '../../../assets/icons/heart.svg'
-import mapIcon from '../../../assets/icons/map.svg'
-import pinIcon from '../../../assets/icons/pin.svg'
-import routeIcon from '../../../assets/icons/route.svg'
-import talkIcon from '../../../assets/icons/talk.svg'
-import walkIcon from '../../../assets/icons/walk.svg'
-
-export type Section = 'course' | 'bakery' 
-export type MenuName = 'course' | 'bakery'
-
-export interface MenuLink {
-  icon: string
+interface Menu {
   label: string
-  description: string
   to: string
+  /** 이 메뉴에 속하는 주소. 메뉴 아래의 선을 정할 때 쓴다. */
+  pattern: RegExp
 }
 
-export interface MenuGroup {
-  title: string
-  links: MenuLink[]
-}
-
-export const MENUS: Record<MenuName, { label: string; groups: MenuGroup[] }> = {
-  course: {
-    label: '코스',
-    groups: [
-      {
-        title: '코스 보기',
-        links: [
-          { icon: routeIcon, label: '전체 코스', description: '다녀온 사람이 공개한 빵지순례 코스를 확인해 보세요.', to: '/course/explore' },
-          { icon: heartIcon, label: '인기 코스', description: '좋아요를 많이 받은 코스부터 둘러보세요.', to: '/course/popular' },
-          { icon: pinIcon, label: '동네별 코스', description: '중구부터 대덕구까지 가까운 코스를 찾아보세요.', to: '/course/district' },
-          { icon: walkIcon, label: '이동수단별 코스', description: '도보, 대중교통, 자동차에 맞는 코스를 골라보세요.', to: '/course/transport' },
-        ],
-      },
-    ],
-  },
-  bakery: {
-    label: '빵집',
-    groups: [
-      {
-        title: '빵집 보기',
-        links: [
-          { icon: mapIcon, label: '지도에서 찾기', description: '대전 빵집을 지도와 목록으로 함께 보세요.', to: '/bakery-explore' },
-          { icon: talkIcon, label: '다녀온 사람의 한 줄', description: '대기 시간과 품절 소식을 미리 확인해 보세요.', to: '/bakery-tips' },
-        ],
-      },
-    ],
-  },
-}
-
-/** 지금 주소가 어느 메뉴에 속하는지. 메뉴 아래의 선을 정할 때 쓴다. */
-export function findSection(pathname: string): Section | null {
-  if (pathname.startsWith('/course/')) return 'course'
-  if (pathname.startsWith('/bakery-')) return 'bakery'
-  return null
-}
+export const MENUS: Menu[] = [
+  { label: '코스 찾기', to: '/', pattern: /^\/$|^\/course(?!\/(my(\/|$)|create$))(\/|$)/ },
+  { label: '빵집 찾기', to: '/bakery-explore', pattern: /^\/bakery-/ },
+  { label: '커뮤니티', to: '/community', pattern: /^\/community(\/|$)|^\/user\/\d+\/feed\// },
+]

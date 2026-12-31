@@ -1,0 +1,33 @@
+.paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  margin-inline: auto;
+  padding: 28px 20px 96px;
+}
+
+.cover {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.extra {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.extraTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.count {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}

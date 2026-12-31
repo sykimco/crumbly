@@ -1,0 +1,19 @@
+.info {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.icon {
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--color-brand);
+}
+
+.records {
+  color: var(--color-text-tertiary);
+}

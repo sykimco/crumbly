@@ -15,3 +15,12 @@
     height: 340px;
   }
 }
+
+.compact .map {
+  height: 280px;
+  border-radius: 0;
+}
+
+.compact .note {
+  margin: 10px 20px 0;
+}

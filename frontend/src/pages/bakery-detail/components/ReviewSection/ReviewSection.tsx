@@ -1,12 +1,17 @@
-import { useRequireLogin } from '../../../../features/auth/loginPrompt'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { useSession } from '../../../../features/auth/session'
 import { addReview, deleteReview, editReview } from '../../../../features/bakery/reviewApi'
 import type { BakeryReview, ReviewInput } from '../../../../features/bakery/types'
+import Button from '../../../../shared/components/Button/Button'
 import SectionTitle from '../../../../shared/components/SectionTitle/SectionTitle'
-import ReviewForm from '../ReviewForm/ReviewForm'
+import RatingBreakdown from '../RatingBreakdown/RatingBreakdown'
 import ReviewItem from '../ReviewItem/ReviewItem'
-import ReviewSummary from '../ReviewSummary/ReviewSummary'
+import ReviewStarter from '../ReviewStarter/ReviewStarter'
 import styles from './ReviewSection.module.css'
+
+/** 한 번에 펴는 리뷰 수 */
+const PAGE_SIZE = 5
 
 interface ReviewSectionProps {
   bakeryId: number
@@ -16,14 +21,22 @@ interface ReviewSectionProps {
 }
 
 function ReviewSection({ bakeryId, reviews, onChange }: ReviewSectionProps) {
-  const requireLogin = useRequireLogin()
   const { profile } = useSession()
+  const [limit, setLimit] = useState(PAGE_SIZE)
+  const sectionRef = useRef<HTMLElement>(null)
+  const { hash } = useLocation()
+  const hiddenCount = reviews.length - limit
   const isMine = (review: BakeryReview) => review.author.userId === profile?.id
+  // 내 리뷰는 고치기 쉽게 맨 앞에 둔다.
+  const shown = reviews.toSorted((a, b) => Number(isMine(b)) - Number(isMine(a))).slice(0, limit)
+
+  // 다른 화면의 '리뷰 쓰기'에서 오면 여기까지 내려온다.
+  useEffect(() => {
+    if (hash === '#reviews') sectionRef.current?.scrollIntoView()
+  }, [hash])
 
   async function handleAdd(input: ReviewInput) {
-    if (!requireLogin('리뷰를 남기려면 로그인이 필요해요.')) return false
     onChange([await addReview(bakeryId, input), ...reviews])
-    return true
   }
 
   async function handleEdit(reviewId: number, input: ReviewInput) {
@@ -37,14 +50,14 @@ function ReviewSection({ bakeryId, reviews, onChange }: ReviewSectionProps) {
   }
 
   return (
-    <section className={styles.section} aria-labelledby="reviews-title">
+    <section ref={sectionRef} id="reviews" className={styles.section} aria-labelledby="reviews-title">
       <SectionTitle id="reviews-title" lined count={reviews.length}>리뷰</SectionTitle>
-      {reviews.length > 0 && <ReviewSummary reviews={reviews} />}
+      <RatingBreakdown reviews={reviews} />
       {reviews.some(isMine)
-        ? <p className={`muted ${styles.written}`}>이 빵집에는 이미 리뷰를 남겼어요. 내 리뷰에서 고칠 수 있어요.</p>
-        : <ReviewForm onSubmit={handleAdd} />}
+        ? <p className={`muted ${styles.written}`}>이 빵집에는 이미 리뷰를 남겼어요. 내 리뷰에서 수정할 수 있어요.</p>
+        : <ReviewStarter title={reviews.length > 0 ? '다녀오셨나요?' : '첫 리뷰를 남겨주세요'} onSubmit={handleAdd} />}
       <ul>
-        {reviews.map((review) => (
+        {shown.map((review) => (
           <ReviewItem
             key={review.reviewId}
             review={review}
@@ -54,6 +67,11 @@ function ReviewSection({ bakeryId, reviews, onChange }: ReviewSectionProps) {
           />
         ))}
       </ul>
+      {hiddenCount > 0 && (
+        <Button variant="secondary" className={styles.more} onClick={() => setLimit(limit + PAGE_SIZE)}>
+          리뷰 {Math.min(hiddenCount, PAGE_SIZE)}개 더 보기
+        </Button>
+      )}
     </section>
   )
 }

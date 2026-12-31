@@ -24,15 +24,3 @@
   color: var(--color-text-secondary);
   font-size: 15px;
 }
-
-.save {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.note {
-  margin-top: 10px;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  text-align: center;
-}

@@ -1,12 +1,28 @@
-.box {
+.state {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
   padding: 64px 24px;
+  text-align: center;
+}
+
+.box {
   border-radius: var(--radius-card);
   background-color: var(--color-surface-wash);
-  text-align: center;
+}
+
+.plain {
+  padding-block: 88px;
+}
+
+.plain .message {
+  color: var(--color-text-secondary);
+}
+
+.bread {
+  filter: grayscale(1);
+  opacity: 0.5;
 }
 
 .message {

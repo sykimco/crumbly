@@ -24,8 +24,17 @@ public class Bakery {
     @Column(nullable = false, length = 255)
     private String address;
 
+    /** 시·도. 예: 대전 */
+    @Column(nullable = false, length = 10)
+    private String region;
+
+    /** 시·군·구. 세종처럼 나누지 않는 곳은 빈 문자열 */
     @Column(nullable = false, length = 20)
     private String district;
+
+    /** 목록과 지도에서 빼는 프랜차이즈. 이미 만든 코스에서는 열 수 있다. */
+    @Column(name = "is_franchise", nullable = false)
+    private boolean franchise;
 
     @Column(name = "phone_number", length = 30)
     private String phoneNumber;
@@ -59,18 +68,24 @@ public class Bakery {
     protected Bakery() {
     }
 
-    public Bakery(PublicBakery source) {
+    public Bakery(PublicBakery source, boolean franchise) {
         this.publicDataId = source.publicDataId();
-        update(source);
+        update(source, franchise);
     }
 
-    public void update(PublicBakery source) {
+    public void update(PublicBakery source, boolean franchise) {
         this.name = source.name();
         this.address = source.address();
+        this.region = source.region();
         this.district = source.district();
+        this.franchise = franchise;
         this.phoneNumber = source.phoneNumber();
         this.latitude = source.latitude();
         this.longitude = source.longitude();
+    }
+
+    public PublicBakery toSource() {
+        return new PublicBakery(publicDataId, name, address, region, district, phoneNumber, latitude, longitude);
     }
 
     /** 이미 폐업한 곳이면 처음 확인한 시각을 그대로 둔다. */
@@ -100,6 +115,10 @@ public class Bakery {
 
     public String getAddress() {
         return address;
+    }
+
+    public String getRegion() {
+        return region;
     }
 
     public String getDistrict() {

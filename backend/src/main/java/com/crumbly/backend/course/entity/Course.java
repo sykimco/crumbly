@@ -17,16 +17,17 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.type.SqlTypes;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** 빵지순례 코스. 다녀온 날이 있으면 다녀온 코스, 없으면 갈 코스다. */
+/** 사용자가 등록한 빵지순례 코스. */
 @Entity
 @Table(name = "course")
 public class Course {
@@ -43,8 +44,13 @@ public class Course {
     @Column(nullable = false, length = 50)
     private String title;
 
+    /** 서식을 뺀 글 */
     @Column(name = "description", columnDefinition = "TEXT")
     private String introduction;
+
+    /** 편집기가 만든 서식 있는 글(JSON). 서식이 없던 때에 쓴 코스는 null이다. */
+    @Column(columnDefinition = "MEDIUMTEXT")
+    private String content;
 
     /** 대표 이동수단. 구간마다 따로 고르지 않으면 이 값을 쓴다. */
     @Enumerated(EnumType.STRING)
@@ -60,22 +66,20 @@ public class Course {
     @Column(name = "source_course_id", updatable = false)
     private Long sourceCourseId;
 
-    @Column(name = "visited_on")
-    private LocalDate visitedOn;
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
     @Column(name = "is_public", nullable = false)
     private boolean isPublic;
-
-    /** 코스를 공개하지 않아도 빵집별 한 줄만 공개할 수 있다. */
-    @Column(name = "is_tip_public", nullable = false)
-    private boolean isTipPublic;
 
     // 조회 수는 CourseRepository가 DB에서 바로 올린다.
     @Column(name = "view_count", nullable = false, insertable = false, updatable = false)
     private int viewCount;
 
-    @Column(name = "cover_image_url", length = 500)
-    private String coverImageUrl;
+    /** 대표 사진(content_image). 없으면 null */
+    @Column(name = "cover_image_id")
+    private Long coverImageId;
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("visitOrder")
@@ -97,9 +101,8 @@ public class Course {
         this.sourceCourseId = sourceCourseId;
     }
 
-    public void describe(String title, String introduction, Transport transport, Collection<CourseTag> tags) {
+    public void describe(String title, Transport transport, Collection<CourseTag> tags) {
         this.title = title;
-        this.introduction = introduction;
         this.transport = transport;
         this.tags.clear();
         this.tags.addAll(tags);
@@ -131,23 +134,19 @@ public class Course {
         estimatedMinutes = TravelTimeEstimator.totalMinutes(travelMinutes, stops.size());
     }
 
-    public void recordVisit(LocalDate visitedOn, boolean isPublic, boolean isTipPublic) {
-        this.visitedOn = visitedOn;
-        this.isPublic = isPublic;
-        this.isTipPublic = isTipPublic;
-    }
-
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
 
-    public void setCoverImageUrl(String coverImageUrl) {
-        this.coverImageUrl = coverImageUrl;
+    public void tell(String introduction, String content, Long coverImageId) {
+        this.introduction = introduction;
+        this.content = content;
+        this.coverImageId = coverImageId;
     }
 
-    /** 다녀온 날이 있고 두 곳 이상 다녀와야 공개할 수 있다. */
+    /** 빵집이 두 곳 이상 있어야 공개할 수 있다. */
     public boolean canBePublic() {
-        return visitedOn != null && stops.size() >= MIN_PUBLIC_STOPS;
+        return stops.size() >= MIN_PUBLIC_STOPS;
     }
 
     public boolean isOwnedBy(Long userId) {
@@ -170,6 +169,10 @@ public class Course {
         return introduction;
     }
 
+    public String getContent() {
+        return content;
+    }
+
     public Transport getTransport() {
         return transport;
     }
@@ -182,24 +185,20 @@ public class Course {
         return sourceCourseId;
     }
 
-    public LocalDate getVisitedOn() {
-        return visitedOn;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public boolean isPublic() {
         return isPublic;
     }
 
-    public boolean isTipPublic() {
-        return isTipPublic;
-    }
-
     public int getViewCount() {
         return viewCount;
     }
 
-    public String getCoverImageUrl() {
-        return coverImageUrl;
+    public Long getCoverImageId() {
+        return coverImageId;
     }
 
     public List<CourseStop> getStops() {

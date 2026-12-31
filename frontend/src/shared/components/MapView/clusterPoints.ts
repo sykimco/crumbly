@@ -10,6 +10,13 @@ export interface Cluster<T> {
   points: T[]
 }
 
+interface Group<T> {
+  /** 맨 처음 들어온 점의 화면 좌표 */
+  x: number
+  y: number
+  points: T[]
+}
+
 const TILE_SIZE = 256
 
 /**
@@ -18,7 +25,9 @@ const TILE_SIZE = 256
  * aloneId는 다른 점과 묶지 않는다. 목록에서 고른 빵집이 묶음 속에 숨지 않게 하려고 쓴다.
  */
 export function clusterPoints<T extends Coordinate>(points: T[], zoom: number, radius: number, aloneId?: number) {
-  const groups: { x: number; y: number; points: T[] }[] = []
+  const groups: Group<T>[] = []
+  // 서울처럼 빵집이 수천 곳이면 모든 묶음과 비교하기에 느려서, radius 크기의 칸으로 나눠 옆 칸까지만 본다.
+  const cells = new Map<string, Group<T>[]>()
   const alone: Cluster<T>[] = []
 
   for (const point of points) {
@@ -28,9 +37,18 @@ export function clusterPoints<T extends Coordinate>(points: T[], zoom: number, r
     }
 
     const { x, y } = toWorldPixel(point, zoom)
-    const near = groups.find((group) => Math.hypot(group.x - x, group.y - y) < radius)
-    if (near) near.points.push(point)
-    else groups.push({ x, y, points: [point] })
+    const [column, row] = [Math.floor(x / radius), Math.floor(y / radius)]
+    const near = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].flatMap((dy) => cells.get(`${column + dx}:${row + dy}`) ?? []))
+      .find((group) => Math.hypot(group.x - x, group.y - y) < radius)
+    if (near) {
+      near.points.push(point)
+      continue
+    }
+
+    const group = { x, y, points: [point] }
+    const cell = `${column}:${row}`
+    groups.push(group)
+    cells.set(cell, [...(cells.get(cell) ?? []), group])
   }
 
   return [...groups.map((group) => toCluster(group.points)), ...alone]

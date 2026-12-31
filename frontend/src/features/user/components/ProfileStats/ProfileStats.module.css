@@ -1,0 +1,24 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-size: 17px;
+}
+
+.value {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.link:hover,
+.link:hover .value {
+  color: var(--color-brand);
+}

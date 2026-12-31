@@ -6,6 +6,7 @@ import Button from '../../../shared/components/Button/Button'
 import ButtonLink from '../../../shared/components/Button/ButtonLink'
 import Cover from '../../../shared/components/Cover/Cover'
 import IconButton from '../../../shared/components/IconButton/IconButton'
+import { formatPlace } from '../../../shared/lib/region'
 import styles from './BagPanel.module.css'
 
 /** 담은 빵집 목록. 여기서 바로 코스 만들기로 이어진다. */
@@ -40,7 +41,7 @@ function BagPanel({ onClose }: { onClose: () => void }) {
                 <Cover imageUrl={null} breadSize={39} className={styles.picture} />
                 <span className={styles.text}>
                   <strong className={styles.name}>{bakery.name}</strong>
-                  <span className={styles.district}>{bakery.district}</span>
+                  <span className={styles.district}>{formatPlace(bakery)}</span>
                 </span>
                 <IconButton icon={closeIcon} iconSize={18} label={`${bakery.name} 빼기`} onClick={() => toggle(bakery)} />
               </li>

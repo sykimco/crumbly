@@ -1,0 +1,38 @@
+/* 긴 글을 내려가며 써도 도구가 늘 보이게 한다. */
+.tools {
+  position: sticky;
+  z-index: 6;
+  top: 12px;
+  margin-bottom: 18px;
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-image);
+  background-color: var(--color-surface);
+}
+
+.error {
+  padding: 6px 8px;
+}
+
+/* 빈 곳을 눌러도 글을 쓸 수 있게 넉넉한 높이를 준다. */
+.editor :global(.tiptap) {
+  min-height: 46vh;
+  padding-bottom: 40px;
+  outline: 0;
+  font-size: 18px;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.editor :global(.is-editor-empty)::before {
+  float: left;
+  height: 0;
+  color: var(--color-text-tertiary);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.editor :global(img.ProseMirror-selectednode) {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}

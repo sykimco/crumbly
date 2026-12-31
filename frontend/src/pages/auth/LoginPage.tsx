@@ -23,7 +23,7 @@ function LoginPage() {
       {error && <p className={`error-text ${styles.error}`} role="alert">{error}</p>}
       <div className={styles.panel}>
         <LoginPanel
-          reason="코스를 가져오고, 만들고, 다녀온 기록을 남겨보세요."
+          reason="코스를 가져오고, 만들고, 리뷰를 남겨보세요."
           returnPath={typeof state?.from === 'string' ? state.from : '/'}
         />
       </div>

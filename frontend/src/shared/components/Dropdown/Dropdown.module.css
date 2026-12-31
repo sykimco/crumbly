@@ -7,12 +7,25 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 12px 0 14px;
-  border: 1px solid var(--color-border-option);
-  border-radius: var(--radius-pill);
   color: var(--color-brand);
   background-color: var(--color-surface);
   font-weight: 700;
+}
+
+.button {
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--color-border-option);
+  border-radius: var(--radius-pill);
+}
+
+.inline {
+  gap: 2px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 3px solid var(--color-border-option);
+  background-color: transparent;
+  font-size: inherit;
+  font-weight: 800;
 }
 
 .trigger:hover,
@@ -35,6 +48,8 @@
   top: calc(100% + 6px);
   left: 0;
   min-width: max(100%, 190px);
+  max-height: 340px;
+  overflow-y: auto;
   scroll-margin-block: 20px;
   padding: 6px;
   border: 1px solid var(--color-border-soft);
@@ -45,6 +60,7 @@
 }
 
 .option {
+  font-size: 16px;
   display: flex;
   align-items: center;
   gap: 10px;

@@ -1,0 +1,47 @@
+.card {
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.map {
+  height: 230px;
+}
+
+.body {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+
+/* 한 단이 되면 버튼은 화면 아래에 늘 보인다. */
+@media (max-width: 960px) {
+  .card {
+    position: static;
+  }
+
+  .map {
+    height: 200px;
+  }
+
+  .actions {
+    position: fixed;
+    z-index: 4;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  /* 리뷰를 쓰거나 고치는 동안에는 입력 칸을 가리지 않게 카드 안으로 돌아간다. */
+  :global(main):has(form) .actions {
+    position: static;
+    padding: 0;
+    border-top: 0;
+  }
+}

@@ -1,0 +1,13 @@
+.starter {
+  display: grid;
+  justify-items: center;
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface-soft);
+  text-align: center;
+}
+
+.title {
+  font-size: 18px;
+}

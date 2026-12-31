@@ -1,0 +1,13 @@
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.favorite,
+.bag {
+  min-height: 50px;
+}
+
+.bag {
+  flex: 1;
+}

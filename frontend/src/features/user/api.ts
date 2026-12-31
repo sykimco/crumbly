@@ -12,15 +12,17 @@ export async function getMyProfile(): Promise<UserProfile> {
   return data
 }
 
-/** 다른 사람이 쓰는 닉네임이면 'taken'을 돌려준다. */
-export async function updateMyProfile(input: ProfileInput): Promise<'saved' | 'taken'> {
+/** 저장한 프로필을 돌려준다. 다른 사람이 쓰는 닉네임이면 저장하지 않고 'taken'을 돌려준다. */
+export async function updateMyProfile({ photo, ...input }: ProfileInput): Promise<UserProfile | 'taken'> {
   try {
     await http.put('/api/users/me', input)
-    return 'saved'
   } catch (cause) {
     if (isAxiosError(cause) && cause.response?.status === 409) return 'taken'
     throw cause
   }
+  if (photo) await http.put('/api/users/me/photo', photo, { headers: { 'Content-Type': 'image/jpeg' } })
+  if (photo === null) await http.delete('/api/users/me/photo')
+  return getMyProfile()
 }
 
 /** 나를 팔로우하는 사람 */

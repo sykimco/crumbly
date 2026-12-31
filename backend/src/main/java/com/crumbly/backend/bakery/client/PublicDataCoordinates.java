@@ -22,7 +22,7 @@ final class PublicDataCoordinates {
     private PublicDataCoordinates() {
     }
 
-    /** 좌표가 비었거나, 숫자가 아니거나, 대전을 벗어나면 비어 있는 값을 돌려준다. */
+    /** 좌표가 비었거나, 숫자가 아니거나, 우리나라를 벗어나면 비어 있는 값을 돌려준다. */
     static Optional<LatLng> toLatLng(String x, String y) {
         ProjCoordinate source;
         try {
@@ -32,14 +32,14 @@ final class PublicDataCoordinates {
         }
 
         var result = TO_WGS84.transform(source, new ProjCoordinate());
-        return isInDaejeon(result.y, result.x)
+        return isInKorea(result.y, result.x)
             ? Optional.of(new LatLng(round(result.y), round(result.x)))
             : Optional.empty();
     }
 
-    // 대전 전체를 넉넉하게 감싸는 범위. 잘못 적힌 좌표를 걸러낸다.
-    private static boolean isInDaejeon(double latitude, double longitude) {
-        return latitude > 36.1 && latitude < 36.6 && longitude > 127.2 && longitude < 127.6;
+    // 제주부터 강원까지 넉넉하게 감싸는 범위. 잘못 적힌 좌표를 걸러낸다.
+    private static boolean isInKorea(double latitude, double longitude) {
+        return latitude > 33 && latitude < 38.7 && longitude > 124.5 && longitude < 132;
     }
 
     private static BigDecimal round(double value) {

@@ -5,6 +5,7 @@ import closeIcon from '../../../../assets/icons/close.svg'
 import type { Transport } from '../../../../features/course/types'
 import IconButton from '../../../../shared/components/IconButton/IconButton'
 import StepNumber from '../../../../shared/components/StepNumber/StepNumber'
+import { formatPlace } from '../../../../shared/lib/region'
 import type { DraftStop } from '../../useCourseDraft'
 import LegPicker from '../LegPicker/LegPicker'
 import styles from './StopEditor.module.css'
@@ -30,7 +31,7 @@ function StopEditor({ stops, transport, travelMinutes, onMove, onRemove, onLegCh
 
   return (
     <ol className={styles.list} aria-label="방문 순서">
-      {stops.map(({ bakeryId, name, district, transportToNext }, index) => {
+      {stops.map(({ bakeryId, name, region, district, transportToNext }, index) => {
         const next = stops.at(index + 1)
         return (
           <li
@@ -50,7 +51,7 @@ function StopEditor({ stops, transport, travelMinutes, onMove, onRemove, onLegCh
               <StepNumber value={index + 1} />
               <div className={styles.text}>
                 <strong className={styles.name}>{name}</strong>
-                <span className={styles.district}>{district}</span>
+                <span className={styles.district}>{formatPlace({ region, district })}</span>
               </div>
               <div className={styles.actions}>
                 <IconButton icon={upIcon} label={`${name} 위로`} disabled={index === 0} onClick={() => onMove(index, index - 1)} />

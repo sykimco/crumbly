@@ -1,0 +1,75 @@
+.body {
+  display: grid;
+  gap: 18px;
+  padding: 32px 28px 28px;
+}
+
+.title {
+  padding-right: 40px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--color-border-option);
+  border-radius: var(--radius-option);
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--color-brand);
+  background-color: var(--color-surface-wash);
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.choice:has(:disabled) {
+  background-color: var(--color-surface-soft);
+  cursor: default;
+}
+
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  outline: 0;
+  accent-color: var(--color-brand);
+}
+
+.label,
+.description {
+  display: block;
+}
+
+.label {
+  font-size: 17px;
+}
+
+.choice:has(:disabled) .label {
+  color: var(--color-text-tertiary);
+}
+
+.description {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

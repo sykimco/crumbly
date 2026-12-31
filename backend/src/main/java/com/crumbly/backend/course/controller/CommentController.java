@@ -1,6 +1,7 @@
 package com.crumbly.backend.course.controller;
 
 import com.crumbly.backend.auth.GoogleAccountService;
+import com.crumbly.backend.comment.CommentSort;
 import com.crumbly.backend.course.dto.CommentRequest;
 import com.crumbly.backend.course.dto.CommentResponse;
 import com.crumbly.backend.course.service.CommentService;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,8 +35,9 @@ public class CommentController {
     }
 
     @GetMapping
-    public List<CommentResponse> getComments(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId) {
-        return comments.getComments(courseId, user == null ? null : memberId(user));
+    public List<CommentResponse> getComments(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId,
+                                              @RequestParam(defaultValue = "RECENT") CommentSort sort) {
+        return comments.getComments(courseId, user == null ? null : memberId(user), sort);
     }
 
     @PostMapping
@@ -57,6 +60,16 @@ public class CommentController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @PathVariable long commentId) {
         comments.delete(memberId(user), courseId, commentId);
+    }
+
+    @PutMapping("/{commentId}/like")
+    public CommentResponse like(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @PathVariable long commentId) {
+        return comments.setLiked(memberId(user), courseId, commentId, true);
+    }
+
+    @DeleteMapping("/{commentId}/like")
+    public CommentResponse unlike(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @PathVariable long commentId) {
+        return comments.setLiked(memberId(user), courseId, commentId, false);
     }
 
     private long memberId(OidcUser user) {

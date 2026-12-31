@@ -17,6 +17,9 @@
 }
 
 .introduction {
+  overflow: hidden;
   color: var(--color-text-secondary);
   font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

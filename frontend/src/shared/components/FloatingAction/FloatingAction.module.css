@@ -1,0 +1,38 @@
+/* 버튼이 떠올라도 줄의 높이가 바뀌지 않게 자리를 남긴다. */
+.place {
+  min-height: 46px;
+}
+
+.floating {
+  position: fixed;
+  z-index: 8;
+  right: 32px;
+  bottom: 32px;
+}
+
+.floating > * {
+  min-height: 56px;
+  padding-inline: 24px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+}
+
+@media (max-width: 640px) {
+  .place {
+    min-height: 0;
+  }
+
+  .action {
+    position: fixed;
+    z-index: 8;
+    right: 16px;
+    bottom: 20px;
+  }
+
+  .action > * {
+    min-height: 54px;
+    padding-inline: 22px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-float);
+  }
+}

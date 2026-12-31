@@ -1,4 +1,5 @@
 .post {
+  scroll-margin-top: calc(var(--header-height) + 16px);
   display: flex;
   gap: 16px;
   padding: 24px 0;
@@ -20,9 +21,10 @@
 .nickname {
   font-size: 17px;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--color-border-option);
-  text-underline-offset: 4px;
+}
+
+.nickname:hover {
+  color: var(--color-brand);
 }
 
 .date {
@@ -31,15 +33,35 @@
 }
 
 .text {
-  margin: 6px 0;
+  margin: 4px 0 2px;
   font-size: 17px;
   line-height: 27px;
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
 
-.actions {
-  display: flex;
-  gap: 16px;
-  margin-left: -4px;
+/* 점 세 개를 닉네임과 같은 높이에 두고 오른쪽 끝에 맞춘다. */
+.menu {
+  flex: none;
+  margin: -8px -10px 0 0;
+  color: var(--color-text-tertiary);
+}
+
+.compact {
+  gap: 12px;
+  padding: 16px 0 6px;
+  border-bottom: 0;
+}
+
+.compact .nickname {
+  font-size: 16px;
+}
+
+.compact .date {
+  font-size: 14px;
+}
+
+.compact .text {
+  font-size: 16px;
+  line-height: 25px;
 }

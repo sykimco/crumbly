@@ -1,0 +1,30 @@
+.tray {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title,
+.names {
+  display: block;
+}
+
+.names {
+  overflow: hidden;
+  color: var(--color-brand);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

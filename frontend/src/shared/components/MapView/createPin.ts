@@ -1,5 +1,6 @@
 import saltBread from '../../../assets/map/salt-bread-pin.svg'
 import saltBreadSelected from '../../../assets/map/salt-bread-pin-selected.svg'
+import { BREADS, type BreadKind } from '../../lib/bread'
 import styles from './MapView.module.css'
 
 interface PinOptions {
@@ -8,6 +9,8 @@ interface PinOptions {
   /** 핀의 크기(px) */
   size: number
   selected?: boolean
+  /** 핀에 그릴 빵. 없으면 소금빵을 그린다. */
+  bread?: BreadKind
   /** 소금빵 대신 적을 숫자. 방문 순서나 묶인 빵집 수 */
   number?: number
   /** 핀 아래에 적을 이름 */
@@ -16,10 +19,15 @@ interface PinOptions {
 }
 
 /** 소금빵이나 숫자가 든 동그란 핀. 네이버 지도의 마커는 React 밖에서 그려지므로 DOM 요소를 직접 만든다. */
-export function createPin({ label, size, selected = false, number, name, onClick }: PinOptions) {
+export function createPin({ label, size, selected = false, bread, number, name, onClick }: PinOptions) {
   const pin = createRoot(label, size, onClick)
   pin.classList.add(styles.pin)
-  if (number === undefined) {
+  if (number === undefined && bread) {
+    pin.classList.add(styles.bread)
+    if (selected) pin.classList.add(styles.selected)
+    pin.style.backgroundColor = BREADS[bread].tile
+    pin.style.backgroundImage = `url("${BREADS[bread].image}")`
+  } else if (number === undefined) {
     pin.style.backgroundImage = `url("${selected ? saltBreadSelected : saltBread}")`
   } else {
     pin.classList.add(styles.numbered)
@@ -32,6 +40,18 @@ export function createPin({ label, size, selected = false, number, name, onClick
     element.textContent = name
     pin.append(element)
   }
+  return pin
+}
+
+/** 시·도 이름과 빵집 수가 든 큰 동그라미. 전국을 볼 때 쓴다. */
+export function createRegionPin({ region, count, size, compact, onClick }: { region: string; count: number; size: number; compact: boolean; onClick: () => void }) {
+  const pin = createRoot(`${region} 빵집 ${count}곳, 눌러서 확대`, size, onClick)
+  pin.classList.add(styles.pin, styles.numbered, styles.region)
+  const name = document.createElement('strong')
+  name.textContent = region
+  pin.append(name)
+  if (compact) pin.classList.add(styles.compact)
+  else pin.append(count.toLocaleString())
   return pin
 }
 
