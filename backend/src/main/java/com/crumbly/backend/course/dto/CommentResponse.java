@@ -4,5 +4,6 @@ import com.crumbly.backend.user.AuthorResponse;
 
 import java.time.LocalDate;
 
-public record CommentResponse(long commentId, AuthorResponse author, LocalDate writtenOn, boolean edited, String text) {
+public record CommentResponse(long commentId, AuthorResponse author, LocalDate writtenOn, boolean edited, String text,
+                              long likeCount, boolean liked) {
 }

@@ -1,6 +1,8 @@
 package com.crumbly.backend.course.service;
 
 import com.crumbly.backend.course.entity.Course;
+import com.crumbly.backend.comment.CommentLikes;
+import com.crumbly.backend.notification.NotificationSink;
 import com.crumbly.backend.course.entity.CourseComment;
 import com.crumbly.backend.course.repository.CommentRepository;
 import com.crumbly.backend.course.repository.CourseRepository;
@@ -14,6 +16,8 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -27,7 +31,9 @@ class CommentServiceTest {
 
     private final CommentRepository comments = mock(CommentRepository.class);
     private final CourseRepository courses = mock(CourseRepository.class);
-    private final CommentService service = new CommentService(comments, courses, mock(UserService.class));
+    private final CommentLikes likes = mock(CommentLikes.class);
+    private final CommentService service = new CommentService(comments, courses, mock(UserService.class),
+        likes, mock(NotificationSink.class));
     private final CourseComment comment =
         new CourseComment(COURSE, WRITER, "처음 쓴 글", LocalDateTime.of(2026, 12, 31, 2, 0));
 
@@ -38,6 +44,13 @@ class CommentServiceTest {
         assertThatThrownBy(() -> service.add(WRITER, COURSE, "안녕하세요")).isInstanceOf(ResponseStatusException.class)
             .hasMessageContaining("404");
         verify(comments, never()).save(any());
+    }
+
+    @Test
+    void 볼_수_없는_코스의_댓글에는_좋아요를_누를_수_없다() {
+        when(courses.findVisible(COURSE, OTHER)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> service.setLiked(OTHER, COURSE, COMMENT, true)).hasMessageContaining("404");
+        verify(likes, never()).setLiked(any(), anyLong(), anyLong(), anyBoolean());
     }
 
     @Test

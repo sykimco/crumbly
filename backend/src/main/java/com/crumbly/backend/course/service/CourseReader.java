@@ -1,6 +1,6 @@
 package com.crumbly.backend.course.service;
 
-import com.crumbly.backend.course.dto.CourseCountsResponse;
+import com.crumbly.backend.content.RichContent;
 import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.CourseResponse.SourceResponse;
 import com.crumbly.backend.course.dto.CourseResponse.StopResponse;
@@ -11,8 +11,6 @@ import com.crumbly.backend.course.entity.CourseTag;
 import com.crumbly.backend.course.entity.Transport;
 import com.crumbly.backend.course.repository.CourseRepository;
 import com.crumbly.backend.course.repository.CourseRepository.CourseCount;
-import com.crumbly.backend.course.repository.CourseRepository.NamedCount;
-import com.crumbly.backend.course.repository.CourseRepository.TransportCount;
 import com.crumbly.backend.user.AuthorResponse;
 import com.crumbly.backend.user.UserService;
 import org.springframework.http.HttpStatus;
@@ -21,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalTime;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -36,8 +33,6 @@ import java.util.stream.Stream;
 @Transactional(readOnly = true)
 public class CourseReader {
 
-    private static final int POPULAR_SIZE = 10;
-
     private final CourseRepository courses;
     private final UserService users;
 
@@ -46,40 +41,28 @@ public class CourseReader {
         this.users = users;
     }
 
-    /** district와 transport가 null이면 거르지 않는다. */
-    public List<CourseResponse> getPublicCourses(String district, Transport transport, Long viewerId) {
-        return toResponses(courses.findPublic(district, transport), viewerId);
-    }
-
-    /** 좋아요를 많이 받은 코스를 순위대로 돌려준다. */
-    public List<CourseResponse> getPopularCourses(Long viewerId) {
-        List<Long> ranked = courses.findPopularIds(POPULAR_SIZE);
-        if (ranked.isEmpty()) return List.of();
-        // 빵집을 함께 불러오면 순위 순서가 사라지므로 다시 맞춘다.
-        List<Course> found = courses.findAllWithStops(ranked).stream()
-            .sorted(Comparator.comparingInt(course -> ranked.indexOf(course.getId()))).toList();
-        return toResponses(found, viewerId);
-    }
-
-    public CourseCountsResponse getCounts() {
-        Map<String, Long> districts = courses.countPublicByDistrict().stream()
-            .collect(Collectors.toMap(NamedCount::getName, NamedCount::getTotal));
-        Map<Transport, Long> transports = courses.countPublicByTransport().stream()
-            .collect(Collectors.toMap(TransportCount::getTransport, TransportCount::getTotal));
-        // 코스마다 대표 이동수단이 하나씩이라 더하면 전체 수가 된다. 동네는 겹쳐서 셀 수 있다.
-        long total = transports.values().stream().mapToLong(Long::longValue).sum();
-        return new CourseCountsResponse(total, districts, transports);
+    /** region과 transport가 null이면 거르지 않는다. */
+    public List<CourseResponse> getPublicCourses(String region, Transport transport, Long viewerId) {
+        return toResponses(courses.findPublic(region, transport), viewerId, false);
     }
 
     public List<CourseResponse> getMyCourses(long userId) {
-        return toResponses(courses.findByOwner(userId), userId);
+        return toResponses(courses.findByOwner(userId), userId, false);
     }
 
     /** 비공개 코스는 있다는 사실도 알려주지 않도록 403이 아니라 404로 응답한다. */
     public CourseResponse getCourse(long courseId, Long viewerId) {
         return courses.findWithStops(courseId)
             .filter(course -> course.isPublic() || course.isOwnedBy(viewerId))
-            .map(course -> toResponses(List.of(course), viewerId).get(0))
+            .map(course -> toResponses(List.of(course), viewerId, true).get(0))
+            .orElseThrow(CourseReader::notFound);
+    }
+
+    /** 내가 만든 코스만 찾는다. 남의 코스는 공개했어도 404로 응답한다. */
+    public CourseResponse getMyCourse(long courseId, long userId) {
+        return courses.findWithStops(courseId)
+            .filter(course -> course.isOwnedBy(userId))
+            .map(course -> toResponses(List.of(course), userId, true).get(0))
             .orElseThrow(CourseReader::notFound);
     }
 
@@ -96,7 +79,7 @@ public class CourseReader {
     }
 
     /** 코스마다 따로 묻지 않도록 필요한 값을 한 번에 모아서 붙인다. */
-    private List<CourseResponse> toResponses(List<Course> found, Long viewerId) {
+    private List<CourseResponse> toResponses(List<Course> found, Long viewerId, boolean withContent) {
         if (found.isEmpty()) return List.of();
 
         Map<Long, Course> sources = courses.findAllById(
@@ -111,14 +94,15 @@ public class CourseReader {
 
         return found.stream().map(course -> {
             Course source = sources.get(course.getSourceCourseId());
+            String introduction = Objects.requireNonNullElse(course.getIntroduction(), "");
             boolean showTips = course.isTipPublic() || course.isOwnedBy(viewerId);
             return new CourseResponse(
-                course.getId(), course.getTitle(), Objects.requireNonNullElse(course.getIntroduction(), ""),
+                course.getId(), course.getTitle(), withContent ? introduction : RichContent.preview(introduction), withContent ? course.getContent() : null,
                 course.getTransport(), course.getEstimatedMinutes(),
                 course.getTags().stream().map(CourseTag::getName).toList(),
                 authors.get(course.getUserId()),
                 course.getStops().stream().map(stop -> toStop(stop, showTips)).toList(),
-                course.getCoverImageUrl(), course.getVisitedOn(), course.isPublic(), course.isTipPublic(),
+                course.getCoverImageId(), course.getCreatedAt(), course.getVisitedOn(), course.isPublic(), course.isTipPublic(),
                 course.getViewCount(), likes.getOrDefault(course.getId(), 0L), liked.contains(course.getId()),
                 takers.getOrDefault(course.getId(), 0L),
                 source == null ? null
@@ -137,7 +121,7 @@ public class CourseReader {
     private static StopResponse toStop(CourseStop stop, boolean showTip) {
         var bakery = stop.getBakery();
         return new StopResponse(
-            bakery.getId(), bakery.getName(), bakery.getDistrict(), bakery.getLatitude(), bakery.getLongitude(),
+            bakery.getId(), bakery.getName(), bakery.getRegion(), bakery.getDistrict(), bakery.getLatitude(), bakery.getLongitude(),
             stop.getTransportToNext(), stop.getTravelMinutesToNext(),
             toText(stop.getArrivedAt()), stop.getWaitMinutes(),
             showTip && stop.getTip() != null ? stop.getTip() : "");
@@ -148,7 +132,7 @@ public class CourseReader {
         var bakery = stop.getBakery();
         return new TipResponse(
             course.isPublic() ? course.getId() : null, course.isPublic() ? course.getTitle() : null,
-            bakery.getId(), bakery.getName(), bakery.getDistrict(), authors.get(course.getUserId()),
+            bakery.getId(), bakery.getName(), bakery.getRegion(), bakery.getDistrict(), authors.get(course.getUserId()),
             course.getVisitedOn(), toText(stop.getArrivedAt()), stop.getWaitMinutes(), stop.getTip());
     }
 

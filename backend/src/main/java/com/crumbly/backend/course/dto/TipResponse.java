@@ -10,6 +10,7 @@ public record TipResponse(
     String courseTitle,
     long bakeryId,
     String bakeryName,
+    String region,
     String district,
     AuthorResponse author,
     LocalDate visitedOn,
