@@ -4,9 +4,12 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import com.crumbly.backend.bakery.client.PublicBakeryList.SkipReason;
+import com.crumbly.backend.bakery.client.PublicBakeryList.Skipped;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
@@ -66,13 +69,20 @@ public class PublicBakeryClient {
             received += pageItems.size();
 
             if (received >= total) {
-                return new PublicBakeryList(
-                    Set.copyOf(items.keySet()),
-                    items.values().stream().map(this::toBakery).flatMap(Optional::stream).toList());
+                return toList(items);
             }
             if (pageItems.isEmpty()) break;
         }
         throw new IllegalStateException("공공데이터 빵집 목록을 끝까지 받지 못했습니다. 받은 건수: " + received);
+    }
+
+    private PublicBakeryList toList(Map<String, JsonNode> items) {
+        var bakeries = new ArrayList<PublicBakery>();
+        var skipped = new ArrayList<Skipped>();
+        for (JsonNode item : items.values()) {
+            toBakery(item).ifPresentOrElse(bakeries::add, () -> skipped.add(toSkipped(item)));
+        }
+        return new PublicBakeryList(Set.copyOf(items.keySet()), bakeries, skipped);
     }
 
     private JsonNode fetchPage(int page) {
@@ -135,6 +145,14 @@ public class PublicBakeryClient {
             readId(item), name.get(), address.get(), place.get().region(), place.get().district(),
             readText(item, "TELNO").orElse(null),
             location.get().latitude(), location.get().longitude()));
+    }
+
+    private Skipped toSkipped(JsonNode item) {
+        String name = readText(item, "BPLC_NM").orElse("");
+        String address = readText(item, "ROAD_NM_ADDR").orElse("");
+        var reason = name.isEmpty() ? SkipReason.NO_NAME
+            : KoreanAddress.parse(address).isEmpty() ? SkipReason.NO_ADDRESS : SkipReason.NO_LOCATION;
+        return new Skipped(readId(item), name, address, reason);
     }
 
     private static Optional<String> readText(JsonNode item, String... fieldNames) {

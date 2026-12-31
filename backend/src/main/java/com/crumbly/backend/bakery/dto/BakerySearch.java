@@ -1,5 +1,7 @@
 package com.crumbly.backend.bakery.dto;
 
+import com.crumbly.backend.common.LikePattern;
+
 /**
  * 빵집을 찾는 조건. 넣지 않은 조건은 보지 않는다.
  *
@@ -16,8 +18,7 @@ public record BakerySearch(String region, String keyword, String kind) {
 
     /** 띄어 쓴 낱말이 순서대로 들어 있으면 맞는다. "대전 성심당"으로 대전 중구에 있는 성심당을 찾는다. */
     public String keywordPattern() {
-        if (keyword == null) return null;
-        return "%" + keyword.replaceAll("[!%_]", "!$0").replaceAll("\\s+", "%") + "%";
+        return LikePattern.of(keyword);
     }
 
     private static String blankToNull(String value) {

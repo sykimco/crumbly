@@ -43,7 +43,7 @@ class BakeryPersistenceTest {
             owner, closing.getId(), 5, "맛있어요");
         entityManager.flush();
 
-        sync.sync(new PublicBakeryList(Set.of(open.getPublicDataId()), List.of(open.toSource())));
+        sync.sync(new PublicBakeryList(Set.of(open.getPublicDataId()), List.of(open.toSource()), List.of()));
         entityManager.flush();
         entityManager.clear();
 
@@ -54,7 +54,7 @@ class BakeryPersistenceTest {
             Long.class, courseId, closing.getId())).isEqualTo(1L);
 
         sync.sync(new PublicBakeryList(Set.of(closing.getPublicDataId(), open.getPublicDataId()),
-            List.of(closing.toSource(), open.toSource())));
+            List.of(closing.toSource(), open.toSource()), List.of()));
         entityManager.flush();
         entityManager.clear();
         assertThat(bakeries.findById(closing.getId()).orElseThrow().isClosed()).isFalse();
