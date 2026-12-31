@@ -64,7 +64,7 @@ function toCluster<T extends Coordinate>(points: T[]): Cluster<T> {
 }
 
 /** 웹 지도에서 쓰는 메르카토르 투영(EPSG:3857)의 픽셀 좌표 */
-function toWorldPixel({ latitude, longitude }: Coordinate, zoom: number) {
+export function toWorldPixel({ latitude, longitude }: Pick<Coordinate, 'latitude' | 'longitude'>, zoom: number) {
   const size = TILE_SIZE * 2 ** zoom
   const sin = Math.sin((latitude * Math.PI) / 180)
   return {

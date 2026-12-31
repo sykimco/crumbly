@@ -3,6 +3,7 @@ import { centerBesideCover } from './centerBesideCover'
 import { clusterPoints } from './clusterPoints'
 import { REGION_LABELS } from '../../lib/region'
 import { createPin, createRegionPin } from './createPin'
+import { spreadPins } from './spreadPins'
 import type { MapPoint, MapViewProps } from './MapView'
 import styles from './MapView.module.css'
 
@@ -12,7 +13,7 @@ const PLACE_ZOOM = 16
 const FIT_MARGIN = { top: 32, right: 28, bottom: 34, left: 28, maxZoom: PLACE_ZOOM }
 
 const CLUSTER_RADIUS = 56
-const PIN_SIZE = { bakery: 44, numbered: 40, selected: 60, region: 60, regionCompact: 32 }
+const PIN_SIZE = { bakery: 44, numbered: 40, selected: 60, region: 60, regionCountry: 50, regionCompact: 32 }
 /** 이만큼 확대하면 핀마다 빵집 이름을 적는다. */
 const NAME_ZOOM = 15
 /** 이보다 확대하면 핀을 묶지 않는다. */
@@ -25,6 +26,8 @@ interface Pin {
   longitude: number
   zIndex: number
   size: number
+  /** 옆 핀과 겹치지 않게 화면에서 옮길 거리(px) */
+  offset?: { x: number; y: number }
   createElement: () => HTMLElement
   onClick?: () => void
 }
@@ -54,16 +57,19 @@ function NaverMap({
   })
 
   function listRegions(zoom: number, { counts, onSelect: select }: NonNullable<MapViewProps['regions']>): Pin[] {
-    // 휴대폰처럼 지도가 작으면 더 멀리서 보게 되므로, 겹치지 않게 이름만 작게 적는다.
+    // 멀리서 볼수록 시·도가 붙으므로 핀을 줄인다. 휴대폰처럼 지도가 작으면 이름만 적는다.
     const compact = zoom < COUNTRY_ZOOM
-    const size = compact ? PIN_SIZE.regionCompact : PIN_SIZE.region
-    return Object.entries(REGION_LABELS).filter(([region]) => counts[region] > 0).map(([region, position]) => {
+    const size = compact ? PIN_SIZE.regionCompact : zoom === COUNTRY_ZOOM ? PIN_SIZE.regionCountry : PIN_SIZE.region
+    const shown = Object.entries(REGION_LABELS).filter(([region]) => counts[region] > 0)
+    const offsets = spreadPins(shown.map(([, position]) => position), zoom, size)
+    return shown.map(([region, position], index) => {
       const onClick = () => select(region)
       return {
-        key: `region:${region}:${counts[region]}:${size}`,
+        key: `region:${region}:${counts[region]}:${zoom}`,
         ...position,
         zIndex: 1,
         size,
+        offset: offsets[index],
         onClick,
         createElement: () => createRegionPin({ region, count: counts[region], size, compact, onClick }),
       }
@@ -152,7 +158,7 @@ function NaverMap({
         position: toLatLng(pin),
         zIndex: pin.zIndex,
         // CSS로 옮기면 지도가 만든 클릭 영역은 제자리에 남아 옆 핀을 가리므로 anchor로 맞춘다.
-        icon: { content: pin.createElement(), anchor: { x: pin.size / 2, y: pin.size / 2 } },
+        icon: { content: pin.createElement(), anchor: { x: pin.size / 2 - (pin.offset?.x ?? 0), y: pin.size / 2 - (pin.offset?.y ?? 0) } },
       })
       if (pin.onClick) naver.maps.Event.addListener(marker, 'click', pin.onClick)
       markers.set(pin.key, marker)
