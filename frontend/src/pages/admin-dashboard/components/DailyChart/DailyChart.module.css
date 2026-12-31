@@ -1,0 +1,69 @@
+.legend {
+  display: flex;
+  gap: 16px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.post {
+  background-color: var(--color-brand);
+}
+
+.course {
+  background-color: var(--color-bar-first);
+}
+
+.chart {
+  display: flex;
+  margin-top: 24px;
+}
+
+.day {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 180px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bar {
+  width: 36%;
+  max-width: 15px;
+  border-radius: 4px 4px 0 0;
+}
+
+.date {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+  line-height: 30px;
+}
+
+.day:last-child .date {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.max {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+  text-align: right;
+}
