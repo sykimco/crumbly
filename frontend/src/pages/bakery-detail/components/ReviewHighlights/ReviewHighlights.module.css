@@ -1,0 +1,24 @@
+.section {
+  display: grid;
+  gap: 22px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border);
+}
+
+.note {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 22px 24px;
+}
+
+.title {
+  margin-bottom: 10px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  font-weight: 700;
+}

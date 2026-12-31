@@ -1,0 +1,68 @@
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.head {
+  display: flex;
+  gap: 14px;
+  padding: 20px 10px 16px 20px;
+}
+
+.bread {
+  width: 76px;
+  height: 76px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 30px;
+  overflow-wrap: anywhere;
+}
+
+.place {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+.scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.actions {
+  padding: 0 20px 18px;
+}
+
+/* 지도가 위에 계속 보이도록 화면 아래에서 올라온다. */
+@media (max-width: 900px) {
+  .panel {
+    position: fixed;
+    z-index: 4;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 58dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+}

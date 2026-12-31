@@ -1,0 +1,26 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+}
+
+.name,
+.count {
+  display: block;
+  font-size: 15px;
+}
+
+.count {
+  color: var(--color-text-tertiary);
+}

@@ -1,69 +1,71 @@
 import { useParams } from 'react-router'
 import { getBakeryDetail } from '../../features/bakery/api'
+import BreadTile from '../../features/bakery/components/BreadTile/BreadTile'
+import RatingSummary from '../../features/bakery/components/RatingSummary/RatingSummary'
 import { getReviews } from '../../features/bakery/reviewApi'
+import { averageRating, summarizeReviews } from '../../features/bakery/summarizeReviews'
 import type { BakeryReview } from '../../features/bakery/types'
-import { getBakeryTips, getPublicCoursesWith } from '../../features/course/api'
-import CourseGrid from '../../features/course/components/CourseGrid/CourseGrid'
-import TipGrid from '../../features/course/components/TipGrid/TipGrid'
-import { toMapPoints } from '../../features/course/describe'
+import { getPublicCoursesWith } from '../../features/course/api'
 import BackLink from '../../shared/components/BackLink/BackLink'
-import MapView from '../../shared/components/MapView/MapView'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
-import SectionTitle from '../../shared/components/SectionTitle/SectionTitle'
 import { useAsync } from '../../shared/hooks/useAsync'
-import BakeryHero from './components/BakeryHero/BakeryHero'
+import { BREADS } from '../../shared/lib/bread'
+import { formatPlace } from '../../shared/lib/region'
+import BakerySideCard from './components/BakerySideCard/BakerySideCard'
+import PassingCourses from './components/PassingCourses/PassingCourses'
+import ReviewHighlights from './components/ReviewHighlights/ReviewHighlights'
 import ReviewSection from './components/ReviewSection/ReviewSection'
 import styles from './BakeryDetailPage.module.css'
 
 async function loadPage(bakeryId: number, signal: AbortSignal) {
-  const [detail, tips, courses, reviews] = await Promise.all([
+  const [detail, courses, reviews] = await Promise.all([
     getBakeryDetail(bakeryId, signal),
-    getBakeryTips(bakeryId),
     getPublicCoursesWith(bakeryId),
     getReviews(bakeryId, signal),
   ])
-  return { detail, tips, courses, reviews }
+  return { detail, courses, reviews }
 }
 
+/** 왼쪽에서 리뷰와 코스를 읽고, 오른쪽에서 위치를 보며 코스에 담는다. */
 function BakeryDetailPage() {
   const { bakeryId = '' } = useParams()
   const { data, failed, setData } = useAsync((signal) => loadPage(Number(bakeryId), signal), bakeryId)
 
   if (!data) return <PageStatus failed={failed} failedMessage="빵집 정보를 불러오지 못했어요." />
 
-  const { detail, tips, courses, reviews } = data
+  const { detail, courses, reviews } = data
+  const summary = summarizeReviews(reviews)
+  const topKind = summary.kinds[0]?.label ?? null
 
   async function handleReviewsChange(next: BakeryReview[]) {
-    setData({ detail, tips, courses, reviews: next })
-    // 평균 대기시간은 다녀온 기록까지 더해 서버가 계산하므로 다시 받는다. 못 받으면 예전 값을 둔다.
+    setData({ detail, courses, reviews: next })
+    // 평균 대기시간은 서버가 계산하므로 다시 받는다. 못 받으면 예전 값을 둔다.
     try {
-      setData({ detail: await getBakeryDetail(detail.bakeryId), tips, courses, reviews: next })
+      setData({ detail: await getBakeryDetail(detail.bakeryId), courses, reviews: next })
     } catch {
       // 리뷰는 이미 저장됐다.
     }
   }
 
   return (
-    <div className="container">
-      <BackLink to="/bakery-explore">빵집</BackLink>
-      <BakeryHero bakery={detail} reviews={reviews} />
-      <div className={styles.map}><MapView label={`${detail.name} 위치`} points={toMapPoints([detail])} /></div>
-
-      {tips.length > 0 && (
-        <section className={styles.section} aria-labelledby="tips-title">
-          <SectionTitle id="tips-title">다녀온 사람의 한 줄</SectionTitle>
-          <TipGrid tips={tips} />
-        </section>
-      )}
-
-      <ReviewSection key={detail.bakeryId} bakeryId={detail.bakeryId} reviews={reviews} onChange={handleReviewsChange} />
-
-      {courses.length > 0 && (
-        <section className={styles.section} aria-labelledby="bakery-courses-title">
-          <SectionTitle id="bakery-courses-title">이 빵집이 들어간 코스</SectionTitle>
-          <CourseGrid courses={courses} />
-        </section>
-      )}
+    <div className={`container ${styles.page}`}>
+      <BackLink to="/bakery-explore">빵집 찾기</BackLink>
+      <div className={styles.columns}>
+        <header className={styles.head}>
+          <BreadTile kind={topKind} breadSize={78} className={styles.bread} />
+          <div>
+            <p className={styles.place}>{formatPlace(detail)}{topKind && ` · ${BREADS[topKind].label}`}</p>
+            <h1 className={styles.name}>{detail.name}</h1>
+            <RatingSummary rating={averageRating(reviews)} reviewCount={reviews.length} />
+          </div>
+        </header>
+        <div className={styles.side}><BakerySideCard bakery={detail} /></div>
+        <div className={styles.main}>
+          <ReviewHighlights summary={summary} reviewCount={reviews.length} />
+          <PassingCourses courses={courses} bakeryId={detail.bakeryId} />
+          <ReviewSection key={detail.bakeryId} bakeryId={detail.bakeryId} reviews={reviews} onChange={handleReviewsChange} />
+        </div>
+      </div>
     </div>
   )
 }

@@ -15,6 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -23,7 +24,7 @@ class ReviewServiceTest {
     private static final long REVIEW = 10;
     private static final long WRITER = 100;
     private static final long OTHER = 200;
-    private static final ReviewRequest FIVE_STARS = new ReviewRequest(5, List.of("soft_bread"), List.of(), "맛있어요", null);
+    private static final ReviewRequest FIVE_STARS = new ReviewRequest(5, List.of("soft_bread"), List.of(), List.of(), "맛있어요", null);
 
     private final ReviewRepository reviews = mock(ReviewRepository.class);
     private final BakeryRepository bakeries = mock(BakeryRepository.class);
@@ -51,12 +52,25 @@ class ReviewServiceTest {
     @Test
     void 남의_리뷰는_고치거나_지울_수_없다() {
         var review = new Review(WRITER, BAKERY, LocalDateTime.of(2026, 12, 31, 2, 0));
-        review.write(1, List.of(), "처음 쓴 글", null, List.of());
+        review.write(1, List.of(), "처음 쓴 글", null, List.of(), List.of());
         when(reviews.findByIdAndBakeryId(REVIEW, BAKERY)).thenReturn(Optional.of(review));
 
         assertThatThrownBy(() -> service.edit(OTHER, BAKERY, REVIEW, FIVE_STARS)).hasMessageContaining("403");
         assertThatThrownBy(() -> service.delete(OTHER, BAKERY, REVIEW)).hasMessageContaining("403");
         assertThat(review.getRating()).isEqualTo(1);
         verify(reviews, never()).delete(any());
+    }
+
+    @Test
+    void 가게의_좋은_점은_고칠_때_새로_고른_것으로_바뀌고_정해진_순서로_보인다() {
+        var review = spy(new Review(WRITER, BAKERY, LocalDateTime.of(2026, 12, 31, 2, 0)));
+        when(review.getId()).thenReturn(REVIEW);
+        review.write(4, List.of(), "처음 쓴 글", null, List.of(), List.of(ShopPoint.CLEAN));
+        when(reviews.findByIdAndBakeryId(REVIEW, BAKERY)).thenReturn(Optional.of(review));
+
+        var edited = service.edit(WRITER, BAKERY, REVIEW,
+            new ReviewRequest(5, List.of(), List.of(), List.of(ShopPoint.PARKING, ShopPoint.VARIETY), "다시 쓴 글", null));
+
+        assertThat(edited.shopPoints()).containsExactly(ShopPoint.VARIETY, ShopPoint.PARKING);
     }
 }

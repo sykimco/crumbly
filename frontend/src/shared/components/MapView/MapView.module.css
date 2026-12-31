@@ -4,6 +4,8 @@
   width: 100%;
   height: 100%;
   background-color: var(--color-surface-soft);
+  /* 핀의 z-index가 지도 위에 띄운 카드보다 높아지지 않게 가둔다. */
+  isolation: isolate;
 }
 
 .message {

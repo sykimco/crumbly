@@ -1,7 +1,12 @@
 .section {
-  margin-top: 72px;
+  scroll-margin-top: 20px;
 }
 
 .written {
+  margin-top: 18px;
+}
+
+.more {
+  width: 100%;
   margin-top: 24px;
 }

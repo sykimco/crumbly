@@ -5,7 +5,15 @@ import styles from './RatingInput.module.css'
 
 const SCORES = [1, 2, 3, 4, 5]
 
-function RatingInput({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+interface RatingInputProps {
+  /** 0이면 아직 고르지 않았다. */
+  value: number
+  onChange: (value: number) => void
+  /** 별만 보여준다. */
+  compact?: boolean
+}
+
+function RatingInput({ value, onChange, compact = false }: RatingInputProps) {
   return (
     <div className={styles.input} role="group" aria-label="별점">
       {SCORES.map((score) => (
@@ -19,7 +27,7 @@ function RatingInput({ value, onChange }: { value: number; onChange: (value: num
           onClick={() => onChange(score)}
         />
       ))}
-      <span className={styles.text}>{value > 0 ? `${value}점` : '별점을 골라주세요'}</span>
+      {!compact && <span className={styles.text}>{value > 0 ? `${value}점` : '별점을 골라주세요'}</span>}
     </div>
   )
 }

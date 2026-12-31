@@ -1,4 +1,5 @@
 import starIcon from '../../../../assets/icons/star-filled.svg'
+import { SHOP_POINTS } from '../../../../features/bakery/shopPoints'
 import type { BakeryReview, ReviewInput } from '../../../../features/bakery/types'
 import { describeWait } from '../../../../features/course/describe'
 import EditablePost from '../../../../shared/components/EditablePost/EditablePost'
@@ -16,7 +17,7 @@ interface ReviewItemProps {
 }
 
 function ReviewItem({ review, mine, onEdit, onDelete }: ReviewItemProps) {
-  const { author, rating, kinds, traits, text, waitMinutes, writtenOn, edited } = review
+  const { author, rating, kinds, traits, shopPoints, text, waitMinutes, writtenOn, edited } = review
   return (
     <EditablePost
       author={author}
@@ -30,7 +31,7 @@ function ReviewItem({ review, mine, onEdit, onDelete }: ReviewItemProps) {
           {waitMinutes !== null && <span className={styles.wait}>{describeWait(waitMinutes)}</span>}
         </span>
       )}
-      tags={[...kinds.map((kind) => BREADS[kind].label), ...traits]}
+      tags={[...kinds.map((kind) => BREADS[kind].label), ...traits, ...shopPoints.map((point) => SHOP_POINTS[point])]}
       mine={mine}
       deleteTitle="리뷰를 삭제할까요?"
       deleteMessage="별점과 평균 대기시간에서도 빠져요. 삭제한 리뷰는 되돌릴 수 없어요."

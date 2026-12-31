@@ -4,6 +4,8 @@ import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,6 +15,8 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -68,6 +72,15 @@ public class Review {
     @BatchSize(size = 100)
     private Set<ReviewTag> traits = new LinkedHashSet<>();
 
+    /** 가게의 좋은 점. 고르지 않았으면 비어 있다. */
+    @ElementCollection
+    @CollectionTable(name = "review_shop_point", joinColumns = @JoinColumn(name = "review_id"))
+    @Column(name = "point", nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @BatchSize(size = 100)
+    private Set<ShopPoint> shopPoints = new HashSet<>();
+
     protected Review() {
     }
 
@@ -77,7 +90,10 @@ public class Review {
         this.createdAt = createdAt;
     }
 
-    public void write(int rating, Collection<String> kinds, String text, Integer waitMinutes, Collection<ReviewTag> traits) {
+    public void write(
+            int rating, Collection<String> kinds, String text, Integer waitMinutes,
+            Collection<ReviewTag> traits, Collection<ShopPoint> shopPoints
+    ) {
         this.rating = BigDecimal.valueOf(rating);
         this.kinds.clear();
         this.kinds.addAll(kinds);
@@ -85,6 +101,8 @@ public class Review {
         this.waitMinutes = waitMinutes;
         this.traits.clear();
         this.traits.addAll(traits);
+        this.shopPoints.clear();
+        this.shopPoints.addAll(shopPoints);
     }
 
     public void markEdited(LocalDateTime editedAt) {
@@ -129,5 +147,9 @@ public class Review {
 
     public Set<ReviewTag> getTraits() {
         return traits;
+    }
+
+    public Set<ShopPoint> getShopPoints() {
+        return shopPoints;
     }
 }

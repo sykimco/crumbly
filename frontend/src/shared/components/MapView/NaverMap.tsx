@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
+import { centerBesideCover } from './centerBesideCover'
 import { clusterPoints } from './clusterPoints'
 import { REGION_LABELS } from '../../lib/region'
 import { createPin, createRegionPin } from './createPin'
@@ -30,7 +31,7 @@ interface Pin {
 
 /** 네이버 지도를 만들고 props와 맞춘다. 스크립트를 다 불러온 뒤에만 그려야 한다. */
 function NaverMap({
-  label, points, route, selectedId, onSelect, regions, onBoundsChange, fitKey = 0,
+  label, points, route, selectedId, onSelect, regions, focus, onBoundsChange, fitKey = 0,
 }: MapViewProps) {
   const elementRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<naver.maps.Map | null>(null)
@@ -200,6 +201,19 @@ function NaverMap({
   useEffect(() => {
     if (mapRef.current) drawPins(mapRef.current)
   }, [selectedId])
+
+  const focusId = focus?.id
+  const revealFocused = useEffectEvent((map: naver.maps.Map) => {
+    const point = points.find(({ id }) => id === focus?.id)
+    const cover = focus?.cover.current?.getBoundingClientRect()
+    if (!point || !cover || !elementRef.current) return
+    const center = centerBesideCover(point, elementRef.current.getBoundingClientRect(), cover, map.getBounds() as naver.maps.LatLngBounds)
+    if (center) map.panTo(toLatLng(center))
+  })
+
+  useEffect(() => {
+    if (mapRef.current && focusId !== undefined) revealFocused(mapRef.current)
+  }, [focusId])
 
   const listLegs = useEffectEvent(() => (route ?? []).map(({ path }, index) => ({
     path: (path.length > 1 ? path : points.slice(index, index + 2)).map(toLatLng),

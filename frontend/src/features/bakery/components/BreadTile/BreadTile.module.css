@@ -1,0 +1,8 @@
+.tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-image);
+  background-color: var(--color-tile-cream);
+}

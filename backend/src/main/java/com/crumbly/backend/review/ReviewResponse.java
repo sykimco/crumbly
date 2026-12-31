@@ -11,6 +11,7 @@ public record ReviewResponse(
     int rating,
     List<String> kinds,
     List<String> traits,
+    List<ShopPoint> shopPoints,
     String text,
     /** 기다린 시간(분). 적지 않았으면 null */
     Integer waitMinutes,
