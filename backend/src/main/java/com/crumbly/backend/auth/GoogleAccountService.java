@@ -43,11 +43,12 @@ public class GoogleAccountService {
 
     public Optional<Member> find(String subject) {
         return jdbc.query("""
-            SELECT u.id, u.nickname
+            SELECT u.id, u.nickname, u.avatar, u.profile_image_url
             FROM users u
             JOIN user_social_account a ON a.user_id = u.id
             WHERE a.provider = 'google' AND a.provider_user_id = ?
-            """, (row, index) -> new Member(row.getLong("id"), row.getString("nickname")),
+            """, (row, index) -> new Member(
+                row.getLong("id"), row.getString("nickname"), row.getString("avatar"), row.getString("profile_image_url")),
             subject).stream().findFirst();
     }
 
@@ -93,5 +94,5 @@ public class GoogleAccountService {
         }
     }
 
-    public record Member(long id, String nickname) {}
+    public record Member(long id, String nickname, String avatar, String photoUrl) {}
 }
