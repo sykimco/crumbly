@@ -49,6 +49,10 @@ public class Review {
     @Column(name = "review_content", nullable = false, columnDefinition = "TEXT")
     private String text;
 
+    /** 기다린 시간(분). 적지 않았으면 null */
+    @Column(name = "wait_minutes")
+    private Integer waitMinutes;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -73,11 +77,12 @@ public class Review {
         this.createdAt = createdAt;
     }
 
-    public void write(int rating, Collection<String> kinds, String text, Collection<ReviewTag> traits) {
+    public void write(int rating, Collection<String> kinds, String text, Integer waitMinutes, Collection<ReviewTag> traits) {
         this.rating = BigDecimal.valueOf(rating);
         this.kinds.clear();
         this.kinds.addAll(kinds);
         this.text = text;
+        this.waitMinutes = waitMinutes;
         this.traits.clear();
         this.traits.addAll(traits);
     }
@@ -108,6 +113,10 @@ public class Review {
 
     public String getText() {
         return text;
+    }
+
+    public Integer getWaitMinutes() {
+        return waitMinutes;
     }
 
     public LocalDateTime getCreatedAt() {

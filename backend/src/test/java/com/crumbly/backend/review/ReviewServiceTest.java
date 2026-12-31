@@ -23,7 +23,7 @@ class ReviewServiceTest {
     private static final long REVIEW = 10;
     private static final long WRITER = 100;
     private static final long OTHER = 200;
-    private static final ReviewRequest FIVE_STARS = new ReviewRequest(5, List.of("soft_bread"), List.of(), "맛있어요");
+    private static final ReviewRequest FIVE_STARS = new ReviewRequest(5, List.of("soft_bread"), List.of(), "맛있어요", null);
 
     private final ReviewRepository reviews = mock(ReviewRepository.class);
     private final BakeryRepository bakeries = mock(BakeryRepository.class);
@@ -51,7 +51,7 @@ class ReviewServiceTest {
     @Test
     void 남의_리뷰는_고치거나_지울_수_없다() {
         var review = new Review(WRITER, BAKERY, LocalDateTime.of(2026, 12, 31, 2, 0));
-        review.write(1, List.of(), "처음 쓴 글", List.of());
+        review.write(1, List.of(), "처음 쓴 글", null, List.of());
         when(reviews.findByIdAndBakeryId(REVIEW, BAKERY)).thenReturn(Optional.of(review));
 
         assertThatThrownBy(() -> service.edit(OTHER, BAKERY, REVIEW, FIVE_STARS)).hasMessageContaining("403");

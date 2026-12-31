@@ -12,6 +12,8 @@ public record ReviewResponse(
     List<String> kinds,
     List<String> traits,
     String text,
+    /** 기다린 시간(분). 적지 않았으면 null */
+    Integer waitMinutes,
     LocalDate writtenOn,
     boolean edited
 ) {

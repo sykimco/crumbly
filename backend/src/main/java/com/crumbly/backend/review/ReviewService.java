@@ -72,7 +72,8 @@ public class ReviewService {
     }
 
     private void write(Review review, ReviewRequest request) {
-        review.write(request.rating(), request.kinds(), request.text().strip(), findOrCreateTags(request.traits()));
+        review.write(
+            request.rating(), request.kinds(), request.text().strip(), request.waitMinutes(), findOrCreateTags(request.traits()));
     }
 
     private List<ReviewTag> findOrCreateTags(Collection<String> names) {
@@ -102,7 +103,7 @@ public class ReviewService {
 
     private static ReviewResponse toResponse(Review review, Map<Long, AuthorResponse> authors) {
         return new ReviewResponse(review.getId(), authors.get(review.getUserId()), review.getRating(), inOrder(review.getKinds()),
-            review.getTraits().stream().map(ReviewTag::getName).toList(), review.getText(),
+            review.getTraits().stream().map(ReviewTag::getName).toList(), review.getText(), review.getWaitMinutes(),
             review.getCreatedAt().toLocalDate(), review.getEditedAt() != null);
     }
 
