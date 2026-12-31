@@ -3,6 +3,7 @@ package com.crumbly.backend.user;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import com.crumbly.backend.common.ValidBreadKind;
 
 import java.util.List;
 
@@ -10,10 +11,9 @@ import java.util.List;
 public record ProfileRequest(
     /** 앞뒤에 빈칸이 없는 한 줄 */
     @NotNull @Size(min = 2, max = 10) @Pattern(regexp = "\\S.*\\S") String nickname,
-    @NotNull @Pattern(regexp = BREAD) String avatar,
+    @NotNull @ValidBreadKind String avatar,
     @NotNull @Size(max = 100) String introduction,
-    @NotNull @Size(max = 3) List<@NotNull @Pattern(regexp = BREAD) String> favoriteBreads,
+    @NotNull @Size(max = 3) List<@NotNull @ValidBreadKind String> favoriteBreads,
     @NotNull @Size(max = 5) List<@NotNull @Pattern(regexp = "[^#\\s,]{1,10}") String> traits
 ) {
-    private static final String BREAD = "morning|campagne|pastry|snack|cookie|cake";
 }
