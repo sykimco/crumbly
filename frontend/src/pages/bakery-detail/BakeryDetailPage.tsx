@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
-import { getBakeryDetail, getBakeryReviews } from '../../features/bakery/api'
+import { getBakeryDetail } from '../../features/bakery/api'
+import { getReviews } from '../../features/bakery/reviewApi'
 import type { BakeryReview } from '../../features/bakery/types'
 import { getBakeryTips, getPublicCoursesWith } from '../../features/course/api'
 import CourseGrid from '../../features/course/components/CourseGrid/CourseGrid'
@@ -16,12 +17,13 @@ import ReviewSection from './components/ReviewSection/ReviewSection'
 import styles from './BakeryDetailPage.module.css'
 
 async function loadPage(bakeryId: number, signal: AbortSignal) {
-  const [detail, tips, courses] = await Promise.all([
+  const [detail, tips, courses, reviews] = await Promise.all([
     getBakeryDetail(bakeryId, signal),
     getBakeryTips(bakeryId),
     getPublicCoursesWith(bakeryId),
+    getReviews(bakeryId, signal),
   ])
-  return { detail, tips, courses, reviews: await getBakeryReviews(detail.name) }
+  return { detail, tips, courses, reviews }
 }
 
 function BakeryDetailPage() {
@@ -32,8 +34,8 @@ function BakeryDetailPage() {
 
   const { detail, tips, courses, reviews } = data
 
-  function handleReviewAdd(review: BakeryReview) {
-    if (data) setData({ ...data, reviews: [review, ...data.reviews] })
+  function handleReviewsChange(next: BakeryReview[]) {
+    if (data) setData({ ...data, reviews: next })
   }
 
   return (
@@ -49,7 +51,7 @@ function BakeryDetailPage() {
         </section>
       )}
 
-      <ReviewSection key={detail.bakeryId} bakeryName={detail.name} reviews={reviews} onAdd={handleReviewAdd} />
+      <ReviewSection key={detail.bakeryId} bakeryId={detail.bakeryId} reviews={reviews} onChange={handleReviewsChange} />
 
       {courses.length > 0 && (
         <section className={styles.section} aria-labelledby="bakery-courses-title">

@@ -12,11 +12,20 @@ import styles from './ReviewForm.module.css'
 type Picks = Omit<ReviewInput, 'text'>
 
 /** 별점 0은 아직 고르지 않았다는 뜻이다. */
-const EMPTY: Picks = { rating: 0, kind: null, traits: [] }
+const EMPTY: Picks = { rating: 0, kinds: [], traits: [] }
+
+interface ReviewFormProps {
+  /** 이미 쓴 리뷰를 고칠 때의 원래 리뷰 */
+  initial?: ReviewInput
+  onCancel?: () => void
+  /** 저장했으면 true */
+  onSubmit: (input: ReviewInput) => Promise<boolean>
+}
 
 /** 별점과 글은 꼭 적고, 빵 종류와 특징은 골라도 되고 안 골라도 된다. */
-function ReviewForm({ onSubmit }: { onSubmit: (input: ReviewInput) => Promise<boolean> }) {
-  const [picks, setPicks] = useState(EMPTY)
+function ReviewForm({ initial, onCancel, onSubmit }: ReviewFormProps) {
+  const [picks, setPicks] = useState<Picks>(
+    initial ? { rating: initial.rating, kinds: initial.kinds, traits: initial.traits } : EMPTY)
   const change = (next: Partial<Picks>) => setPicks((current) => ({ ...current, ...next }))
 
   async function handleSubmit(text: string) {
@@ -26,16 +35,24 @@ function ReviewForm({ onSubmit }: { onSubmit: (input: ReviewInput) => Promise<bo
   }
 
   return (
-    <Composer label="리뷰 쓰기" placeholder="어떤 빵이 맛있었는지 알려주세요." ready={picks.rating > 0} onSubmit={handleSubmit}>
+    <Composer
+      label={initial ? '리뷰 고치기' : '리뷰 쓰기'}
+      placeholder="어떤 빵이 맛있었는지 알려주세요."
+      initialText={initial?.text}
+      submitLabel={initial ? '저장' : '등록'}
+      ready={picks.rating > 0}
+      onCancel={onCancel}
+      onSubmit={handleSubmit}
+    >
       <div className={styles.fields}>
         <RatingInput value={picks.rating} onChange={(rating) => change({ rating })} />
-        <Field label="어떤 빵을 먹었나요?" note="선택">
+        <Field label="어떤 빵을 먹었나요?" note="여러 개 고를 수 있어요 · 선택">
           <ChoiceGrid
             label="먹은 빵 종류"
             options={BREAD_OPTIONS}
-            selected={picks.kind ? [picks.kind] : []}
-            max={1}
-            onChange={([kind = null]) => change({ kind })}
+            selected={picks.kinds}
+            max={BREAD_OPTIONS.length}
+            onChange={(kinds) => change({ kinds })}
           />
         </Field>
         <Field label="어땠나요?" note={`${picks.traits.length} / ${MAX_TRAITS} · 선택`}>

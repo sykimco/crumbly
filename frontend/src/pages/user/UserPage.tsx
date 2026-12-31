@@ -5,7 +5,7 @@ import { useSession } from '../../features/auth/session'
 import { getBakeryTips, getPublicCoursesOf } from '../../features/course/api'
 import CourseGrid from '../../features/course/components/CourseGrid/CourseGrid'
 import TipGrid from '../../features/course/components/TipGrid/TipGrid'
-import { getMyProfile, getUser, setFollowing } from '../../features/user/api'
+import { getUser, setFollowing } from '../../features/user/api'
 import FollowButton from '../../features/user/components/FollowButton/FollowButton'
 import ProfileHero from '../../features/user/components/ProfileHero/ProfileHero'
 import ButtonLink from '../../shared/components/Button/ButtonLink'
@@ -18,9 +18,9 @@ import styles from './UserPage.module.css'
 
 type Tab = 'courses' | 'tips'
 
-async function loadPage(userId: number, isMe: boolean) {
+async function loadPage(userId: number) {
   const [user, courses, tips] = await Promise.all([
-    isMe ? getMyProfile() : getUser(userId), getPublicCoursesOf(userId), getBakeryTips(),
+    getUser(userId), getPublicCoursesOf(userId), getBakeryTips(),
   ])
   return { user, courses, tips: tips.filter((tip) => tip.author.userId === userId) }
 }
@@ -31,7 +31,7 @@ function UserPage() {
   const requireLogin = useRequireLogin()
   const { profile } = useSession()
   const isMe = profile?.id === Number(userId)
-  const { data, failed, setData } = useAsync(() => loadPage(Number(userId), isMe), `${userId}/${profile?.id}`)
+  const { data, failed, setData } = useAsync(() => loadPage(Number(userId)), `${userId}/${profile?.id}`)
   const [tab, setTab] = useState<Tab>('courses')
 
   if (!data) return <PageStatus failed={failed} failedMessage="사용자를 찾을 수 없어요." />
@@ -55,7 +55,7 @@ function UserPage() {
         />
         {isMe
           ? <ButtonLink variant="secondary" to="/mypage">마이페이지</ButtonLink>
-          : <FollowButton nickname={user.nickname} following={profile !== null && user.isFollowing} onChange={handleFollow} />}
+          : <FollowButton nickname={user.nickname} following={user.isFollowing} onChange={handleFollow} />}
       </ProfileHero>
 
       <div className={`container-inline ${styles.content}`}>

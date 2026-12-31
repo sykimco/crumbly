@@ -16,5 +16,8 @@ export interface UserProfile extends Profile {
   isFollowing: boolean
 }
 
+/** 팔로워와 팔로잉 목록의 한 사람 */
+export type Person = Author & Pick<UserProfile, 'introduction' | 'isFollowing'>
+
 /** 프로필 화면에서 고칠 수 있는 것. 사진 올리기는 아직 없다. */
 export type ProfileInput = Omit<Profile, 'userId' | 'photoUrl'>
