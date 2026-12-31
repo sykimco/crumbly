@@ -13,7 +13,7 @@ interface MegaMenuProps {
 function MegaMenu({ name, onSelect }: MegaMenuProps) {
   return (
     <div className={styles.panel}>
-      <div className={styles.inner}>
+      <div className={`${styles.inner} ${name === 'course' ? styles.courseInner : ''}`}>
         {MENUS[name].groups.map((group) => <LinkGroup key={group.title} group={group} onSelect={onSelect} />)}
         {name === 'bakery' && (
           <div className={styles.group}>
@@ -36,7 +36,7 @@ function LinkGroup({ group, onSelect }: { group: MenuGroup; onSelect: () => void
   return (
     <div className={styles.group}>
       <p className={styles.title}>{group.title}</p>
-      <ul className={styles.links}>
+      <ul className={`${styles.links} ${group.title === '코스 보기' ? styles.courseLinks : ''}`}>
         {group.links.map(({ icon, label, description, to }) => (
           <li key={label}>
             <Link to={to} className={styles.link} onClick={onSelect}>
