@@ -55,7 +55,7 @@ shadows:
 layout:
   header: "높이 90px, 최대 폭 1280px; 640px 이하 두 줄"
   content: "최대 폭 1200px, 좌우 여백 40px; 640px 이하 20px"
-  content-exceptions: "홈 1280px, 전체 코스와 코스 상세 1120px"
+  content-exceptions: "홈 1280px, 전체 코스 1120px"
   course-grid: "auto-fill, 최소 300px; 간격 40px 24px"
   bakery-panel: "405px"
   breakpoints: "640px, 900px, 960px"
@@ -73,7 +73,7 @@ components:
 
 화면을 만들거나 고칠 때 따르는 기준이다. 위 frontmatter의 값은 `frontend/src/shared/styles/variables.css`와 공통 컴포넌트에 적용되어 있다.
 
-시안: [Crumbly 화면 개편 시안](https://claude.ai/artifact/AL6DGLd9EXNt2kqNzRTJqR)의 "구석구석 토큰 적용" 페이지 (공유를 켜기 전에는 만든 사람만 볼 수 있다). 화면 구성은 한국관광공사 대한민국 구석구석을 참고했고, 색은 Crumbly 로고의 갈색에서 시작했다.
+시안: [Crumbly 화면 개편 시안](https://claude.ai/artifact/AL6DGLd9EXNt2kqNzRTJqR)의 "구석구석 토큰 적용" 페이지. 코스 찾기, 빵집 찾기, 커뮤니티는 그 뒤에 새로 정해서 코드가 기준이다 (공유를 켜기 전에는 만든 사람만 볼 수 있다). 화면 구성은 한국관광공사 대한민국 구석구석을 참고했고, 색은 Crumbly 로고의 갈색에서 시작했다.
 
 ## 기준 파일과 화면 범위
 
@@ -84,23 +84,20 @@ components:
 - 헤더와 화면 틀: `app/layouts/`
 - 화면 하나에서만 쓰는 스타일: 그 화면이나 컴포넌트의 `*.module.css`
 
-| 시안 | 화면 | 라우트 |
+| 화면 | 폴더 | 라우트 |
 | --- | --- | --- |
-| A 홈 | `pages/home` | `/` |
-| B, C 메뉴, D 담은 빵집 | `app/layouts/Header` | 모든 화면 |
-| E 전체 코스 | `pages/course-list` | `/course/explore` |
-| F 인기 코스 | `pages/course-popular` | `/course/popular` |
-| G 동네별 코스 | `pages/course-district` | `/course/district` |
-| H 이동수단별 코스 | `pages/course-transport` | `/course/transport` |
-| I 코스 상세 | `pages/course-detail` | `/course/:courseId` |
-| J 빵집 지도 | `pages/bakery-list` | `/bakery-explore` |
-| K 빵집 상세 | `pages/bakery-detail` | `/bakery-detail/:bakeryId` |
-| L 다녀온 사람의 한 줄 | `pages/bakery-tips` | `/bakery-tips` |
-| M 내 코스 | `pages/my-courses` | `/course/my`, `/course/my?tab=visited` |
-| N 코스 만들기 | `pages/course-editor` | `/course/create`, `/course/my/:courseId/edit` |
-| O 마이페이지 | `pages/my-page` | `/mypage` |
-| P 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
-| Q 다른 사람 | `pages/user` | `/user/:userId` |
+| 코스 찾기(홈) | `pages/course-home` | `/` |
+| 코스 상세 | `pages/course-detail` | `/course/:courseId` |
+| 빵집 찾기 | `pages/bakery-list` | `/bakery-explore` |
+| 빵집 상세 | `pages/bakery-detail` | `/bakery-detail/:bakeryId` |
+| 커뮤니티 | `pages/community` | `/community` |
+| 글 상세 | `pages/post-detail` | `/user/:userId/feed/:postId` |
+| 글쓰기·수정 | `pages/post-write` | `/community/write`, `/user/:userId/feed/:postId/edit` |
+| 코스 만들기 | `pages/course-editor` | `/course/create`, `/course/my/:courseId/edit` |
+| 마이페이지 | `pages/my-page`, `pages/my-follows`, `pages/my-favorites` | `/mypage`, `/mypage/follows`, `/mypage/favorites` |
+| 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
+| 다른 사람 | `pages/user` | `/user/:userId` |
+| 헤더 | `app/layouts/Header` | 모든 화면 |
 
 갈 코스 상세(`pages/plan-detail`), 다녀온 기록(`pages/course-record`), 로그인(`features/auth`, `pages/auth`)은 새 시안이 없어서 같은 토큰과 컴포넌트로 맞췄다. 오류 화면과 없는 주소 화면(`pages/error`)도 마찬가지다.
 
@@ -110,6 +107,7 @@ components:
 - **크림색 구역으로 나누기**: 화면 위쪽의 프로필과 한 줄 소개, 요약, 빈 상태는 `surface-wash`로 칠한다. 카드를 여러 겹 겹치지 않는다.
 - **번호는 하나로 이어지게**: 목록의 방문 번호와 지도 핀의 번호를 항상 맞춘다. 순서를 바꾸면 둘이 함께 바뀐다.
 - **기다린 시간을 먼저**: 다녀온 사람의 한 줄은 기다린 시간을 카드 맨 위에 둔다. 바로 입장은 `no-wait` 초록이며 글자로도 적는다.
+- **빵집의 대기는 평균으로**: 빵집 목록과 상세에는 리뷰와 공개한 다녀온 기록의 대기시간을 합친 평균을 적는다. 상세에는 기록이 몇 개인지 함께 적는다.
 - **모르는 값은 비우기**: 적지 않은 시각, 대기, 별점을 0이나 추정값으로 채우지 않는다.
 
 ## Colors
@@ -138,9 +136,11 @@ components:
 
 ## Layout
 
-헤더에는 로고, 메뉴(코스, 빵집, 내 코스), 담은 빵집·지도·마이페이지 아이콘을 둔다. 코스와 빵집은 누르면 아래로 넓게 펼쳐지고 뒤 화면을 어둡게 한다. Esc나 바깥을 누르면 닫힌다. 지금 보는 메뉴는 갈색 글자와 아래 2px 선으로 표시한다.
+헤더는 화면 폭 전체를 쓴다. 왼쪽에 로고와 메뉴(코스 찾기, 빵집 찾기, 커뮤니티), 오른쪽에 검색, 담은 빵집, 알림, 내 프로필 그림을 둔다. 메뉴는 펼치지 않고 바로 화면으로 간다. 프로필 그림을 누르면 마이페이지와 로그아웃 메뉴가 펼쳐진다. 지금 보는 메뉴는 갈색 글자와 아래 2px 선으로 표시한다.
 
-- 900px 이하: 두 단으로 나눈 화면과 펼친 메뉴를 한 단으로 바꾼다. 지도 화면은 지도가 위로 올라간다.
+코스 찾기와 빵집 찾기는 문장으로 조건을 고른다("전국에서 어떻게든 시간 상관없이 다녀올 빵지순례"). 문장 뒤에 배경색을 깔지 않는다. 고른 조건은 주소에 두어 링크로 보낼 수 있게 한다.
+
+- 900px 이하: 두 단으로 나눈 화면을 한 단으로 바꾼다. 지도 화면은 지도가 위로 올라간다.
 - 960px 이하: 코스 만들기, 기록, 프로필 수정의 오른쪽 칸이 아래로 내려간다.
 - 640px 이하: 헤더 메뉴를 둘째 줄로 내리고 양 끝을 맞춘다. 본문 여백은 20px이다.
 
@@ -153,16 +153,18 @@ components:
 | 하는 일 | 컴포넌트 |
 | --- | --- |
 | 화면 제목, 소제목 | `PageHeader`, `SectionTitle`, `BackLink`, `MoreLink` |
-| 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton`, `CopyLinkButton` |
+| 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton`, `CopyLinkButton`, `LikeButton`, `CommentLikeButton` |
 | 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬), `Dropdown`(펼쳐서 고르기) |
 | 여러 개 고르기 | `ChoiceGrid`(빵 종류), `TraitPicker`(특징 태그), `TagInput`(직접 적는 태그) |
 | 입력 | `Field`, `TextField`, `TextArea`, `SearchField`, `ToggleSwitch` |
 | 보여주기 | `Cover`(사진 또는 식빵), `Avatar`, `Tag`, `HashTags`, `StepNumber`, `ViewLikeCount`, `ResultCount` |
-| 글 쓰고 보기 | `Composer`, `PostItem`, `EditablePost`(내 글이면 고치고 지우기) (댓글과 리뷰) |
+| 글 쓰고 보기 | `ArticleHead`(상세의 제목과 쓴 사람), `Composer`, `PostItem`, `EditablePost`(내 글이면 수정하고 삭제하기) (댓글과 리뷰) |
 | 상태 | `EmptyState`, `PageStatus` |
 | 지도, 창 | `MapView`, `Modal`, `ConfirmDialog` |
+| 조건 고르기 | `Finder`(문장으로 고르기) |
+| 떠 있는 버튼, 더 보기 메뉴 | `FloatingAction`, `MoreMenu` |
 
-코스와 빵집 모양은 `features/`에 있다. 코스 묶음은 `CourseGrid`, 실제 길을 그린 지도는 `RouteMap`, 사진이 왼쪽인 줄은 `CourseRow`, 지도와 순서 카드는 `StopExplorer`, 한 줄은 `TipGrid`, 빵집은 `BakeryRow`와 `BakeryCard`, 사람은 `ProfileHero`와 `PersonRow`를 쓴다.
+코스와 빵집 모양은 `features/`에 있다. 코스 카드는 대표 사진을 넣은 `RouteCard`, 실제 길을 그린 지도는 `RouteMap`, 지도와 순서 카드는 `StopExplorer`, 빵집은 `BakeryRow`와 `BakeryCard`, 사람은 `ProfileHero`와 `PersonRow`, 글은 `PostGrid`와 `PostCard`를 쓴다.
 
 ### 버튼
 
@@ -192,32 +194,54 @@ components:
 ### 코스
 
 - 대표 사진이 없으면 모든 코스에 크림색 바탕의 같은 식빵을 쓴다.
-- 코스 상세에서 지도 핀이나 순서 카드를 누르면 아래에 그 빵집의 기록이 나온다. 선은 실제 길을 따라 실선으로 그린다. 길을 받지 못했거나 대중교통인 구간만 직선 점선으로 잇고, 실제 길과 다르다고 아래에 적는다.
-- 인기 코스는 좋아요를 받은 코스만 10위까지 보여준다. 좋아요가 같으면 많이 본 코스가 먼저다.
-- 여러 동네를 지나는 코스는 동네별 화면에서 지나는 동네마다 보여준다.
+- 갈 코스 상세에서 지도 핀이나 순서 카드를 누르면 아래에 그 빵집의 기록이 나온다. 지도의 선은 실제 길을 따라 실선으로 그린다. 길을 받지 못했거나 대중교통인 구간만 직선 점선으로 잇고, 실제 길과 다르다고 아래에 적는다.
+- 코스 만들기는 커뮤니티 글쓰기와 같은 편집기(`features/editor`)를 쓴다. 왼쪽에 이동수단, 빵집, 코스 이야기를 위에서부터 두고, 오른쪽 지도는 글을 쓰는 동안 따라온다.
+- 코스 상세는 왼쪽에서 글을 읽고 오른쪽에서 동선을 본다. 오른쪽 `RoutePanel` 카드에 지도, 걸리는 시간, 빵집 순서, 좋아요, 링크 복사, 가져오기를 모으고 글을 내려가면 따라온다. 휴대폰에서는 이름, 동선, 이야기, 댓글 순서이고 가져오기 버튼은 화면 아래에 늘 보인다.
+- 사진은 올리기 전에 긴 변 1600px의 JPEG로 줄이며, 이때 촬영 위치도 지워진다.
+- 여러 시·도를 지나는 코스는 지나는 곳 어디로 찾아도 나온다.
 - 시간은 `describeMinutes`로 "약 1시간 5분"처럼 5분 단위로 올려서 적는다. 총 소요시간을 크게 보여주는 화면에는 무엇을 더한 시간인지(`ESTIMATE_NOTE`) 함께 적는다.
 - 이동수단은 코스의 대표 하나를 고르고, 필요한 구간만 따로 바꾼다. 대표를 바꾸면 따로 바꾸지 않은 구간만 따라간다.
 - 가져온 코스는 만들 때와 공개한 뒤 모두 `CourseSource`로 원본을 밝힌다. 원본이 비공개가 되거나 지워지면 적지 않는다.
-- 코스 상세의 주된 버튼은 남의 코스면 "이 코스 가져오기", 내 코스면 "코스 고치기"다. 가져간 사람이 없으면 0명이라고 적지 않는다.
+- 코스 상세의 주된 버튼은 "이 코스 가져오기"다. 내 코스에는 이 버튼 대신 작성자 줄의 `⋯` 메뉴에 수정과 삭제를 둔다.
 - 코스를 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
-- 갈 코스는 나만 볼 수 있다. 다녀온 날이 있고 빵집이 두 곳 이상이어야 공개할 수 있으며, 안 될 때는 이유를 적는다.
+- 공개 범위는 `등록하기`를 누른 뒤 창에서 고른다. 빵집이 두 곳 이상이어야 공개할 수 있으며, 안 될 때는 이유를 적는다.
 
 ### 빵집
 
 - 목록 한 줄에는 이름, 동네, 별점, 리뷰 수, 찜, 담기를 둔다. 리뷰가 없으면 "별점 없음"이라고 적는다.
-- 별은 찜이고 마이페이지에 모인다. 가방은 담기이고 헤더의 담은 빵집에 모여 코스 만들기로 이어진다. 담기는 로그인하지 않아도 되며 이 탭에만 저장된다.
+- 별은 찜이고 마이페이지의 찜한 가게에 모인다. 가방은 담기이고 헤더의 담은 빵집에 모여 코스 만들기로 이어진다. 담기는 로그인하지 않아도 되며 이 탭에만 저장된다.
 - 지도를 옮기면 목록도 지금 보이는 지역으로 바뀐다. 가까운 핀은 개수가 적힌 동그라미로 묶는다.
-- 공공데이터에는 메뉴가 없으므로 지도 목록에 빵 종류 필터를 두지 않는다.
+- 전국이 보일 때는 시·도마다 몇 곳인지만 동그라미로 보여주고, 누르면 그 지역의 빵집을 보여준다. 전국은 빵집이 너무 많아서 한 번에 받지 않는다.
+- 공공데이터에는 메뉴가 없다. 빵 종류 필터는 사람들이 리뷰에서 고른 빵으로만 거르고, 기록이 없는 빵집은 나오지 않는다.
 
 ### 사람
 
-닉네임을 누르면 `/user/:userId`로 간다. 프로필 그림, 소개, 좋아하는 빵, 취향 태그, 팔로워 수, 공개한 코스, 남긴 한 줄을 보여준다. 이메일, 갈 코스, 나만 보는 코스는 보여주지 않는다.
+닉네임을 누르면 `/user/:userId`로 간다. 프로필 그림, 소개, 좋아하는 빵, 취향 태그, 팔로워·팔로잉 수를 위에 두고, 아래에 코스와 피드를 탭으로 나눈다. 마이페이지도 같은 모양이며 다녀온 코스 중 나만 보는 것까지 보여준다.
 
-팔로우를 취소한 사람은 잘못 눌렀을 때 되돌릴 수 있게, 마이페이지를 다시 열 때까지 목록에 남긴다.
+팔로워, 팔로잉, 찜한 가게는 테두리 없이 `ProfileStats` 글자로 적고, 마이페이지에서 누르면 목록 화면으로 간다. 피드는 그 사람이 쓴 글이며 자기 피드에서만 쓰고 고칠 수 있다.
+
+프로필 그림은 빵 그림 여섯 개나 직접 올린 사진 중에서 고른다. 탈퇴하기는 프로필 수정 화면 맨 아래에 두고 한 번 더 묻는다.
+
+다른 사람에게는 이메일, 갈 코스, 나만 보는 코스를 보여주지 않는다.
+
+팔로우를 취소한 사람은 잘못 눌렀을 때 되돌릴 수 있게, 목록을 다시 열 때까지 남긴다.
+
+### 커뮤니티와 글
+
+- 목록에는 제목과 본문을 함께 보여준다. 글의 대표 사진을 위쪽에 두고, 없으면 코스와 똑같이 크림색 바탕의 식빵을 둔다.
+- 글 상세는 왼쪽에 글, 오른쪽에 댓글만 둔다. 댓글 칸은 글을 내려가면 따라오고, 좋아요와 링크 복사는 글 끝에 둔다. 코스와 글 상세의 맨 위는 `ArticleHead`로 똑같이 제목, 쓴 사람 순서다. 내 글의 수정과 삭제는 `⋯` 메뉴에 있다.
+- 글쓰기는 블로그처럼 화면 전체에서 한다. 위에서부터 제목, 본문, 대표 사진이고, 꾸미기 도구는 본문 바로 위에 두고 글을 내려가면 따라온다. 나가기와 등록 버튼은 요약과 함께 화면 아래에 늘 보인다.
+- 대표 사진은 목록 카드에만 쓰고 글과 코스 상세에는 보여주지 않는다. 상세에 보여줄 사진은 본문에 넣는다.
+- 본문 사이에 사진을 넣는다. 버튼, 붙여넣기, 끌어다 놓기로 넣고 글 하나에 30장까지다. 본문에는 주소가 아니라 올린 사진의 번호만 저장한다.
+- 쓰던 글이 있으면 화면을 나가기 전에 한 번 더 묻는다. 제목은 필수이고 50자, 본문은 10,000자까지다. 링크 다섯 개와 내가 공개한 코스 하나를 붙일 수 있다.
+- 서식은 HTML이 아니라 Tiptap의 JSON으로 저장하고, 같은 확장(`features/editor/components/RichText`)으로 다시 그린다. HTML을 화면에 바로 넣지 않으므로 글에 스크립트가 섞여도 실행되지 않는다.
+- 편집기는 크기가 커서 글을 쓰거나 읽을 때만 내려받는다.
 
 ### 댓글과 리뷰
 
-내가 쓴 글에만 "고치기"와 "지우기"를 둔다. 고칠 때는 그 자리에서 `Composer`로 바꾸고, 고친 글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
+내가 쓴 글에만 오른쪽 위에 `⋯` 메뉴를 두고 그 안에 "수정"과 "삭제"를 넣는다. 삭제는 빨간 글자로 적는다. 고칠 때는 프로필과 이름은 두고 글 자리만 `Composer`로 바꾸며, 고친 글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
+
+댓글의 좋아요는 글 아래 왼쪽 선에 맞춘 작은 하트다. 0개면 숫자 대신 "좋아요"라고 적고, 누르면 갈색으로 채운다. 정렬은 댓글 제목의 오른쪽에 둔다.
 
 리뷰는 한 사람이 빵집마다 하나만 쓴다. 이미 썼으면 쓰는 칸 대신 내 리뷰에서 고칠 수 있다고 알려준다.
 
