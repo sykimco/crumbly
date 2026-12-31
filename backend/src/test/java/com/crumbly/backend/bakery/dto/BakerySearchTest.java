@@ -22,6 +22,6 @@ class BakerySearchTest {
     }
 
     private static BakerySearch search(String keyword) {
-        return new BakerySearch(null, keyword, null, false);
+        return new BakerySearch(null, keyword, null);
     }
 }

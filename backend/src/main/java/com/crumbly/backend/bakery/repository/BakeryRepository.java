@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
@@ -63,33 +62,14 @@ public interface BakeryRepository extends JpaRepository<Bakery, Long> {
         """, nativeQuery = true)
     List<EatenKind> findEatenKinds();
 
-    /** 리뷰와 공개한 다녀온 기록에 적힌 대기시간의 평균. bakeryId가 null이면 기록이 있는 모든 빵집을 찾는다. */
+    /** 리뷰에 적힌 대기시간의 평균. bakeryId가 null이면 기록이 있는 모든 빵집을 찾는다. */
     @Query(value = """
         select bakery_id as bakeryId, avg(wait_minutes) as minutes, count(*) as recordCount
-        from (
-            select bakery_id, wait_minutes from review where wait_minutes is not null
-            union all
-            select stop.bakery_id, stop.wait_minutes
-            from course_bakery stop join course on course.id = stop.course_id
-            where course.is_tip_public and course.visited_on is not null and stop.wait_minutes is not null
-        ) waits
-        where :bakeryId is null or bakery_id = :bakeryId
+        from review
+        where wait_minutes is not null and (:bakeryId is null or bakery_id = :bakeryId)
         group by bakery_id
         """, nativeQuery = true)
     List<AverageWait> averageWaits(Long bakeryId);
-
-    /** 빵집마다 가장 최근에 다녀온 사람이 공개한 한 줄 */
-    @Query(value = """
-        select bakery_id as bakeryId, tip as text, wait_minutes as waitMinutes, visited_on as visitedOn
-        from (
-            select stop.bakery_id, stop.tip, stop.wait_minutes, course.visited_on,
-                row_number() over (partition by stop.bakery_id order by course.visited_on desc, course.id desc) as recency
-            from course_bakery stop join course on course.id = stop.course_id
-            where course.is_tip_public and course.visited_on is not null and stop.tip is not null
-        ) tips
-        where recency = 1
-        """, nativeQuery = true)
-    List<LatestTip> findLatestTips();
 
     @Query(value = """
         select bakery.* from bakery
@@ -131,17 +111,6 @@ public interface BakeryRepository extends JpaRepository<Bakery, Long> {
         Long getBakeryId();
 
         String getKind();
-    }
-
-    interface LatestTip {
-        Long getBakeryId();
-
-        String getText();
-
-        /** 적지 않았으면 null */
-        Integer getWaitMinutes();
-
-        LocalDate getVisitedOn();
     }
 
     interface RegionCount {

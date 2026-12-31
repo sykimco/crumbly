@@ -35,7 +35,7 @@ class RouteServiceTest {
     @BeforeEach
     void setUp() {
         when(bakeries.findById(anyLong())).thenReturn(Optional.of(new Bakery(new PublicBakery(
-            "id", "빵집", "대전광역시 중구 중앙로 1", "중구", null, new BigDecimal("36.3"), new BigDecimal("127.4")))));
+            "id", "빵집", "대전광역시 중구 중앙로 1", "대전", "중구", null, new BigDecimal("36.3"), new BigDecimal("127.4")), false)));
         when(tmap.isConfigured()).thenReturn(true);
     }
 

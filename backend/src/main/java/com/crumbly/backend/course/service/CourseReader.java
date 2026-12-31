@@ -4,7 +4,6 @@ import com.crumbly.backend.content.RichContent;
 import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.CourseResponse.SourceResponse;
 import com.crumbly.backend.course.dto.CourseResponse.StopResponse;
-import com.crumbly.backend.course.dto.TipResponse;
 import com.crumbly.backend.course.entity.Course;
 import com.crumbly.backend.course.entity.CourseStop;
 import com.crumbly.backend.course.entity.CourseTag;
@@ -18,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -66,14 +64,6 @@ public class CourseReader {
             .orElseThrow(CourseReader::notFound);
     }
 
-    public List<TipResponse> getPublicTips(Long bakeryId) {
-        List<CourseStop> stops = courses.findPublicTips().stream()
-            .filter(stop -> bakeryId == null || bakeryId.equals(stop.getBakery().getId()))
-            .toList();
-        var authors = findAuthors(stops.stream().map(stop -> stop.getCourse().getUserId()));
-        return stops.stream().map(stop -> toTip(stop, authors)).toList();
-    }
-
     static ResponseStatusException notFound() {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, "코스를 찾을 수 없습니다.");
     }
@@ -95,14 +85,13 @@ public class CourseReader {
         return found.stream().map(course -> {
             Course source = sources.get(course.getSourceCourseId());
             String introduction = Objects.requireNonNullElse(course.getIntroduction(), "");
-            boolean showTips = course.isTipPublic() || course.isOwnedBy(viewerId);
             return new CourseResponse(
                 course.getId(), course.getTitle(), withContent ? introduction : RichContent.preview(introduction), withContent ? course.getContent() : null,
                 course.getTransport(), course.getEstimatedMinutes(),
                 course.getTags().stream().map(CourseTag::getName).toList(),
                 authors.get(course.getUserId()),
-                course.getStops().stream().map(stop -> toStop(stop, showTips)).toList(),
-                course.getCoverImageId(), course.getCreatedAt(), course.getVisitedOn(), course.isPublic(), course.isTipPublic(),
+                course.getStops().stream().map(CourseReader::toStop).toList(),
+                course.getCoverImageId(), course.getCreatedAt(), course.isPublic(),
                 course.getViewCount(), likes.getOrDefault(course.getId(), 0L), liked.contains(course.getId()),
                 takers.getOrDefault(course.getId(), 0L),
                 source == null ? null
@@ -118,26 +107,10 @@ public class CourseReader {
         return counts.stream().collect(Collectors.toMap(CourseCount::getId, CourseCount::getTotal));
     }
 
-    private static StopResponse toStop(CourseStop stop, boolean showTip) {
+    private static StopResponse toStop(CourseStop stop) {
         var bakery = stop.getBakery();
         return new StopResponse(
             bakery.getId(), bakery.getName(), bakery.getRegion(), bakery.getDistrict(), bakery.getLatitude(), bakery.getLongitude(),
-            stop.getTransportToNext(), stop.getTravelMinutesToNext(),
-            toText(stop.getArrivedAt()), stop.getWaitMinutes(),
-            showTip && stop.getTip() != null ? stop.getTip() : "");
-    }
-
-    private static TipResponse toTip(CourseStop stop, Map<Long, AuthorResponse> authors) {
-        var course = stop.getCourse();
-        var bakery = stop.getBakery();
-        return new TipResponse(
-            course.isPublic() ? course.getId() : null, course.isPublic() ? course.getTitle() : null,
-            bakery.getId(), bakery.getName(), bakery.getRegion(), bakery.getDistrict(), authors.get(course.getUserId()),
-            course.getVisitedOn(), toText(stop.getArrivedAt()), stop.getWaitMinutes(), stop.getTip());
-    }
-
-    /** LocalTime은 초가 0이면 "09:30"으로 바뀐다. */
-    private static String toText(LocalTime time) {
-        return time == null ? null : time.withSecond(0).toString();
+            stop.getTransportToNext(), stop.getTravelMinutesToNext());
     }
 }

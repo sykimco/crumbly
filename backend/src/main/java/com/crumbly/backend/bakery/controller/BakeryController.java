@@ -23,15 +23,14 @@ public class BakeryController {
         this.bakeryService = bakeryService;
     }
 
-    /** region 없이 부르면 전국에서 리뷰나 한 줄이 있는 곳만, keyword를 주면 이름이 맞는 곳을 찾는다. */
+    /** region 없이 부르면 전국에서 리뷰가 있는 곳만, keyword를 주면 이름이 맞는 곳을 찾는다. */
     @GetMapping
     public List<BakeryListResponse> getBakeries(
             @RequestParam(required = false) String region,
             @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) String kind,
-            @RequestParam(defaultValue = "false") boolean noWait
+            @RequestParam(required = false) String kind
     ) {
-        return bakeryService.search(new BakerySearch(region, keyword, kind, noWait));
+        return bakeryService.search(new BakerySearch(region, keyword, kind));
     }
 
     /** 시·도마다 빵집이 몇 곳인지. 빵집이 없는 시·도는 넣지 않는다. */

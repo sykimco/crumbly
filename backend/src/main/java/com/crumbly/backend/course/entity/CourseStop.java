@@ -15,8 +15,6 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.time.LocalTime;
-
 /** 코스에 담긴 빵집 하나 */
 @Entity
 @Table(name = "course_bakery")
@@ -48,29 +46,12 @@ public class CourseStop {
     @Column(name = "travel_minutes_to_next")
     private Integer travelMinutesToNext;
 
-    // 아래 세 값은 다녀온 뒤에 적으며, 적지 않았으면 null이다.
-    @Column(name = "arrived_at")
-    private LocalTime arrivedAt;
-
-    @Column(name = "wait_minutes")
-    private Integer waitMinutes;
-
-    @Column(length = 300)
-    private String tip;
-
     protected CourseStop() {
     }
 
     public CourseStop(Bakery bakery, Transport transportToNext) {
         this.bakery = bakery;
         this.transportToNext = transportToNext;
-    }
-
-    public CourseStop withRecord(LocalTime arrivedAt, Integer waitMinutes, String tip) {
-        this.arrivedAt = arrivedAt;
-        this.waitMinutes = waitMinutes;
-        this.tip = tip;
-        return this;
     }
 
     void place(Course course, int visitOrder) {
@@ -101,17 +82,5 @@ public class CourseStop {
 
     public Integer getTravelMinutesToNext() {
         return travelMinutesToNext;
-    }
-
-    public LocalTime getArrivedAt() {
-        return arrivedAt;
-    }
-
-    public Integer getWaitMinutes() {
-        return waitMinutes;
-    }
-
-    public String getTip() {
-        return tip;
     }
 }

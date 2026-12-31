@@ -61,16 +61,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
         return findById(courseId).filter(course -> course.isPublic() || course.isOwnedBy(viewerId));
     }
 
-    /** 공개한 한 줄. 코스를 공개하지 않은 사람의 것도 들어 있다. */
-    @Query("""
-        select stop from CourseStop stop
-        join fetch stop.course course
-        join fetch stop.bakery
-        where course.isTipPublic and course.visitedOn is not null and stop.tip is not null
-        order by course.visitedOn desc, course.id desc, stop.visitOrder
-        """)
-    List<CourseStop> findPublicTips();
-
     /** 만든 사람이 자기 코스를 볼 때는 세지 않는다. */
     @Modifying
     @Query("""

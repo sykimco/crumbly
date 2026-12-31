@@ -1,5 +1,5 @@
 import { useParams } from 'react-router'
-import { getBakeryTips, getMyCourse } from '../../features/course/api'
+import { getMyCourse } from '../../features/course/api'
 import CourseActionsMenu from '../../features/course/components/CourseActionsMenu/CourseActionsMenu'
 import StopExplorer from '../../features/course/components/StopExplorer/StopExplorer'
 import { describePlan } from '../../features/course/describe'
@@ -10,21 +10,13 @@ import PageHeader from '../../shared/components/PageHeader/PageHeader'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
 import { useAsync } from '../../shared/hooks/useAsync'
 import { formatDate } from '../../shared/lib/date'
-import PlanNote from './components/PlanNote/PlanNote'
 import styles from './PlanDetailPage.module.css'
-
-async function loadPage(courseId: number) {
-  const [course, tips] = await Promise.all([getMyCourse(courseId), getBakeryTips()])
-  return { course, tips }
-}
 
 function PlanDetailPage() {
   const { courseId = '' } = useParams()
-  const { data, failed } = useAsync(() => loadPage(Number(courseId)), courseId)
+  const { data: course, failed } = useAsync(() => getMyCourse(Number(courseId)), courseId)
 
-  if (!data) return <PageStatus failed={failed} failedMessage="코스를 찾을 수 없어요." />
-
-  const { course, tips } = data
+  if (!course) return <PageStatus failed={failed} failedMessage="코스를 찾을 수 없어요." />
 
   const summary = [
     describePlan(course),
@@ -46,11 +38,7 @@ function PlanDetailPage() {
         )}
       />
       <div className={styles.tags}><HashTags tags={course.tags} /></div>
-      <StopExplorer
-        title={course.title}
-        stops={course.stops}
-        renderDetail={(stop) => <PlanNote stop={stop} tip={tips.find((tip) => tip.bakeryId === stop.bakeryId)} />}
-      />
+      <StopExplorer title={course.title} stops={course.stops} />
       {course.introduction || course.content ? (
         <section className={styles.story} aria-label="코스 이야기">
           <StoryBody text={course.introduction} content={course.content} />

@@ -7,7 +7,6 @@ import com.crumbly.backend.bakery.entity.Bakery;
 import com.crumbly.backend.bakery.repository.BakeryRepository;
 import com.crumbly.backend.bakery.repository.BakeryRepository.AverageWait;
 import com.crumbly.backend.bakery.repository.BakeryRepository.EatenKind;
-import com.crumbly.backend.bakery.repository.BakeryRepository.LatestTip;
 import com.crumbly.backend.bakery.repository.BakeryRepository.RegionCount;
 import com.crumbly.backend.bakery.repository.BakeryRepository.ReviewSummary;
 import org.springframework.data.domain.Limit;
@@ -17,10 +16,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -45,9 +42,7 @@ public class BakeryService {
         return findOpen(search, insights).stream()
                 .map(insights::describe)
                 .filter(bakery -> search.kind() == null || search.kind().equals(bakery.topKind()))
-                .filter(bakery -> !search.noWait() || hadNoWait(bakery))
-                .sorted(Comparator.comparingLong(BakeryListResponse::reviewCount).reversed()
-                        .thenComparing(bakery -> bakery.latestTip() == null))
+                .sorted(Comparator.comparingLong(BakeryListResponse::reviewCount).reversed())
                 .toList();
     }
 
@@ -87,7 +82,7 @@ public class BakeryService {
                 .orElseThrow(BakeryService::notFound);
     }
 
-    /** 전국의 빵집은 한 번에 보내기에 너무 많다. 지역도 이름도 고르지 않았으면 기록이 있는 곳만 찾는다. */
+    /** 전국의 빵집은 한 번에 보내기에 너무 많다. 지역도 이름도 고르지 않았으면 리뷰가 있는 곳만 찾는다. */
     private List<Bakery> findOpen(BakerySearch search, Insights insights) {
         if (search.region() != null) {
             return bakeryRepository.findOpen(search.region(), search.keywordPattern(), Limit.unlimited());
@@ -95,12 +90,7 @@ public class BakeryService {
         if (search.keyword() != null) {
             return bakeryRepository.findOpen(null, search.keywordPattern(), Limit.of(NATIONWIDE_SIZE));
         }
-        return bakeryRepository.findOpenByIds(insights.bakeryIds());
-    }
-
-    private static boolean hadNoWait(BakeryListResponse bakery) {
-        var tip = bakery.latestTip();
-        return tip != null && tip.waitMinutes() != null && tip.waitMinutes() == 0;
+        return bakeryRepository.findOpenByIds(insights.reviews().keySet());
     }
 
     private List<BakeryListResponse> toListResponses(List<Bakery> bakeries) {
@@ -116,25 +106,16 @@ public class BakeryService {
                 bakeryRepository.findEatenKinds().stream()
                         .collect(Collectors.toMap(EatenKind::getBakeryId, EatenKind::getKind, (first, next) -> first)),
                 bakeryRepository.averageWaits(null).stream()
-                        .collect(Collectors.toMap(AverageWait::getBakeryId, Function.identity())),
-                bakeryRepository.findLatestTips().stream()
-                        .collect(Collectors.toMap(LatestTip::getBakeryId, Function.identity())));
+                        .collect(Collectors.toMap(AverageWait::getBakeryId, Function.identity())));
     }
 
     /** 사람들이 빵집에 남긴 기록. 빵집마다 따로 묻지 않도록 한 번에 읽는다. */
     private record Insights(
-            Map<Long, ReviewSummary> reviews, Map<Long, String> topKinds, Map<Long, AverageWait> waits, Map<Long, LatestTip> tips
+            Map<Long, ReviewSummary> reviews, Map<Long, String> topKinds, Map<Long, AverageWait> waits
     ) {
         BakeryListResponse describe(Bakery bakery) {
             Long id = bakery.getId();
-            return BakeryListResponse.of(bakery, reviews.get(id), topKinds.get(id), waits.get(id), tips.get(id));
-        }
-
-        Set<Long> bakeryIds() {
-            var ids = new HashSet<>(reviews.keySet());
-            ids.addAll(waits.keySet());
-            ids.addAll(tips.keySet());
-            return ids;
+            return BakeryListResponse.of(bakery, reviews.get(id), topKinds.get(id), waits.get(id));
         }
     }
 

@@ -5,8 +5,6 @@ import com.crumbly.backend.course.dto.CourseResponse;
 import com.crumbly.backend.course.dto.EstimateRequest;
 import com.crumbly.backend.course.dto.EstimateResponse;
 import com.crumbly.backend.course.dto.PlanRequest;
-import com.crumbly.backend.course.dto.TipResponse;
-import com.crumbly.backend.course.dto.VisitRequest;
 import com.crumbly.backend.course.entity.Transport;
 import com.crumbly.backend.course.service.CourseReader;
 import com.crumbly.backend.course.service.CourseService;
@@ -60,12 +58,6 @@ public class CourseController {
         return reader.getMyCourse(courseId, memberId(user));
     }
 
-    /** 다녀온 사람이 공개한 한 줄. bakeryId를 주지 않으면 모든 빵집의 것을 돌려준다. */
-    @GetMapping("/tips")
-    public List<TipResponse> getPublicTips(@RequestParam(required = false) Long bakeryId) {
-        return reader.getPublicTips(bakeryId);
-    }
-
     @GetMapping("/{courseId}")
     public CourseResponse getCourse(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId) {
         Long viewerId = viewerId(user);
@@ -99,15 +91,6 @@ public class CourseController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal OidcUser user, @PathVariable long courseId) {
         service.delete(memberId(user), courseId);
-    }
-
-    @PutMapping("/{courseId}/visit")
-    public CourseResponse recordVisit(
-            @AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @Valid @RequestBody VisitRequest request
-    ) {
-        long userId = memberId(user);
-        service.recordVisit(userId, courseId, request);
-        return reader.getCourse(courseId, userId);
     }
 
     @PutMapping("/{courseId}/like")

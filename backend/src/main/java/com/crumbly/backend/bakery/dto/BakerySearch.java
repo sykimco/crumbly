@@ -6,9 +6,8 @@ package com.crumbly.backend.bakery.dto;
  * @param region  시·도. 넣지 않으면 전국
  * @param keyword 빵집 이름이나 지역
  * @param kind    사람들이 가장 많이 먹은 빵 종류
- * @param noWait  최근에 바로 입장했다고 적힌 곳만
  */
-public record BakerySearch(String region, String keyword, String kind, boolean noWait) {
+public record BakerySearch(String region, String keyword, String kind) {
     public BakerySearch {
         region = blankToNull(region);
         keyword = blankToNull(keyword);

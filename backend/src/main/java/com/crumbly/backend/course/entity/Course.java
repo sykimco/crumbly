@@ -20,7 +20,6 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.type.SqlTypes;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -67,19 +66,12 @@ public class Course {
     @Column(name = "source_course_id", updatable = false)
     private Long sourceCourseId;
 
-    @Column(name = "visited_on")
-    private LocalDate visitedOn;
-
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "is_public", nullable = false)
     private boolean isPublic;
-
-    /** 코스를 공개하지 않아도 빵집별 한 줄만 공개할 수 있다. */
-    @Column(name = "is_tip_public", nullable = false)
-    private boolean isTipPublic;
 
     // 조회 수는 CourseRepository가 DB에서 바로 올린다.
     @Column(name = "view_count", nullable = false, insertable = false, updatable = false)
@@ -142,12 +134,6 @@ public class Course {
         estimatedMinutes = TravelTimeEstimator.totalMinutes(travelMinutes, stops.size());
     }
 
-    public void recordVisit(LocalDate visitedOn, boolean isPublic, boolean isTipPublic) {
-        this.visitedOn = visitedOn;
-        this.isPublic = isPublic;
-        this.isTipPublic = isTipPublic;
-    }
-
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
@@ -199,20 +185,12 @@ public class Course {
         return sourceCourseId;
     }
 
-    public LocalDate getVisitedOn() {
-        return visitedOn;
-    }
-
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
     public boolean isPublic() {
         return isPublic;
-    }
-
-    public boolean isTipPublic() {
-        return isTipPublic;
     }
 
     public int getViewCount() {

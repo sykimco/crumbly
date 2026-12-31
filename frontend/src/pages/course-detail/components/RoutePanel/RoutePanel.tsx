@@ -10,7 +10,6 @@ import CopyLinkButton from '../../../../shared/components/CopyLinkButton/CopyLin
 import Icon from '../../../../shared/components/Icon/Icon'
 import LikeButton from '../../../../shared/components/LikeButton/LikeButton'
 import StepNumber from '../../../../shared/components/StepNumber/StepNumber'
-import VisitNote from '../VisitNote/VisitNote'
 import styles from './RoutePanel.module.css'
 
 interface RoutePanelProps {
@@ -40,7 +39,6 @@ function RoutePanel({ course, likeFailed, onLike, onTake }: RoutePanelProps) {
               <div className={styles.place}>
                 <Link to={`/bakery-detail/${stop.bakeryId}`} className={styles.name}>{stop.name}</Link>
                 <span className={styles.district}>{stop.region} {stop.district}</span>
-                <VisitNote stop={stop} />
                 {stop.transportToNext && stop.travelMinutesToNext !== null && (
                   <p className={styles.leg}>
                     <Icon src={TRANSPORT_ICONS[stop.transportToNext]} size={16} />

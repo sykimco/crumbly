@@ -63,7 +63,6 @@ export const router = createBrowserRouter([
           ...['course', 'tour', 'course/explore', 'course/popular', 'course/district', 'course/transport'].map((path) => ({
             path, element: <Navigate to="/" replace />,
           })),
-          { path: 'bakery-tips', element: <Navigate to="/bakery-explore" replace /> },
           { path: 'bakery-search', element: <Navigate to="/bakery-explore" replace /> },
 
           { path: '*', element: <NotFoundPage /> },

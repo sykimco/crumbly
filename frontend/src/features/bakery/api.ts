@@ -6,12 +6,12 @@ export const NATIONWIDE_LIMIT = 200
 
 /**
  * 조건에 맞는 빵집. 사람들이 남긴 기록이 많은 곳부터 준다.
- * region도 keyword도 없으면 전국에서 리뷰나 한 줄이 있는 곳만 준다.
+ * region도 keyword도 없으면 전국에서 리뷰가 있는 곳만 준다.
  */
 export async function getBakeries(search: BakerySearch, signal?: AbortSignal) {
-  const { region, keyword, kind, noWait } = search
+  const { region, keyword, kind } = search
   const response = await http.get<BakerySummary[]>('/api/bakeries', {
-    params: { region: region || undefined, keyword: keyword || undefined, kind: kind || undefined, noWait }, signal,
+    params: { region: region || undefined, keyword: keyword || undefined, kind: kind || undefined }, signal,
   })
   return response.data
 }

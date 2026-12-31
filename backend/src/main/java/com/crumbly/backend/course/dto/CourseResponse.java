@@ -4,7 +4,6 @@ import com.crumbly.backend.course.entity.Transport;
 import com.crumbly.backend.user.AuthorResponse;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -22,9 +21,7 @@ public record CourseResponse(
     List<StopResponse> stops,
     Long coverImageId,
     LocalDateTime createdAt,
-    LocalDate visitedOn,
     boolean isPublic,
-    boolean isTipPublic,
     int viewCount,
     long likeCount,
     boolean liked,
@@ -40,11 +37,7 @@ public record CourseResponse(
         BigDecimal latitude,
         BigDecimal longitude,
         Transport transportToNext,
-        Integer travelMinutesToNext,
-        /** 예: "09:30" */
-        String arrivedAt,
-        Integer waitMinutes,
-        String tip
+        Integer travelMinutesToNext
     ) {
     }
 

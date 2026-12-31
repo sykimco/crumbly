@@ -24,11 +24,9 @@ export interface BakerySummary extends BakeryPlace {
   /** 리뷰에서 가장 많이 먹었다고 고른 빵 종류 */
   topKind: BreadKind | null
   waiting: WaitSummary | null
-  /** 다녀온 사람이 가장 최근에 남긴 한 줄 */
-  latestTip: { text: string; visitedOn: string } | null
 }
 
-/** 리뷰와 공개한 다녀온 기록에 적힌 대기시간의 평균. 적은 사람이 없으면 null을 쓴다. */
+/** 리뷰에 적힌 대기시간의 평균. 적은 사람이 없으면 null을 쓴다. */
 export interface WaitSummary {
   averageMinutes: number
   recordCount: number
@@ -41,8 +39,6 @@ export interface BakerySearch {
   keyword?: string
   /** 사람들이 가장 많이 먹은 빵 종류 */
   kind?: BreadKind | ''
-  /** 최근에 바로 입장했다고 적힌 곳만 */
-  noWait?: boolean
 }
 
 export interface BakeryDetail extends BakeryPlace {
@@ -54,13 +50,18 @@ export interface BakeryDetail extends BakeryPlace {
   closed: boolean
 }
 
+/** 리뷰에서 고르는 가게의 좋은 점 */
+export type ShopPoint = 'VARIETY' | 'KIND' | 'CLEAN' | 'PARKING' | 'PRICE' | 'SEATING'
+
 export interface BakeryReview {
   reviewId: number
   author: Author
   rating: number
   /** 먹은 빵 종류. 고르지 않았으면 비어 있다. */
   kinds: BreadKind[]
+  /** 빵의 특징 */
   traits: string[]
+  shopPoints: ShopPoint[]
   text: string
   /** 기다린 시간. 적지 않았으면 null */
   waitMinutes: number | null
@@ -69,4 +70,4 @@ export interface BakeryReview {
   edited: boolean
 }
 
-export type ReviewInput = Pick<BakeryReview, 'rating' | 'kinds' | 'traits' | 'text' | 'waitMinutes'>
+export type ReviewInput = Pick<BakeryReview, 'rating' | 'kinds' | 'traits' | 'shopPoints' | 'text' | 'waitMinutes'>

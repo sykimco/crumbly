@@ -4,7 +4,7 @@ import LoginPanel from './components/LoginPanel/LoginPanel'
 import { LoginPromptContext } from './loginPrompt'
 import { useSession } from './session'
 
-const DEFAULT_REASON = '코스를 가져오고, 만들고, 다녀온 기록을 남겨보세요.'
+const DEFAULT_REASON = '코스를 가져오고, 만들고, 리뷰를 남겨보세요.'
 
 function LoginPromptProvider({ children }: { children: ReactNode }) {
   const { profile } = useSession()
