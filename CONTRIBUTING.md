@@ -196,9 +196,7 @@ com.crumbly.backend/
 ├─ bakery/
 ├─ favorite/
 ├─ course/
-├─ visit/
-├─ review/
-└─ stamp/
+└─ review/
 ```
 
 각 도메인에는 필요한 경우 다음 패키지를 추가합니다.
