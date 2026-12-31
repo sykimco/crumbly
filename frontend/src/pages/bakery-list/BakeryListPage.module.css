@@ -1,7 +1,7 @@
 /* 목록만 스크롤하고 지도는 화면에 고정한다. */
 .page {
   display: grid;
-  grid-template-columns: 405px minmax(0, 1fr);
+  grid-template-columns: 440px minmax(0, 1fr);
   height: calc(100dvh - var(--header-height));
   min-height: 560px;
 }
@@ -41,4 +41,5 @@
   .list {
     overflow: visible;
   }
+
 }

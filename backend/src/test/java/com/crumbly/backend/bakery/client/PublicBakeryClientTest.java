@@ -54,12 +54,13 @@ class PublicBakeryClientTest {
             ? IntStream.range(0, 100).mapToObj(index -> item("id-" + index)).collect(Collectors.joining(","))
             : item("id-100"));
 
-        var result = client().fetchOpenBakeriesInDaejeon();
+        var result = client().fetchOpenBakeries();
 
         assertThat(result.openIds()).hasSize(101);
         assertThat(result.bakeries()).hasSize(101);
         var bakery = result.bakeries().get(0);
         assertThat(bakery.name()).isEqualTo("성실한 빵집");
+        assertThat(bakery.region()).isEqualTo("대전");
         assertThat(bakery.district()).isEqualTo("중구");
         assertThat(bakery.phoneNumber()).isNull();
         // pyproj로 같은 좌표를 바꾼 값
@@ -68,15 +69,16 @@ class PublicBakeryClientTest {
     }
 
     @Test
-    void 대전의_영업_중인_곳만_요청하고_인증키를_올바르게_보낸다() {
+    void 전국의_영업_중인_곳을_요청하고_인증키를_올바르게_보낸다() {
         responseOfPage = page -> response(1, item("id-1"));
 
-        client().fetchOpenBakeriesInDaejeon();
+        client().fetchOpenBakeries();
 
         assertThat(queries).hasSize(1);
         assertThat(queries.get(0)).contains("serviceKey=a%2Bb%2Fc%3D%3D");
         assertThat(URLDecoder.decode(queries.get(0), StandardCharsets.UTF_8))
-            .contains("cond[SALS_STTS_CD::EQ]=01", "cond[ROAD_NM_ADDR::LIKE]=대전광역시");
+            .contains("cond[SALS_STTS_CD::EQ]=01")
+            .doesNotContain("ROAD_NM_ADDR");
     }
 
     @Test
@@ -84,11 +86,11 @@ class PublicBakeryClientTest {
         responseOfPage = page -> response(3, String.join(",",
             item("ok"),
             item("no-location").replace("237000.0", ""),
-            item("other-city").replace("대전광역시 중구", "세종특별자치시 한누리대로")));
+            item("no-district").replace("대전광역시 중구", "대전광역시")));
 
-        var result = client().fetchOpenBakeriesInDaejeon();
+        var result = client().fetchOpenBakeries();
 
-        assertThat(result.openIds()).containsExactlyInAnyOrder("ok", "no-location", "other-city");
+        assertThat(result.openIds()).containsExactlyInAnyOrder("ok", "no-location", "no-district");
         assertThat(result.bakeries()).extracting(PublicBakery::publicDataId).containsExactly("ok");
     }
 
@@ -96,7 +98,7 @@ class PublicBakeryClientTest {
     void 끝까지_받지_못하면_일부만_돌려주지_않는다() {
         responseOfPage = page -> response(150, page == 1 ? item("id-1") : "");
 
-        assertThatThrownBy(() -> client().fetchOpenBakeriesInDaejeon())
+        assertThatThrownBy(() -> client().fetchOpenBakeries())
             .isInstanceOf(IllegalStateException.class)
             .hasMessageContaining("끝까지 받지 못했습니다");
     }
@@ -105,17 +107,17 @@ class PublicBakeryClientTest {
     void 필드_이름이_바뀌면_받은_이름을_알려준다() {
         responseOfPage = page -> response(1, "{\"관리번호\":\"1\"}");
 
-        assertThatThrownBy(() -> client().fetchOpenBakeriesInDaejeon()).hasMessageContaining("[관리번호]");
+        assertThatThrownBy(() -> client().fetchOpenBakeries()).hasMessageContaining("[관리번호]");
     }
 
     @Test
     void 오류_메시지에_인증키를_남기지_않는다() {
         responseOfPage = page -> "<error>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</error>";
-        assertThatThrownBy(() -> client().fetchOpenBakeriesInDaejeon())
+        assertThatThrownBy(() -> client().fetchOpenBakeries())
             .hasMessageContaining("JSON이 아닙니다").hasNoCause();
 
         server.stop(0);
-        assertThatThrownBy(() -> client().fetchOpenBakeriesInDaejeon())
+        assertThatThrownBy(() -> client().fetchOpenBakeries())
             .hasMessage("공공데이터 제과점 API 요청에 실패했습니다.").hasNoCause();
     }
 

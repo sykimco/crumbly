@@ -16,13 +16,12 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-/** 행정안전부 식품_제과점영업 조회서비스에서 대전의 영업 중인 빵집을 받는다. */
+/** 행정안전부 식품_제과점영업 조회서비스에서 전국의 영업 중인 빵집을 받는다. */
 @Component
 public class PublicBakeryClient {
     private static final int PAGE_SIZE = 100;
-    private static final int MAX_PAGES = 100;
-    private static final String CITY = "대전광역시";
-    private static final Set<String> DISTRICTS = Set.of("동구", "중구", "서구", "유성구", "대덕구");
+    /** 잘못된 전체 건수를 받아도 요청이 끝나게 하는 한도 */
+    private static final int MAX_PAGES = 500;
 
     private final RestClient restClient;
     private final JsonMapper jsonMapper;
@@ -51,7 +50,7 @@ public class PublicBakeryClient {
      * 모든 페이지를 받는다. 하나라도 빠지면 영업 중인 빵집을 폐업으로 오해할 수 있으므로,
      * 끝까지 받지 못하면 일부만 돌려주지 않고 예외를 던진다.
      */
-    public PublicBakeryList fetchOpenBakeriesInDaejeon() {
+    public PublicBakeryList fetchOpenBakeries() {
         var items = new LinkedHashMap<String, JsonNode>();
         int received = 0;
 
@@ -87,8 +86,7 @@ public class PublicBakeryClient {
                     .queryParam("numOfRows", PAGE_SIZE)
                     .queryParam("returnType", "json")
                     .queryParam("cond[SALS_STTS_CD::EQ]", "01")
-                    .queryParam("cond[ROAD_NM_ADDR::LIKE]", "{city}")
-                    .build(serviceKey, CITY))
+                    .build(serviceKey))
                 .retrieve()
                 .body(byte[].class);
         } catch (RestClientException exception) {
@@ -121,29 +119,22 @@ public class PublicBakeryClient {
             "공공데이터 응답에 관리번호(MNG_NO)가 없습니다. 받은 필드: " + item.propertyNames()));
     }
 
-    /** 이름, 대전의 동네, 좌표 가운데 하나라도 없으면 저장할 수 없는 빵집으로 본다. */
+    /** 이름, 시·도가 있는 주소, 좌표 가운데 하나라도 없으면 저장할 수 없는 빵집으로 본다. */
     private Optional<PublicBakery> toBakery(JsonNode item) {
         var name = readText(item, "BPLC_NM");
         var address = readText(item, "ROAD_NM_ADDR");
-        var district = address.flatMap(PublicBakeryClient::findDistrict);
+        var place = address.flatMap(KoreanAddress::parse);
         // 같은 자료라도 제공처에 따라 좌표 필드 이름이 다르다.
         var location = PublicDataCoordinates.toLatLng(
             readText(item, "CRD_INFO_X", "XCRD").orElse(""),
             readText(item, "CRD_INFO_Y", "YCRD").orElse(""));
 
-        if (name.isEmpty() || district.isEmpty() || location.isEmpty()) return Optional.empty();
+        if (name.isEmpty() || place.isEmpty() || location.isEmpty()) return Optional.empty();
 
         return Optional.of(new PublicBakery(
-            readId(item), name.get(), address.get(), district.get(),
+            readId(item), name.get(), address.get(), place.get().region(), place.get().district(),
             readText(item, "TELNO").orElse(null),
             location.get().latitude(), location.get().longitude()));
-    }
-
-    private static Optional<String> findDistrict(String address) {
-        String[] words = address.split("\\s+");
-        return words.length > 1 && words[0].equals(CITY) && DISTRICTS.contains(words[1])
-            ? Optional.of(words[1])
-            : Optional.empty();
     }
 
     private static Optional<String> readText(JsonNode item, String... fieldNames) {

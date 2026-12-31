@@ -1,7 +1,7 @@
 .row {
   display: flex;
-  gap: 16px;
-  padding: 16px 20px 10px;
+  gap: 14px;
+  padding: 16px 10px 16px 20px;
   border-bottom: 1px solid var(--color-border-soft);
 }
 
@@ -9,9 +9,17 @@
   background-color: var(--color-surface-soft);
 }
 
-.cover {
-  width: 92px;
-  height: 92px;
+.cover,
+.bread {
+  width: 76px;
+  height: 76px;
+}
+
+.bread {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-image);
 }
 
 .text {
@@ -20,18 +28,50 @@
 }
 
 .name {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 27px;
+  line-height: 26px;
 }
 
-.district {
+.place {
   color: var(--color-text-tertiary);
   font-size: 15px;
-  font-weight: 400;
+}
+
+.tip {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.when {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.noWait {
+  background-color: var(--color-no-wait);
 }
 
 .actions {
   display: flex;
-  margin-left: -11px;
+  flex-direction: column;
 }

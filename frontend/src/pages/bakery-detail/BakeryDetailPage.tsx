@@ -8,7 +8,6 @@ import TipGrid from '../../features/course/components/TipGrid/TipGrid'
 import { toMapPoints } from '../../features/course/describe'
 import BackLink from '../../shared/components/BackLink/BackLink'
 import MapView from '../../shared/components/MapView/MapView'
-import MoreLink from '../../shared/components/MoreLink/MoreLink'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
 import SectionTitle from '../../shared/components/SectionTitle/SectionTitle'
 import { useAsync } from '../../shared/hooks/useAsync'
@@ -34,19 +33,25 @@ function BakeryDetailPage() {
 
   const { detail, tips, courses, reviews } = data
 
-  function handleReviewsChange(next: BakeryReview[]) {
-    if (data) setData({ ...data, reviews: next })
+  async function handleReviewsChange(next: BakeryReview[]) {
+    setData({ detail, tips, courses, reviews: next })
+    // 평균 대기시간은 다녀온 기록까지 더해 서버가 계산하므로 다시 받는다. 못 받으면 예전 값을 둔다.
+    try {
+      setData({ detail: await getBakeryDetail(detail.bakeryId), tips, courses, reviews: next })
+    } catch {
+      // 리뷰는 이미 저장됐다.
+    }
   }
 
   return (
     <div className="container">
       <BackLink to="/bakery-explore">빵집</BackLink>
-      <BakeryHero bakery={detail} reviews={reviews} tips={tips} />
+      <BakeryHero bakery={detail} reviews={reviews} />
       <div className={styles.map}><MapView label={`${detail.name} 위치`} points={toMapPoints([detail])} /></div>
 
       {tips.length > 0 && (
         <section className={styles.section} aria-labelledby="tips-title">
-          <SectionTitle id="tips-title" action={<MoreLink to="/bakery-tips">전체 보기</MoreLink>}>다녀온 사람의 한 줄</SectionTitle>
+          <SectionTitle id="tips-title">다녀온 사람의 한 줄</SectionTitle>
           <TipGrid tips={tips} />
         </section>
       )}

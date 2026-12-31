@@ -28,10 +28,11 @@ public class BakerySyncJob {
         this.bakeryRepository = bakeryRepository;
     }
 
-    /** 처음 켰을 때처럼 받아 둔 빵집이 하나도 없으면 바로 받는다. */
+    /** 처음 켰거나, 대전 빵집만 받아 두었거나, 한 매장이 나뉘어 있으면 새벽까지 기다리지 않고 바로 받는다. */
     @EventListener(ApplicationReadyEvent.class)
     public void syncOnFirstStart() {
-        if (!bakeryRepository.existsByPublicDataIdIsNotNull()) sync();
+        if (!bakeryRepository.existsByPublicDataIdIsNotNullAndRegionNot("대전")
+            || bakerySyncService.hasSplitBakeries()) sync();
     }
 
     @Scheduled(cron = "${crumbly.bakery-api.sync-cron:0 30 4 * * *}", zone = "Asia/Seoul")
@@ -43,9 +44,9 @@ public class BakerySyncJob {
 
         try {
             // 외부 요청을 기다리는 동안 DB 연결을 잡지 않도록 먼저 다 받은 뒤 저장한다.
-            var result = bakerySyncService.sync(publicBakeryClient.fetchOpenBakeriesInDaejeon());
-            log.info("빵집 동기화 완료: 영업 중 {}곳, 추가 {}곳, 폐업 {}곳, 저장 못 함 {}곳",
-                result.open(), result.added(), result.closed(), result.skipped());
+            var result = bakerySyncService.sync(publicBakeryClient.fetchOpenBakeries());
+            log.info("빵집 동기화 완료: 영업 중 {}곳, 추가 {}곳, 폐업 {}곳, 합침 {}건, 저장 못 함 {}곳",
+                result.open(), result.added(), result.closed(), result.merged(), result.skipped());
         } catch (RuntimeException exception) {
             log.error("빵집 동기화 실패: {}", exception.getMessage());
         }

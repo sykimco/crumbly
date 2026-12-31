@@ -7,11 +7,11 @@ import { useBag } from '../../../../features/bakery/bag'
 import RatingSummary from '../../../../features/bakery/components/RatingSummary/RatingSummary'
 import type { BakeryDetail, BakeryReview } from '../../../../features/bakery/types'
 import { useFavoriteBakeries } from '../../../../features/bakery/useFavoriteBakeries'
-import type { BakeryTip } from '../../../../features/course/types'
 import Button from '../../../../shared/components/Button/Button'
 import Cover from '../../../../shared/components/Cover/Cover'
 import Icon from '../../../../shared/components/Icon/Icon'
 import Tag from '../../../../shared/components/Tag/Tag'
+import { formatPlace } from '../../../../shared/lib/region'
 import { averageRating } from '../../summarizeReviews'
 import BakeryInfo from '../BakeryInfo/BakeryInfo'
 import styles from './BakeryHero.module.css'
@@ -19,10 +19,9 @@ import styles from './BakeryHero.module.css'
 interface BakeryHeroProps {
   bakery: BakeryDetail
   reviews: BakeryReview[]
-  tips: BakeryTip[]
 }
 
-function BakeryHero({ bakery, reviews, tips }: BakeryHeroProps) {
+function BakeryHero({ bakery, reviews }: BakeryHeroProps) {
   const requireLogin = useRequireLogin()
   const { profile } = useSession()
   const { isFavorite, toggleFavorite, saveFailed } = useFavoriteBakeries(profile !== null)
@@ -38,10 +37,10 @@ function BakeryHero({ bakery, reviews, tips }: BakeryHeroProps) {
     <section className={styles.hero} aria-label="빵집 소개">
       <Cover imageUrl={bakery.imageUrl} breadSize={208} className={styles.picture} />
       <div className={styles.text}>
-        <div><Tag tone="brand">{bakery.district}</Tag></div>
+        <div><Tag tone="brand">{formatPlace(bakery)}</Tag></div>
         <h1 className={styles.name}>{bakery.name}</h1>
         <RatingSummary rating={averageRating(reviews)} reviewCount={reviews.length} />
-        <BakeryInfo bakery={bakery} waitMinutes={tips.flatMap((tip) => tip.waitMinutes ?? [])} />
+        <BakeryInfo bakery={bakery} />
         {bakery.closed && <p className="error-text">지금은 문 닫은 곳이에요.</p>}
         <div className={styles.actions}>
           {!bakery.closed && (

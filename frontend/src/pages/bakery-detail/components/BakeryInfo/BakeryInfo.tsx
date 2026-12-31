@@ -1,25 +1,18 @@
+import clockIcon from '../../../../assets/icons/clock.svg'
 import phoneIcon from '../../../../assets/icons/phone.svg'
 import pinIcon from '../../../../assets/icons/pin.svg'
-import talkIcon from '../../../../assets/icons/talk.svg'
+import { describeAverageWait } from '../../../../features/bakery/describeWait'
 import type { BakeryDetail } from '../../../../features/bakery/types'
 import Icon from '../../../../shared/components/Icon/Icon'
 import styles from './BakeryInfo.module.css'
 
-interface BakeryInfoProps {
-  bakery: BakeryDetail
-  /** 다녀온 사람들이 적은 대기 시간. 최근 순서다. */
-  waitMinutes: number[]
-}
-
-const MAX_WAITS = 3
-
 /** 값이 없는 항목은 지어내지 않고 줄을 뺀다. */
-function BakeryInfo({ bakery, waitMinutes }: BakeryInfoProps) {
-  const waits = waitMinutes.slice(0, MAX_WAITS).map((minutes) => `${minutes}분`).join(', ')
+function BakeryInfo({ bakery }: { bakery: BakeryDetail }) {
+  const { waiting } = bakery
   const rows = [
     { icon: pinIcon, label: '주소', value: bakery.address },
     { icon: phoneIcon, label: '전화', value: bakery.phoneNumber },
-    { icon: talkIcon, label: '기다림', value: waits && `최근 기록 ${waits}` },
+    { icon: clockIcon, label: '대기', value: waiting && `${describeAverageWait(waiting)} · 기록 ${waiting.recordCount}개` },
   ].filter((row) => row.value)
 
   return (

@@ -4,6 +4,7 @@ import BakeryRow from '../../../../features/bakery/components/BakeryRow/BakeryRo
 import { useFavoriteBakeries } from '../../../../features/bakery/useFavoriteBakeries'
 import Button from '../../../../shared/components/Button/Button'
 import EmptyState from '../../../../shared/components/EmptyState/EmptyState'
+import PageStatus from '../../../../shared/components/PageStatus/PageStatus'
 import type { BakeryBrowser } from '../../useBakeryBrowser'
 import styles from './BakeryResults.module.css'
 
@@ -11,10 +12,15 @@ function BakeryResults({ browser }: { browser: BakeryBrowser }) {
   const requireLogin = useRequireLogin()
   const { profile } = useSession()
   const { isFavorite, toggleFavorite, saveFailed } = useFavoriteBakeries(profile !== null)
-  const { matched, visible, selected } = browser
+  const { matched, visible, selected, loading, failed, regionCounts } = browser
 
   function handleFavorite(bakeryId: number) {
     if (requireLogin('빵집을 찜하려면 로그인이 필요해요.')) void toggleFavorite(bakeryId)
+  }
+
+  if (loading) return <PageStatus failed={failed} failedMessage="빵집을 불러오지 못했어요." />
+  if (regionCounts && visible.length === 0) {
+    return <EmptyState look="plain" message="지도에서 지역을 누르면 그곳의 빵집이 나와요" />
   }
 
   return (

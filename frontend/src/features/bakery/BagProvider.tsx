@@ -26,9 +26,9 @@ function BagProvider({ children }: { children: ReactNode }) {
   const bag: Bag = {
     bakeries,
     has,
-    toggle: ({ bakeryId, name, district, latitude, longitude }) => save(has(bakeryId)
+    toggle: ({ bakeryId, name, region, district, latitude, longitude }) => save(has(bakeryId)
       ? bakeries.filter((bakery) => bakery.bakeryId !== bakeryId)
-      : [...bakeries, { bakeryId, name, district, latitude, longitude }]),
+      : [...bakeries, { bakeryId, name, region, district, latitude, longitude }]),
     clear: () => save([]),
   }
 
