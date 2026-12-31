@@ -1,0 +1,42 @@
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.latest {
+  display: grid;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-wash);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.start {
+  margin-left: auto;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+.count {
+  display: flex;
+  flex-direction: column-reverse;
+  font-size: 15px;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 38px;
+}

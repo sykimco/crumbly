@@ -1,0 +1,106 @@
+.layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.navigation {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100dvh;
+  padding: 24px 14px;
+  overflow-y: auto;
+  background-color: var(--color-surface-soft);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 20px;
+  color: var(--color-brand);
+  font-family: Fredoka, 'Pretendard Variable', sans-serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu:hover {
+  color: var(--color-brand);
+}
+
+.menu[aria-current='page'] {
+  color: var(--color-brand);
+  background-color: var(--color-surface);
+  font-weight: 700;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.main {
+  min-width: 0;
+  padding: 34px 36px 64px;
+}
+
+/* 좁은 화면에서는 메뉴를 위로 올려 옆으로 밀어서 본다. */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .navigation {
+    z-index: 5;
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    padding: 10px 14px;
+    overflow-x: auto;
+  }
+
+  .brand {
+    padding: 0 8px 0 0;
+    font-size: 22px;
+  }
+
+  .back {
+    margin-top: 0;
+  }
+
+  .main {
+    padding: 24px 20px 56px;
+  }
+}

@@ -1,5 +1,6 @@
 package com.crumbly.backend.notification;
 
+import com.crumbly.backend.common.KoreaTime;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -25,14 +26,25 @@ public class NotificationService implements NotificationSink {
     @Override
     @Transactional
     public void record(NotificationEvent event) {
+        insert(event, null);
+    }
+
+    @Override
+    @Transactional
+    public void notice(AdminNotice notice) {
+        insert(new NotificationEvent(notice.recipientId(), notice.adminId(), notice.type(), notice.sourceId(), null),
+            notice.message());
+    }
+
+    private void insert(NotificationEvent event, String message) {
         if (event.recipientId() == event.actorId()) return;
         int inserted = jdbc.update("""
-            INSERT IGNORE INTO notification (recipient_id, actor_id, type, target_id, parent_id)
-            VALUES (:recipient, :actor, :type, :target, :parent)
+            INSERT IGNORE INTO notification (recipient_id, actor_id, type, target_id, parent_id, message, created_at)
+            VALUES (:recipient, :actor, :type, :target, :parent, :message, :now)
             """, new MapSqlParameterSource()
                 .addValue("recipient", event.recipientId()).addValue("actor", event.actorId())
                 .addValue("type", event.type().name()).addValue("target", event.targetId())
-                .addValue("parent", event.parentId()));
+                .addValue("parent", event.parentId()).addValue("message", message).addValue("now", KoreaTime.now()));
         if (inserted == 0) return;
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override public void afterCommit() { stream.changed(event.recipientId()); }
@@ -44,11 +56,15 @@ public class NotificationService implements NotificationSink {
         return jdbc.query("""
             SELECT n.*, u.nickname FROM notification n JOIN users u ON u.id = n.actor_id
             WHERE n.recipient_id = :userId ORDER BY n.id DESC LIMIT 50
-            """, Map.of("userId", userId), (row, index) -> new NotificationResponse(
-                row.getLong("id"), NotificationType.valueOf(row.getString("type")),
-                row.getLong("actor_id"), row.getString("nickname"), row.getLong("target_id"),
-                row.getObject("parent_id", Long.class), row.getTimestamp("created_at").toLocalDateTime(),
-                row.getTimestamp("read_at") != null));
+            """, Map.of("userId", userId), (row, index) -> {
+                String message = row.getString("message");
+                boolean fromAdmin = message != null;
+                return new NotificationResponse(
+                    row.getLong("id"), NotificationType.valueOf(row.getString("type")),
+                    fromAdmin ? null : (Long) row.getLong("actor_id"), fromAdmin ? null : row.getString("nickname"),
+                    row.getLong("target_id"), row.getObject("parent_id", Long.class), message,
+                    row.getTimestamp("created_at").toLocalDateTime(), row.getTimestamp("read_at") != null);
+            });
     }
 
     @Transactional(readOnly = true)

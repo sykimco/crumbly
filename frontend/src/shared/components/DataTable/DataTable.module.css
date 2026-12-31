@@ -1,0 +1,39 @@
+.scroller {
+  /* 화면 낭독기용 글자가 표 밖으로 나가 화면을 넓히지 않게 가둔다. */
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 15px;
+}
+
+.table th {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border-section);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.table tr[aria-current='true'] td {
+  background-color: var(--color-surface-wash);
+}
+
+.table .empty {
+  padding-block: 56px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}

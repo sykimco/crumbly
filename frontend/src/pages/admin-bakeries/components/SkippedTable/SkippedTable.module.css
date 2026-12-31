@@ -1,0 +1,10 @@
+.dialog {
+  padding: 32px 28px 28px;
+}
+
+.title {
+  margin-bottom: 20px;
+  padding-right: 40px;
+  font-size: 22px;
+  font-weight: 700;
+}

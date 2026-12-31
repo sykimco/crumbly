@@ -22,7 +22,7 @@ function PlanDetailPage() {
     describePlan(course),
     `작성일 ${formatDate(course.createdAt)}`,
     course.source && `${course.source.authorNickname} 님 코스에서 가져왔어요`,
-    course.isPublic ? '공개 코스' : '나만 볼 수 있어요',
+    course.hidden ? '관리자가 숨긴 코스라 나만 볼 수 있어요' : course.isPublic ? '공개 코스' : '나만 볼 수 있어요',
   ].filter(Boolean).join(' · ')
 
   return (

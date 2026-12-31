@@ -22,6 +22,8 @@ public record CourseResponse(
     Long coverImageId,
     LocalDateTime createdAt,
     boolean isPublic,
+    /** 관리자가 숨겼는지. 숨긴 코스는 만든 사람에게만 준다. */
+    boolean hidden,
     int viewCount,
     long likeCount,
     boolean liked,

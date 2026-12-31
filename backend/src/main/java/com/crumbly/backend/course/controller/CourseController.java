@@ -68,7 +68,7 @@ public class CourseController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CourseResponse create(@AuthenticationPrincipal OidcUser user, @Valid @RequestBody PlanRequest request) {
-        long userId = memberId(user);
+        long userId = accounts.getWriter(user).id();
         return reader.getCourse(service.create(userId, request), userId);
     }
 
@@ -82,7 +82,7 @@ public class CourseController {
     public CourseResponse update(
             @AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @Valid @RequestBody PlanRequest request
     ) {
-        long userId = memberId(user);
+        long userId = accounts.getWriter(user).id();
         service.update(userId, courseId, request);
         return reader.getCourse(courseId, userId);
     }

@@ -40,6 +40,8 @@ export interface Course extends CourseContent {
   estimatedMinutes: number
   createdAt: string
   isPublic: boolean
+  /** 관리자가 숨긴 코스. 만든 사람에게만 온다. */
+  hidden: boolean
   viewCount: number
   likeCount: number
   liked: boolean
@@ -63,6 +65,8 @@ export interface CourseComment {
   writtenOn: string
   /** 쓴 뒤에 고쳤는지 */
   edited: boolean
+  /** 관리자가 숨긴 댓글. 쓴 사람에게만 온다. */
+  hidden: boolean
   text: string
   likeCount: number
   liked: boolean

@@ -3,6 +3,11 @@ import type { BakeryReview } from './types'
 
 const SCORES = [5, 4, 3, 2, 1]
 
+/** 별점과 통계에 넣을 리뷰. 관리자가 숨긴 내 리뷰를 뺀다. */
+export function countedReviews(reviews: BakeryReview[]) {
+  return reviews.filter((review) => !review.hidden)
+}
+
 /** 리뷰가 없으면 null */
 export function averageRating(reviews: BakeryReview[]) {
   if (reviews.length === 0) return null

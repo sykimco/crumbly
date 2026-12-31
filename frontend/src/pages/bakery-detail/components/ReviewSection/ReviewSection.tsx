@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { useSession } from '../../../../features/auth/session'
 import { addReview, deleteReview, editReview } from '../../../../features/bakery/reviewApi'
+import { countedReviews } from '../../../../features/bakery/summarizeReviews'
 import type { BakeryReview, ReviewInput } from '../../../../features/bakery/types'
 import Button from '../../../../shared/components/Button/Button'
 import SectionTitle from '../../../../shared/components/SectionTitle/SectionTitle'
@@ -52,7 +53,7 @@ function ReviewSection({ bakeryId, reviews, onChange }: ReviewSectionProps) {
   return (
     <section ref={sectionRef} id="reviews" className={styles.section} aria-labelledby="reviews-title">
       <SectionTitle id="reviews-title" lined count={reviews.length}>리뷰</SectionTitle>
-      <RatingBreakdown reviews={reviews} />
+      <RatingBreakdown reviews={countedReviews(reviews)} />
       {reviews.some(isMine)
         ? <p className={`muted ${styles.written}`}>이 빵집에는 이미 리뷰를 남겼어요. 내 리뷰에서 수정할 수 있어요.</p>
         : <ReviewStarter title={reviews.length > 0 ? '다녀오셨나요?' : '첫 리뷰를 남겨주세요'} onSubmit={handleAdd} />}

@@ -13,6 +13,8 @@ services:
       CRUMBLY_FRONTEND_URL: ${CRUMBLY_FRONTEND_URL:-http://localhost:5173}
       PUBLIC_BAKERY_API_KEY: ${PUBLIC_BAKERY_API_KEY:-}
       TMAP_APP_KEY: ${TMAP_APP_KEY:-}
+      CRUMBLY_ADMIN_EMAILS: ${CRUMBLY_ADMIN_EMAILS:-}
+      TZ: Asia/Seoul
     depends_on:
       db:
         condition: service_healthy

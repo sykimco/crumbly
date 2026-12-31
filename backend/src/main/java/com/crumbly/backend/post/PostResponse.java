@@ -12,6 +12,8 @@ public record PostResponse(
     OffsetDateTime writtenAt,
     /** 쓴 뒤에 고쳤는지 */
     boolean edited,
+    /** 관리자가 숨겼는지. 숨긴 글은 쓴 사람에게만 준다. */
+    boolean hidden,
     String title,
     /** 서식 없는 글. 목록에서는 앞부분만 준다. */
     String text,

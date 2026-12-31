@@ -4,6 +4,7 @@ import java.sql.Statement;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.crumbly.backend.user.UserRestrictions;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -19,10 +20,12 @@ import org.springframework.web.server.ResponseStatusException;
 public class GoogleAccountService {
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transactions;
+    private final UserRestrictions restrictions;
 
-    public GoogleAccountService(JdbcTemplate jdbc, TransactionTemplate transactions) {
+    public GoogleAccountService(JdbcTemplate jdbc, TransactionTemplate transactions, UserRestrictions restrictions) {
         this.jdbc = jdbc;
         this.transactions = transactions;
+        this.restrictions = restrictions;
     }
 
     public void registerIfNew(OidcUser user) {
@@ -57,6 +60,15 @@ public class GoogleAccountService {
         return Optional.ofNullable(user)
             .flatMap(value -> find(value.getSubject()))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+    }
+
+    /** 글을 쓰거나 고치려는 회원. 이용이 제한됐으면 403으로 응답한다. */
+    public Member getWriter(OidcUser user) {
+        var member = getCurrent(user);
+        if (restrictions.findCurrent(member.id()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "이용이 제한되어 글을 쓸 수 없습니다.");
+        }
+        return member;
     }
 
     private void createAccount(OidcUser user) {

@@ -55,7 +55,7 @@ public class PostController {
     @PostMapping("/api/posts")
     @ResponseStatus(HttpStatus.CREATED)
     public PostResponse add(@AuthenticationPrincipal OidcUser user, @Valid @RequestBody PostRequest request) {
-        long userId = memberId(user);
+        long userId = writerId(user);
         return reader.getPost(service.add(userId, request), userId);
     }
 
@@ -63,7 +63,7 @@ public class PostController {
     public PostResponse edit(
             @AuthenticationPrincipal OidcUser user, @PathVariable long postId, @Valid @RequestBody PostRequest request
     ) {
-        long userId = memberId(user);
+        long userId = writerId(user);
         service.edit(userId, postId, request);
         return reader.getPost(postId, userId);
     }
@@ -97,7 +97,7 @@ public class PostController {
     public PostCommentResponse addComment(
             @AuthenticationPrincipal OidcUser user, @PathVariable long postId, @Valid @RequestBody PostCommentRequest request
     ) {
-        return service.addComment(memberId(user), postId, request.text());
+        return service.addComment(writerId(user), postId, request.text());
     }
 
     @PutMapping("/api/posts/{postId}/comments/{commentId}")
@@ -105,7 +105,7 @@ public class PostController {
             @AuthenticationPrincipal OidcUser user, @PathVariable long postId, @PathVariable long commentId,
             @Valid @RequestBody PostCommentRequest request
     ) {
-        return service.editComment(memberId(user), postId, commentId, request.text());
+        return service.editComment(writerId(user), postId, commentId, request.text());
     }
 
     @DeleteMapping("/api/posts/{postId}/comments/{commentId}")
@@ -130,6 +130,10 @@ public class PostController {
 
     private long memberId(OidcUser user) {
         return accounts.getCurrent(user).id();
+    }
+
+    private long writerId(OidcUser user) {
+        return accounts.getWriter(user).id();
     }
 
     /** 로그인하지 않은 사람도 볼 수 있는 화면에서 쓴다. */

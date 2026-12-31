@@ -1,0 +1,31 @@
+.open {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.open:hover .title {
+  color: var(--color-brand);
+}
+
+.title {
+  display: block;
+  font-size: 16px;
+}
+
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.date {
+  white-space: nowrap;
+}

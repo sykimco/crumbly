@@ -70,7 +70,7 @@ function HeaderActions({ opened, onToggle, onClose }: HeaderActionsProps) {
       )}
       {opened === 'bag' && <BagPanel onClose={onClose} />}
       {opened === 'notifications' && <NotificationPanel {...notifications} onClose={onClose} />}
-      {opened === 'profile' && profile && <ProfileMenu nickname={profile.nickname} />}
+      {opened === 'profile' && profile && <ProfileMenu nickname={profile.nickname} admin={profile.admin} />}
     </div>
   )
 }

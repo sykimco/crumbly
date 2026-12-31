@@ -1,0 +1,11 @@
+.count {
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-brand);
+  background-color: var(--color-error);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}

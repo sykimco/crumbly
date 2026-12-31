@@ -3,6 +3,7 @@ package com.crumbly.backend.bakery.service;
 import com.crumbly.backend.bakery.client.PublicBakery;
 import com.crumbly.backend.bakery.client.PublicBakeryList;
 import com.crumbly.backend.bakery.entity.Bakery;
+import com.crumbly.backend.bakery.repository.BakeryCorrections;
 import com.crumbly.backend.bakery.repository.BakeryMergeRepository;
 import com.crumbly.backend.bakery.repository.BakeryRepository;
 import org.junit.jupiter.api.Test;
@@ -23,7 +24,8 @@ import static org.mockito.Mockito.when;
 
 class BakerySyncServiceTest {
     private final BakeryRepository repository = mock(BakeryRepository.class);
-    private final BakerySyncService service = new BakerySyncService(repository, mock(BakeryMergeRepository.class));
+    private final BakerySyncService service = new BakerySyncService(repository, mock(BakeryMergeRepository.class),
+        mock(BakeryCorrections.class));
 
     @Test
     void 새로_연_빵집을_추가한다() {
@@ -78,7 +80,7 @@ class BakerySyncServiceTest {
         var bakery = new Bakery(source("1", "좌표 없는 빵집"), false);
         givenSaved(bakery);
 
-        var result = service.sync(new PublicBakeryList(Set.of("1"), List.of()));
+        var result = service.sync(new PublicBakeryList(Set.of("1"), List.of(), List.of()));
 
         assertThat(bakery.isClosed()).isFalse();
         assertThat(result.skipped()).isEqualTo(1);
@@ -86,7 +88,7 @@ class BakerySyncServiceTest {
 
     @Test
     void 빈_목록을_받으면_아무것도_바꾸지_않는다() {
-        assertThatThrownBy(() -> service.sync(new PublicBakeryList(Set.of(), List.of())))
+        assertThatThrownBy(() -> service.sync(new PublicBakeryList(Set.of(), List.of(), List.of())))
             .isInstanceOf(IllegalStateException.class);
         verify(repository, never()).findByPublicDataIdIsNotNull();
     }
@@ -107,7 +109,7 @@ class BakerySyncServiceTest {
     }
 
     private static PublicBakeryList list(PublicBakery bakery) {
-        return new PublicBakeryList(Set.of(bakery.publicDataId()), List.of(bakery));
+        return new PublicBakeryList(Set.of(bakery.publicDataId()), List.of(bakery), List.of());
     }
 
     private static PublicBakery source(String id, String name) {

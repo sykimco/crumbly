@@ -1,0 +1,4 @@
+/* 좁은 표에서도 글자를 접지 않는다. */
+.button {
+  white-space: nowrap;
+}

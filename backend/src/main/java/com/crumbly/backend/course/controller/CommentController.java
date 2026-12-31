@@ -45,7 +45,7 @@ public class CommentController {
     public CommentResponse add(
             @AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @Valid @RequestBody CommentRequest request
     ) {
-        return comments.add(memberId(user), courseId, request.text());
+        return comments.add(accounts.getWriter(user).id(), courseId, request.text());
     }
 
     @PutMapping("/{commentId}")
@@ -53,7 +53,7 @@ public class CommentController {
             @AuthenticationPrincipal OidcUser user, @PathVariable long courseId, @PathVariable long commentId,
             @Valid @RequestBody CommentRequest request
     ) {
-        return comments.edit(memberId(user), courseId, commentId, request.text());
+        return comments.edit(accounts.getWriter(user).id(), courseId, commentId, request.text());
     }
 
     @DeleteMapping("/{commentId}")

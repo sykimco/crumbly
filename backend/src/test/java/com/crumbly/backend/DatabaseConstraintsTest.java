@@ -27,7 +27,7 @@ class DatabaseConstraintsTest {
 
     @Test
     void latestMigrationAppliesToMySql() {
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("25");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("29");
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables "
             + "WHERE table_schema = DATABASE() AND table_name IN ('review_shop_point', 'notification', 'content_image')",
             Long.class)).isEqualTo(3L);

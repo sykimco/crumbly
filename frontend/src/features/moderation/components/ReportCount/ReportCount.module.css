@@ -1,0 +1,7 @@
+.none {
+  color: var(--color-text-tertiary);
+}
+
+.some {
+  color: var(--color-error);
+}

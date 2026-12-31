@@ -1,0 +1,27 @@
+.search {
+  width: 340px;
+  max-width: 100%;
+}
+
+.text {
+  line-height: 24px;
+  white-space: pre-line;
+}
+
+.parent {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.author:hover,
+.parent:hover {
+  color: var(--color-brand);
+}
+
+.date {
+  white-space: nowrap;
+}

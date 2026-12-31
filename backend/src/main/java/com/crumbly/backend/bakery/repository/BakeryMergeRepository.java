@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public class BakeryMergeRepository {
 
-    private static final List<String> RECORDS = List.of("bakery_favorite", "review", "course_bakery", "visit", "stamp");
+    private static final List<String> RECORDS = List.of("bakery_favorite", "review", "course_bakery", "visit", "stamp", "bakery_alias");
 
     private final JdbcClient jdbc;
 

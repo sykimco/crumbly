@@ -1,0 +1,24 @@
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.text {
+  min-width: 0;
+}
+
+.nickname {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.nickname:hover {
+  color: var(--color-brand);
+}
+
+.note {
+  display: block;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}

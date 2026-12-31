@@ -44,12 +44,21 @@ public interface BakeryRepository extends JpaRepository<Bakery, Long> {
         """, nativeQuery = true)
     List<Bakery> findNearby(long bakeryId, int size);
 
+    /** 관리자가 고칠 빵집을 찾는다. 문을 닫은 곳과 프랜차이즈도 나온다. */
+    @Query("""
+        select bakery from Bakery bakery
+        where bakery.name like :pattern escape '!' or bakery.address like :pattern escape '!'
+        order by bakery.name, bakery.id
+        """)
+    List<Bakery> findAnyByNameOrAddress(String pattern, Limit limit);
+
     List<Bakery> findByPublicDataIdIsNotNull();
 
     boolean existsByPublicDataIdIsNotNullAndRegionNot(String region);
 
     /** 리뷰가 하나라도 있는 빵집만 돌려준다. */
-    @Query(value = "select bakery_id as bakeryId, avg(rating) as rating, count(*) as reviewCount from review group by bakery_id",
+    @Query(value = "select bakery_id as bakeryId, avg(rating) as rating, count(*) as reviewCount"
+        + " from review where hidden_at is null group by bakery_id",
         nativeQuery = true)
     List<ReviewSummary> summarizeReviews();
 
@@ -57,6 +66,7 @@ public interface BakeryRepository extends JpaRepository<Bakery, Long> {
     @Query(value = """
         select review.bakery_id as bakeryId, eaten.kind as kind from review
         join review_bread_kind eaten on eaten.review_id = review.id
+        where review.hidden_at is null
         group by review.bakery_id, eaten.kind
         order by review.bakery_id, count(*) desc, eaten.kind
         """, nativeQuery = true)
@@ -66,7 +76,7 @@ public interface BakeryRepository extends JpaRepository<Bakery, Long> {
     @Query(value = """
         select bakery_id as bakeryId, avg(wait_minutes) as minutes, count(*) as recordCount
         from review
-        where wait_minutes is not null and (:bakeryId is null or bakery_id = :bakeryId)
+        where hidden_at is null and wait_minutes is not null and (:bakeryId is null or bakery_id = :bakeryId)
         group by bakery_id
         """, nativeQuery = true)
     List<AverageWait> averageWaits(Long bakeryId);

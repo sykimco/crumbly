@@ -1,0 +1,16 @@
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.text:hover {
+  color: var(--color-brand);
+}
+
+.parent {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}

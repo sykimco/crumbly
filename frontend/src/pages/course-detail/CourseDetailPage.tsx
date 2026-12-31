@@ -6,9 +6,11 @@ import { getPublicCourse, setLiked } from '../../features/course/api'
 import CourseActionsMenu from '../../features/course/components/CourseActionsMenu/CourseActionsMenu'
 import CourseSource from '../../features/course/components/CourseSource/CourseSource'
 import { describePlaces } from '../../features/course/describe'
+import ReportMenu from '../../features/moderation/components/ReportMenu/ReportMenu'
 import StoryBody from '../../features/editor/components/StoryBody/StoryBody'
 import ArticleHead from '../../shared/components/ArticleHead/ArticleHead'
 import BackLink from '../../shared/components/BackLink/BackLink'
+import Notice from '../../shared/components/Notice/Notice'
 import PageStatus from '../../shared/components/PageStatus/PageStatus'
 import Tag from '../../shared/components/Tag/Tag'
 import { useAsync } from '../../shared/hooks/useAsync'
@@ -59,8 +61,14 @@ function CourseDetailPage() {
             title={title}
             author={author}
             meta={meta.filter(Boolean).join(' · ')}
-            action={mine ? <CourseActionsMenu course={course} /> : <AuthorFollow key={author.userId} userId={author.userId} />}
+            action={mine ? <CourseActionsMenu course={course} /> : (
+              <>
+                <AuthorFollow key={author.userId} userId={author.userId} />
+                <ReportMenu label="코스 메뉴" target={{ type: 'COURSE', id: course.courseId, subject: { author: author.nickname, text: title } }} />
+              </>
+            )}
           />
+          {course.hidden && <div className={styles.notice}><Notice>관리자가 숨긴 코스라 나에게만 보여요.</Notice></div>}
           {source && <p className={styles.source}><CourseSource source={source} /></p>}
         </div>
         <div className={styles.side}>

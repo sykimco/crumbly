@@ -4,7 +4,9 @@ import type { Notification } from '../../../features/notification/api'
 import { formatElapsed } from '../../../shared/lib/date'
 import styles from './NotificationPanel.module.css'
 
+/** 관리자가 보낸 알림은 읽기만 하면 되므로 옮겨 갈 화면이 없다. */
 function destination(item: Notification) {
+  if (item.message) return null
   if (item.type === 'FOLLOW') return `/user/${item.actorId}`
   if (item.type === 'COURSE_TAKEN') return `/course/my/${item.parentId}`
   if (item.type === 'COURSE_LIKE') return `/course/${item.targetId}`
@@ -15,7 +17,8 @@ function destination(item: Notification) {
 }
 
 function message(item: Notification) {
-  const action: Record<Notification['type'], string> = {
+  if (item.message) return item.message
+  const action: Partial<Record<Notification['type'], string>> = {
     COURSE_LIKE: '코스를 좋아해요', POST_LIKE: '글을 좋아해요',
     COURSE_COMMENT: '코스에 댓글을 남겼어요', POST_COMMENT: '글에 댓글을 남겼어요',
     COURSE_COMMENT_LIKE: '코스 댓글을 좋아해요', POST_COMMENT_LIKE: '글 댓글을 좋아해요',
@@ -40,8 +43,10 @@ function NotificationPanel({ items, failed, reload, markRead, onClose }: Props) 
     setReadFailed(false)
     try {
       if (!item.read) await markRead(item.notificationId)
+      const path = destination(item)
+      if (!path) return
       onClose()
-      navigate(destination(item))
+      navigate(path)
     } catch {
       setReadFailed(true)
     }

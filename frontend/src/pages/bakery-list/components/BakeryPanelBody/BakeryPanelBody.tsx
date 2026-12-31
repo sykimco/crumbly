@@ -5,7 +5,7 @@ import { getBakeryDetail } from '../../../../features/bakery/api'
 import BakeryInfo from '../../../../features/bakery/components/BakeryInfo/BakeryInfo'
 import BreadTally from '../../../../features/bakery/components/BreadTally/BreadTally'
 import { getReviews } from '../../../../features/bakery/reviewApi'
-import { summarizeReviews } from '../../../../features/bakery/summarizeReviews'
+import { countedReviews, summarizeReviews } from '../../../../features/bakery/summarizeReviews'
 import type { BakeryReview, BakerySummary } from '../../../../features/bakery/types'
 import { getPublicCoursesWith } from '../../../../features/course/api'
 import { describePlan } from '../../../../features/course/describe'
@@ -24,7 +24,7 @@ async function loadBody(bakeryId: number, signal: AbortSignal) {
   const [detail, reviews, courses] = await Promise.all([
     getBakeryDetail(bakeryId, signal), getReviews(bakeryId, signal), getPublicCoursesWith(bakeryId),
   ])
-  return { detail, reviews, courses }
+  return { detail, reviews: countedReviews(reviews), courses }
 }
 
 /** 가게 정보의 스크롤되는 부분. 목록에 이미 있는 주소와 대기는 받는 동안에도 보여준다. */

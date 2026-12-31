@@ -3,7 +3,7 @@ import { getBakeryDetail } from '../../features/bakery/api'
 import BreadTile from '../../features/bakery/components/BreadTile/BreadTile'
 import RatingSummary from '../../features/bakery/components/RatingSummary/RatingSummary'
 import { getReviews } from '../../features/bakery/reviewApi'
-import { averageRating, summarizeReviews } from '../../features/bakery/summarizeReviews'
+import { averageRating, countedReviews, summarizeReviews } from '../../features/bakery/summarizeReviews'
 import type { BakeryReview } from '../../features/bakery/types'
 import { getPublicCoursesWith } from '../../features/course/api'
 import BackLink from '../../shared/components/BackLink/BackLink'
@@ -34,7 +34,8 @@ function BakeryDetailPage() {
   if (!data) return <PageStatus failed={failed} failedMessage="빵집 정보를 불러오지 못했어요." />
 
   const { detail, courses, reviews } = data
-  const summary = summarizeReviews(reviews)
+  const counted = countedReviews(reviews)
+  const summary = summarizeReviews(counted)
   const topKind = summary.kinds[0]?.label ?? null
 
   async function handleReviewsChange(next: BakeryReview[]) {
@@ -56,12 +57,12 @@ function BakeryDetailPage() {
           <div>
             <p className={styles.place}>{formatPlace(detail)}{topKind && ` · ${BREADS[topKind].label}`}</p>
             <h1 className={styles.name}>{detail.name}</h1>
-            <RatingSummary rating={averageRating(reviews)} reviewCount={reviews.length} />
+            <RatingSummary rating={averageRating(counted)} reviewCount={counted.length} />
           </div>
         </header>
         <div className={styles.side}><BakerySideCard bakery={detail} /></div>
         <div className={styles.main}>
-          <ReviewHighlights summary={summary} reviewCount={reviews.length} />
+          <ReviewHighlights summary={summary} reviewCount={counted.length} />
           <PassingCourses courses={courses} bakeryId={detail.bakeryId} />
           <ReviewSection key={detail.bakeryId} bakeryId={detail.bakeryId} reviews={reviews} onChange={handleReviewsChange} />
         </div>

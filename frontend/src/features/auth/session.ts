@@ -6,6 +6,10 @@ export interface SessionProfile {
     nickname: string
     avatar: BreadKind
     photoUrl: string | null
+    /** 관리자 메뉴를 보여줄지. 관리 API는 서버가 따로 막는다. */
+    admin: boolean
+    /** 이용이 제한됐으면 그 기간과 이유. until이 null이면 관리자가 풀 때까지 */
+    restriction: { until: string | null; reason: string } | null
     csrfHeader: string
     csrfToken: string
 }

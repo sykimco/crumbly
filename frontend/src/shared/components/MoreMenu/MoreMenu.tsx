@@ -5,7 +5,7 @@ import styles from './MoreMenu.module.css'
 
 interface MoreMenuProps {
   label: string
-  items: { label: string; danger?: boolean; onSelect: () => void }[]
+  items: { label: string; danger?: boolean; disabled?: boolean; onSelect: () => void }[]
 }
 
 /** 점 세 개를 누르면 펼쳐지는 작은 메뉴 */
@@ -29,7 +29,7 @@ function MoreMenu({ label, items }: MoreMenuProps) {
         <ul className={styles.list}>
           {items.map((item) => (
             <li key={item.label}>
-              <button type="button" className={`${styles.item} ${item.danger ? styles.danger : ''}`} onClick={() => { setOpen(false); item.onSelect() }}>{item.label}</button>
+              <button type="button" className={`${styles.item} ${item.danger ? styles.danger : ''}`} disabled={item.disabled} onClick={() => { setOpen(false); item.onSelect() }}>{item.label}</button>
             </li>
           ))}
         </ul>
