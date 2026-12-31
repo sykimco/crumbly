@@ -68,6 +68,8 @@ export interface BakeryReview {
   writtenOn: string
   /** 쓴 뒤에 고쳤는지 */
   edited: boolean
+  /** 관리자가 숨긴 리뷰. 쓴 사람에게만 오고, 별점과 통계에서는 뺀다. */
+  hidden: boolean
 }
 
 export type ReviewInput = Pick<BakeryReview, 'rating' | 'kinds' | 'traits' | 'shopPoints' | 'text' | 'waitMinutes'>

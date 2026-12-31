@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router'
 import { useRequireLogin } from '../../../../features/auth/loginPrompt'
 import { useSession } from '../../../../features/auth/session'
+import ReportMenu from '../../../../features/moderation/components/ReportMenu/ReportMenu'
 import { addPostComment, deletePostComment, editPostComment, getPostComments, setPostCommentLiked } from '../../../../features/user/postApi'
 import Button from '../../../../shared/components/Button/Button'
 import CommentLikeButton from '../../../../shared/components/CommentLikeButton/CommentLikeButton'
@@ -89,7 +90,7 @@ function CommentSection({ postId, authorId }: { postId: number; authorId: number
       {saveFailed && <p className="error-text" role="alert">처리하지 못했어요. 다시 시도해주세요.</p>}
       {comments.length === 0 && <p className="muted">첫 댓글을 남겨보세요.</p>}
       <ul className={styles.list}>
-        {comments.map(({ commentId, author, writtenAt, edited, text, likeCount, liked }) => (
+        {comments.map(({ commentId, author, writtenAt, edited, hidden, text, likeCount, liked }) => (
           <EditablePost
             key={commentId}
             id={`comment-${commentId}`}
@@ -97,10 +98,17 @@ function CommentSection({ postId, authorId }: { postId: number; authorId: number
             author={author}
             when={formatElapsed(writtenAt)}
             edited={edited}
+            hidden={hidden}
             text={text}
             badge={author.userId === authorId && <span className={styles.writer}>글쓴이</span>}
             actions={<CommentLikeButton liked={liked} count={likeCount} onClick={() => void handleLike(commentId, !liked)} />}
             mine={author.userId === profile?.id}
+            othersMenu={(
+              <ReportMenu
+                label={`${author.nickname} 님의 댓글 메뉴`}
+                target={{ type: 'POST_COMMENT', id: commentId, subject: { author: author.nickname, text } }}
+              />
+            )}
             deleteTitle="댓글을 삭제할까요?"
             deleteMessage="삭제한 댓글은 되돌릴 수 없어요."
             onDelete={() => handleDelete(commentId)}
