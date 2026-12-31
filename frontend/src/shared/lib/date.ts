@@ -9,6 +9,11 @@ export function formatDate(date: string) {
   return `${date.slice(0, 4)}년 ${formatMonthDay(date.slice(0, 10))}`
 }
 
+/** '2026-12-30T18:20:00' → '12월 30일 18:20' */
+export function formatDateTime(dateTime: string) {
+  return `${formatMonthDay(dateTime.slice(0, 10))} ${dateTime.slice(11, 16)}`
+}
+
 /** '방금', '5분 전', '3시간 전'. 하루가 지나면 '12월 29일' */
 export function formatElapsed(dateTime: string, now = new Date()) {
   const minutes = Math.floor((now.getTime() - new Date(dateTime).getTime()) / 60_000)

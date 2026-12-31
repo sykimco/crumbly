@@ -24,9 +24,14 @@
   background-color: transparent;
   font-weight: 600;
   text-align: left;
+  white-space: nowrap;
 }
 
-.item:hover {
+.item:disabled {
+  color: var(--color-text-tertiary);
+}
+
+.item:hover:not(:disabled) {
   background-color: var(--color-surface-pill);
 }
 

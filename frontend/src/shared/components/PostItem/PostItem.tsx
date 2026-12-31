@@ -15,6 +15,8 @@ interface PostItemProps {
   badge?: ReactNode
   tags?: string[]
   edited?: boolean
+  /** 관리자가 숨긴 글. 쓴 사람에게만 보인다. */
+  hidden?: boolean
   /** 글 아래에 놓는 버튼 */
   actions?: ReactNode
   /** 오른쪽 위에 놓는 메뉴 */
@@ -27,7 +29,7 @@ interface PostItemProps {
 
 /** 댓글이나 리뷰 하나 */
 function PostItem({
-  id, author, when, text, badge, tags = [], edited = false, actions, menu, editor, compact = false,
+  id, author, when, text, badge, tags = [], edited = false, hidden = false, actions, menu, editor, compact = false,
 }: PostItemProps) {
   return (
     <li id={id} className={`${styles.post} ${compact ? styles.compact : ''}`}>
@@ -37,6 +39,7 @@ function PostItem({
           <Link to={`/user/${author.userId}`} className={styles.nickname}>{author.nickname}</Link>
           {badge}
           <span className={styles.date}>{when}{edited && ' · 수정됨'}</span>
+          {hidden && <span className={styles.hidden}>관리자가 숨김 · 나에게만 보여요</span>}
         </div>
         {editor ?? (
           <>

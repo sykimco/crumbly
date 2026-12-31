@@ -33,6 +33,8 @@ export interface Post {
   writtenAt: string
   /** 쓴 뒤에 고쳤는지 */
   edited: boolean
+  /** 관리자가 숨긴 글. 쓴 사람에게만 온다. */
+  hidden: boolean
   title: string
   /** 서식을 뺀 글. 목록에는 앞부분만 온다. */
   text: string
@@ -72,6 +74,8 @@ export interface PostComment {
   author: Author
   writtenAt: string
   edited: boolean
+  /** 관리자가 숨긴 댓글. 쓴 사람에게만 온다. */
+  hidden: boolean
   text: string
   likeCount: number
   liked: boolean

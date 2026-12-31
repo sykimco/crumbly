@@ -1,0 +1,15 @@
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 14px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}

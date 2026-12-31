@@ -2,19 +2,25 @@
   position: absolute;
   top: 56px;
   right: 0;
-  width: 200px;
+  width: 216px;
   padding: 8px;
   border-radius: var(--radius-option);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-float);
 }
 
-.nickname {
-  display: block;
-  overflow: hidden;
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
   padding: 8px 14px 12px;
   border-bottom: 1px solid var(--color-border-soft);
+}
+
+.nickname {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -29,6 +35,10 @@
   border-radius: var(--radius-image);
   background-color: transparent;
   font-weight: 600;
+}
+
+.admin {
+  justify-content: space-between;
 }
 
 .item:hover {

@@ -1,0 +1,7 @@
+.notice {
+  padding: 14px 18px;
+  border-radius: var(--radius-image);
+  background-color: var(--color-surface-wash);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
