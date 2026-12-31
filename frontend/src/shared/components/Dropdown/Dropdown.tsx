@@ -17,10 +17,12 @@ interface DropdownProps<T extends string> {
   options: DropdownOption<T>[]
   value: T
   onChange: (value: T) => void
+  /** inline은 큰 문장 속에서 글자처럼 보인다. */
+  look?: 'button' | 'inline'
 }
 
 /** 눌러서 펼친 목록에서 하나를 고른다. 화살표, Home, End, Esc 키로도 쓸 수 있다. */
-function Dropdown<T extends string>({ label, options, value, onChange }: DropdownProps<T>) {
+function Dropdown<T extends string>({ label, options, value, onChange, look = 'button' }: DropdownProps<T>) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -78,7 +80,7 @@ function Dropdown<T extends string>({ label, options, value, onChange }: Dropdow
       <button
         ref={trigger}
         type="button"
-        className={styles.trigger}
+        className={`${styles.trigger} ${styles[look]}`}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${label}: ${selected?.label ?? '고르지 않음'}`}

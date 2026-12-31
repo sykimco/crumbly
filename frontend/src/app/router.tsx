@@ -2,24 +2,24 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import LoginPage from '../pages/auth/LoginPage'
 import BakeryDetailPage from '../pages/bakery-detail/BakeryDetailPage'
 import BakeryListPage from '../pages/bakery-list/BakeryListPage'
-import BakeryTipsPage from '../pages/bakery-tips/BakeryTipsPage'
 import CourseDetailPage from '../pages/course-detail/CourseDetailPage'
-import CourseDistrictPage from '../pages/course-district/CourseDistrictPage'
-import CourseEditorPage from '../pages/course-editor/CourseEditorPage'
-import CourseListPage from '../pages/course-list/CourseListPage'
-import CoursePopularPage from '../pages/course-popular/CoursePopularPage'
-import CourseRecordPage from '../pages/course-record/CourseRecordPage'
-import CourseTransportPage from '../pages/course-transport/CourseTransportPage'
+import CourseHomePage from '../pages/course-home/CourseHomePage'
 import ErrorPage from '../pages/error/ErrorPage'
 import NotFoundPage from '../pages/error/NotFoundPage'
-import HomePage from '../pages/home/HomePage'
-import MyCoursesPage from '../pages/my-courses/MyCoursesPage'
+import CommunityPage from '../pages/community/CommunityPage'
+import MyFavoritesPage from '../pages/my-favorites/MyFavoritesPage'
+import MyFollowsPage from '../pages/my-follows/MyFollowsPage'
 import MyPage from '../pages/my-page/MyPage'
 import PlanDetailPage from '../pages/plan-detail/PlanDetailPage'
+import PostDetailPage from '../pages/post-detail/PostDetailPage'
 import ProfileEditPage from '../pages/profile-edit/ProfileEditPage'
 import UserPage from '../pages/user/UserPage'
 import RequireAuth from './guards/RequireAuth'
 import RootLayout from './layouts/RootLayout'
+
+/** 편집기가 커서 글이나 코스를 쓸 때만 내려받는다. */
+const loadCourseEditorPage = async () => ({ Component: (await import('../pages/course-editor/CourseEditorPage')).default })
+const loadPostWritePage = async () => ({ Component: (await import('../pages/post-write/PostWritePage')).default })
 
 export const router = createBrowserRouter([
   {
@@ -31,34 +31,39 @@ export const router = createBrowserRouter([
         // 화면 하나에서 오류가 나도 헤더는 남아 다른 메뉴로 갈 수 있다.
         errorElement: <ErrorPage />,
         children: [
-          { index: true, element: <HomePage /> },
+          { index: true, element: <CourseHomePage /> },
           { path: 'login', element: <LoginPage /> },
-          { path: 'course/explore', element: <CourseListPage /> },
-          { path: 'course/popular', element: <CoursePopularPage /> },
-          { path: 'course/district', element: <CourseDistrictPage /> },
-          { path: 'course/transport', element: <CourseTransportPage /> },
           { path: 'course/:courseId', element: <CourseDetailPage /> },
           { path: 'bakery-explore', element: <BakeryListPage /> },
-          { path: 'bakery-tips', element: <BakeryTipsPage /> },
           { path: 'bakery-detail/:bakeryId', element: <BakeryDetailPage /> },
+          { path: 'community', element: <CommunityPage /> },
           { path: 'user/:userId', element: <UserPage /> },
+          { path: 'user/:userId/feed/:postId', element: <PostDetailPage /> },
+          { path: 'posts/:postId', element: <PostDetailPage /> },
 
           {
             element: <RequireAuth />,
             children: [
-              { path: 'course/create', element: <CourseEditorPage /> },
-              { path: 'course/my', element: <MyCoursesPage /> },
+              { path: 'course/create', lazy: loadCourseEditorPage },
+              { path: 'course/my', element: <Navigate to="/mypage" replace /> },
               { path: 'course/my/:courseId', element: <PlanDetailPage /> },
-              { path: 'course/my/:courseId/edit', element: <CourseEditorPage /> },
-              { path: 'course/my/:courseId/record', element: <CourseRecordPage /> },
+              { path: 'course/my/:courseId/edit', lazy: loadCourseEditorPage },
+              { path: 'course/my/:courseId/record', element: <Navigate to="/mypage" replace /> },
+              { path: 'community/write', lazy: loadPostWritePage },
+              { path: 'user/:userId/feed/:postId/edit', lazy: loadPostWritePage },
               { path: 'mypage', element: <MyPage /> },
+              { path: 'mypage/follows', element: <MyFollowsPage /> },
+              { path: 'mypage/favorites', element: <MyFavoritesPage /> },
               { path: 'mypage/edit', element: <ProfileEditPage /> },
             ],
           },
 
           // 합쳐진 화면의 예전 주소
           { path: 'signup', element: <Navigate to="/login" replace /> },
-          { path: 'tour', element: <Navigate to="/course/explore" replace /> },
+          ...['course', 'tour', 'course/explore', 'course/popular', 'course/district', 'course/transport'].map((path) => ({
+            path, element: <Navigate to="/" replace />,
+          })),
+          { path: 'bakery-tips', element: <Navigate to="/bakery-explore" replace /> },
           { path: 'bakery-search', element: <Navigate to="/bakery-explore" replace /> },
 
           { path: '*', element: <NotFoundPage /> },

@@ -1,0 +1,35 @@
+.menu {
+  position: relative;
+}
+
+.list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 2px);
+  right: 0;
+  min-width: 120px;
+  padding: 6px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-option);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.item {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-image);
+  background-color: transparent;
+  font-weight: 600;
+  text-align: left;
+}
+
+.item:hover {
+  background-color: var(--color-surface-pill);
+}
+
+.danger {
+  color: var(--color-error);
+}

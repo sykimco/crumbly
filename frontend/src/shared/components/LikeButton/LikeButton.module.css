@@ -1,0 +1,19 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 76px;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-option);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  font-weight: 700;
+}
+
+.button:hover,
+.button[aria-pressed='true'] {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}

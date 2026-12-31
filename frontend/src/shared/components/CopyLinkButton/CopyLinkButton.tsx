@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import linkIcon from '../../../assets/icons/link.svg'
-import Button from '../Button/Button'
 import Icon from '../Icon/Icon'
+import styles from './CopyLinkButton.module.css'
 
 const LABELS = {
-  ready: '링크 복사',
+  ready: '',
   copied: '복사했어요',
   failed: '주소창에서 복사해 주세요',
 }
 
-/** 지금 보는 화면의 주소를 복사한다. 결과는 버튼 글자로 잠시 알려준다. */
+/** 지금 보는 화면의 주소를 복사한다. 결과는 버튼 위에 잠시 알려준다. */
 function CopyLinkButton() {
   const [status, setStatus] = useState<keyof typeof LABELS>('ready')
 
@@ -25,9 +25,12 @@ function CopyLinkButton() {
   }
 
   return (
-    <Button variant="secondary" onClick={handleCopy}>
-      <Icon src={linkIcon} /><span aria-live="polite">{LABELS[status]}</span>
-    </Button>
+    <span className={styles.root}>
+      <button type="button" className={styles.button} aria-label="링크 복사" title="링크 복사" onClick={handleCopy}>
+        <Icon src={linkIcon} size={22} />
+      </button>
+      <span className={styles.result} role="status">{LABELS[status]}</span>
+    </span>
   )
 }
 

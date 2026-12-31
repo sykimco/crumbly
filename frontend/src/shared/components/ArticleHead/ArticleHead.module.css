@@ -1,0 +1,55 @@
+.head {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kicker {
+  margin-bottom: 8px;
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.title {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 50px;
+  overflow-wrap: anywhere;
+}
+
+.writer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.nickname,
+.meta {
+  display: block;
+}
+
+.nickname {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nickname:hover {
+  color: var(--color-brand);
+}
+
+.meta {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 28px;
+    line-height: 39px;
+  }
+}
