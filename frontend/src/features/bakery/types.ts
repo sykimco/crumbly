@@ -30,21 +30,17 @@ export interface BakeryDetail extends BakeryPlace {
   closed: boolean
 }
 
-/** 아직 API에 없는 빵집 정보 */
-export interface BakeryExtra {
-  openingHours: string
-  closedOn: string
-  breads: string[]
-}
-
 export interface BakeryReview {
   reviewId: number
   author: Author
   rating: number
-  kind: BreadKind | null
+  /** 먹은 빵 종류. 고르지 않았으면 비어 있다. */
+  kinds: BreadKind[]
   traits: string[]
   text: string
   writtenOn: string
+  /** 쓴 뒤에 고쳤는지 */
+  edited: boolean
 }
 
-export type ReviewInput = Pick<BakeryReview, 'rating' | 'kind' | 'traits' | 'text'>
+export type ReviewInput = Pick<BakeryReview, 'rating' | 'kinds' | 'traits' | 'text'>

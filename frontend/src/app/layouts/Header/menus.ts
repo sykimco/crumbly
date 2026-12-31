@@ -1,5 +1,3 @@
-import calendarIcon from '../../../assets/icons/calendar.svg'
-import flagIcon from '../../../assets/icons/flag.svg'
 import heartIcon from '../../../assets/icons/heart.svg'
 import mapIcon from '../../../assets/icons/map.svg'
 import pinIcon from '../../../assets/icons/pin.svg'
@@ -7,7 +5,7 @@ import routeIcon from '../../../assets/icons/route.svg'
 import talkIcon from '../../../assets/icons/talk.svg'
 import walkIcon from '../../../assets/icons/walk.svg'
 
-export type Section = 'course' | 'bakery' | 'mine'
+export type Section = 'course' | 'bakery' 
 export type MenuName = 'course' | 'bakery'
 
 export interface MenuLink {
@@ -35,13 +33,6 @@ export const MENUS: Record<MenuName, { label: string; groups: MenuGroup[] }> = {
           { icon: walkIcon, label: '이동수단별 코스', description: '도보, 대중교통, 자동차에 맞는 코스를 골라보세요.', to: '/course/transport' },
         ],
       },
-      {
-        title: '내 빵지순례',
-        links: [
-          { icon: flagIcon, label: '갈 코스', description: '가져온 코스와 직접 만든 계획을 모아 봐요.', to: '/course/my' },
-          { icon: calendarIcon, label: '다녀온 코스', description: '도착 시각과 대기 시간을 기록으로 남겨요.', to: '/course/my?tab=visited' },
-        ],
-      },
     ],
   },
   bakery: {
@@ -60,7 +51,6 @@ export const MENUS: Record<MenuName, { label: string; groups: MenuGroup[] }> = {
 
 /** 지금 주소가 어느 메뉴에 속하는지. 메뉴 아래의 선을 정할 때 쓴다. */
 export function findSection(pathname: string): Section | null {
-  if (pathname.startsWith('/course/my') || pathname === '/course/create') return 'mine'
   if (pathname.startsWith('/course/')) return 'course'
   if (pathname.startsWith('/bakery-')) return 'bakery'
   return null

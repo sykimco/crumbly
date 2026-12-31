@@ -16,7 +16,7 @@ export function averageRating(reviews: BakeryReview[]) {
 
 export function summarizeReviews(reviews: BakeryReview[]) {
   return {
-    kinds: tally(reviews.flatMap(({ kind }) => kind ? [BREADS[kind].label] : [])),
+    kinds: tally(reviews.flatMap(({ kinds }) => kinds.map((kind) => BREADS[kind].label))),
     traits: tally(reviews.flatMap((review) => review.traits)).slice(0, MAX_TRAITS),
   }
 }

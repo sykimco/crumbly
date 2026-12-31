@@ -23,7 +23,7 @@ function BakeryField({ bakeries, count, isAdded, onAdd, children }: BakeryFieldP
 
   return (
     <Field label="빵집" note={`${count}곳`} htmlFor={id}>
-      <SearchField id={id} label="추가할 빵집 검색" placeholder="빵집, 빵, 동네 이름으로 찾아서 추가" value={keyword} onChange={setKeyword} />
+      <SearchField id={id} label="추가할 빵집 검색" placeholder="빵집이나 동네 이름으로 찾아서 추가" value={keyword} onChange={setKeyword} />
       {keyword.trim() && <SearchResults results={filterBakeries(bakeries, { keyword })} isAdded={isAdded} onAdd={onAdd} />}
       {children}
     </Field>

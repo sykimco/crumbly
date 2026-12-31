@@ -13,7 +13,7 @@ function BakerySearchPanel({ browser }: { browser: BakeryBrowser }) {
       </div>
       <SearchField
         label="빵집 이름, 빵, 동네로 찾기"
-        placeholder="빵집, 빵, 동네 이름으로 찾기"
+        placeholder="빵집이나 동네 이름으로 찾기"
         value={browser.keyword}
         onChange={browser.setKeyword}
       />

@@ -1,8 +1,10 @@
 import { describeMinutes, TRANSPORT_OPTIONS } from '../../../../features/course/describe'
 import { TRANSPORT_ICONS } from '../../../../features/course/transportIcons'
 import type { Transport } from '../../../../features/course/types'
-import Icon from '../../../../shared/components/Icon/Icon'
+import Dropdown from '../../../../shared/components/Dropdown/Dropdown'
 import styles from './LegPicker.module.css'
+
+const OPTIONS = TRANSPORT_OPTIONS.map((option) => ({ ...option, icon: TRANSPORT_ICONS[option.value] }))
 
 interface LegPickerProps {
   from: string
@@ -17,15 +19,12 @@ interface LegPickerProps {
 function LegPicker({ from, to, transport, minutes, onChange }: LegPickerProps) {
   return (
     <div className={styles.leg}>
-      <Icon src={TRANSPORT_ICONS[transport]} />
-      <select
-        className={styles.select}
-        aria-label={`${from}에서 ${to}까지 이동수단`}
+      <Dropdown
+        label={`${from}에서 ${to}까지 이동수단`}
+        options={OPTIONS}
         value={transport}
-        onChange={(event) => onChange(event.target.value as Transport)}
-      >
-        {TRANSPORT_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-      </select>
+        onChange={onChange}
+      />
       <span>{minutes === undefined ? '계산하고 있어요' : describeMinutes(minutes)}</span>
     </div>
   )

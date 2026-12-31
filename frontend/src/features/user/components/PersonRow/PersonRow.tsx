@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import Avatar from '../../../../shared/components/Avatar/Avatar'
-import type { UserProfile } from '../../types'
+import type { Person } from '../../types'
 import FollowButton from '../FollowButton/FollowButton'
 import styles from './PersonRow.module.css'
 
 interface PersonRowProps {
-  person: UserProfile
-  onFollow: (following: boolean) => void
+  person: Person
+  onFollow: (following: boolean) => Promise<void>
 }
 
 /** 팔로워·팔로잉 목록의 한 사람 */

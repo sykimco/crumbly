@@ -10,6 +10,10 @@ public record ProfileResponse(
     String photoUrl,
     String introduction,
     List<String> favoriteBreads,
-    List<String> traits
+    List<String> traits,
+    int followerCount,
+    int followingCount,
+    /** 보고 있는 회원이 이 사람을 팔로우하는지. 로그인하지 않았으면 false */
+    boolean isFollowing
 ) {
 }

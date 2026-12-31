@@ -4,9 +4,9 @@ import { rememberReturnPath } from '../../returnPath'
 import styles from './LoginPanel.module.css'
 
 const PICTURES: { bread: BreadKind; size: number }[] = [
-  { bread: 'cookie', size: 104 },
-  { bread: 'morning', size: 130 },
-  { bread: 'cake', size: 104 },
+  { bread: 'baked_treats', size: 104 },
+  { bread: 'soft_bread', size: 130 },
+  { bread: 'cakes_desserts', size: 104 },
 ]
 
 interface LoginPanelProps {

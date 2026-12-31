@@ -1,17 +1,15 @@
 import { isAxiosError } from 'axios'
 import { http } from '../../shared/api/http'
-import { followCounts, followerIds, followingIds } from './samples'
-import type { Profile, ProfileInput, UserProfile } from './types'
+import type { Person, ProfileInput, UserProfile } from './types'
 
 export async function getUser(userId: number): Promise<UserProfile> {
-  const { data } = await http.get<Profile>(`/api/users/${userId}`)
-  const counts = followCounts.get(userId) ?? { followerCount: 0, followingCount: 0 }
-  return { ...data, ...counts, isFollowing: followingIds.has(userId) }
+  const { data } = await http.get<UserProfile>(`/api/users/${userId}`)
+  return data
 }
 
 export async function getMyProfile(): Promise<UserProfile> {
-  const { data } = await http.get<Profile>('/api/users/me')
-  return { ...data, followerCount: followerIds.length, followingCount: followingIds.size, isFollowing: false }
+  const { data } = await http.get<UserProfile>('/api/users/me')
+  return data
 }
 
 /** 다른 사람이 쓰는 닉네임이면 'taken'을 돌려준다. */
@@ -25,28 +23,20 @@ export async function updateMyProfile(input: ProfileInput): Promise<'saved' | 't
   }
 }
 
-/* 팔로우 API가 생기면 아래 함수의 안쪽만 http 요청으로 바꾼다. */
-
-export async function getFollowers(): Promise<UserProfile[]> {
-  return getUsers(followerIds)
+/** 나를 팔로우하는 사람 */
+export async function getFollowers(): Promise<Person[]> {
+  const { data } = await http.get<Person[]>('/api/users/me/followers')
+  return data
 }
 
-export async function getFollowings(): Promise<UserProfile[]> {
-  return getUsers([...followingIds])
+/** 내가 팔로우하는 사람 */
+export async function getFollowings(): Promise<Person[]> {
+  const { data } = await http.get<Person[]>('/api/users/me/followings')
+  return data
 }
 
 export async function setFollowing(userId: number, following: boolean): Promise<UserProfile> {
-  if (followingIds.has(userId) !== following) {
-    const { followerCount, followingCount } = followCounts.get(userId) ?? { followerCount: 0, followingCount: 0 }
-    followCounts.set(userId, { followerCount: followerCount + (following ? 1 : -1), followingCount })
-    if (following) followingIds.add(userId)
-    else followingIds.delete(userId)
-  }
-  return getUser(userId)
-}
-
-/** 예시 사용자를 넣지 않은 서버에서는 없는 회원이 섞여 있으므로 찾은 사람만 돌려준다. */
-async function getUsers(userIds: number[]) {
-  const results = await Promise.allSettled(userIds.map(getUser))
-  return results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
+  const path = `/api/users/${userId}/follow`
+  const { data } = await (following ? http.put<UserProfile>(path) : http.delete<UserProfile>(path))
+  return data
 }

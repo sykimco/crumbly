@@ -40,9 +40,6 @@ function Header() {
                 <span className={styles.arrow}><Icon src={downIcon} /></span>
               </button>
             ))}
-            <Link to="/course/my" className={`${styles.menu} ${section === 'mine' ? styles.active : ''}`} onClick={close}>
-              내 코스
-            </Link>
           </nav>
 
           <HeaderActions bagOpen={panel === 'bag'} onToggleBag={() => toggle('bag')} onCloseBag={close} />

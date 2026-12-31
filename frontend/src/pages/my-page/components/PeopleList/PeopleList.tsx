@@ -1,12 +1,12 @@
 import PersonRow from '../../../../features/user/components/PersonRow/PersonRow'
-import type { UserProfile } from '../../../../features/user/types'
+import type { Person } from '../../../../features/user/types'
 import EmptyState from '../../../../shared/components/EmptyState/EmptyState'
 import styles from './PeopleList.module.css'
 
 interface PeopleListProps {
-  people: UserProfile[]
+  people: Person[]
   emptyMessage: string
-  onFollow: (userId: number, following: boolean) => void
+  onFollow: (userId: number, following: boolean) => Promise<void>
 }
 
 function PeopleList({ people, emptyMessage, onFollow }: PeopleListProps) {
