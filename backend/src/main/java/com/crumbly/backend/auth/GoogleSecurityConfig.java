@@ -18,11 +18,14 @@ public class GoogleSecurityConfig {
     SecurityFilterChain securityFilterChain(
         HttpSecurity http,
         GoogleAccountService accounts,
+        AdminMembers admins,
+        AdminAuthorization adminOnly,
         ObjectProvider<ClientRegistrationRepository> registrations,
         @Value("${crumbly.frontend-url:http://localhost:5173}") String frontendUrl
     ) {
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers("/oauth2/**", "/login/oauth2/**", "/error").permitAll()
+                .requestMatchers("/api/admin/**").access(adminOnly)
                 .requestMatchers("/api/notifications", "/api/notifications/**").authenticated()
                 .requestMatchers(HttpMethod.GET,
                     "/api/bakeries/**", "/api/courses/**", "/api/posts/**", "/api/images/**",
@@ -41,6 +44,7 @@ public class GoogleSecurityConfig {
                 .userInfoEndpoint(info -> info.oidcUserService(request -> {
                     var user = google.loadUser(request);
                     accounts.registerIfNew(user);
+                    admins.grantIfListed(user);
                     return user;
                 }))
                 .defaultSuccessUrl(frontendUrl + "/login", true)
