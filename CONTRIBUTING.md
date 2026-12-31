@@ -59,6 +59,14 @@ cd backend
 .\gradlew.bat test
 ```
 
+### 회귀 테스트와 CI
+
+백엔드 통합 테스트는 개발 DB와 분리된 MySQL 8.0 데이터베이스를 사용합니다. 테스트 실행 전에 `TEST_DB_URL`, `TEST_DB_USERNAME`, `TEST_DB_PASSWORD`를 테스트 DB의 접속 정보로 설정하세요. `test` 프로필은 Google, 공공데이터, TMAP 인증키 없이 실행하며, 테스트 데이터는 각 테스트가 끝나면 롤백합니다. 빈 테스트 DB에는 Flyway V1부터 최신 버전까지 적용됩니다.
+
+새 테스트 메서드 이름은 영어로 작성하고, 검증하는 동작이 드러나게 짓습니다.
+
+GitHub Actions의 `Backend` 작업은 MySQL 8.0 서비스에서 `clean build`를 실행하고 테스트 결과와 빌드 로그를 Artifact로 남깁니다. `Frontend` 작업은 `npm ci`, lint, TypeScript 검사, 프로덕션 빌드를 독립적으로 실행합니다. 두 작업은 `main`과 `develop` 대상 PR, 두 브랜치의 push, 수동 실행에서 작동합니다. k6 부하 테스트는 이 CI에 포함하지 않습니다.
+
 ## Database Setup
 
 로컬 MySQL에 `crumbly` 데이터베이스를 생성합니다.
