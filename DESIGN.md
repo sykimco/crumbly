@@ -99,7 +99,8 @@ components:
 | 마이페이지 | `pages/my-page`, `pages/my-follows`, `pages/my-favorites` | `/mypage`, `/mypage/follows`, `/mypage/favorites` |
 | 프로필 수정 | `pages/profile-edit` | `/mypage/edit` |
 | 다른 사람 | `pages/user` | `/user/:userId` |
-| 헤더 | `app/layouts/Header` | 모든 화면 |
+| 관리자 페이지 | `pages/admin-*`, `app/layouts/AdminLayout` | `/admin`, `/admin/contents`, `/admin/replies`, `/admin/reports`, `/admin/bakeries`, `/admin/users`, `/admin/members` |
+| 헤더 | `app/layouts/Header` | 관리자 페이지를 뺀 모든 화면 |
 
 갈 코스 상세(`pages/plan-detail`), 로그인(`features/auth`, `pages/auth`)은 새 시안이 없어서 같은 토큰과 컴포넌트로 맞췄다. 오류 화면과 없는 주소 화면(`pages/error`)도 마찬가지다.
 
@@ -137,7 +138,7 @@ components:
 
 ## Layout
 
-헤더는 화면 폭 전체를 쓴다. 왼쪽에 로고와 메뉴(코스 찾기, 빵집 찾기, 커뮤니티), 오른쪽에 검색, 담은 빵집, 알림, 내 프로필 그림을 둔다. 메뉴는 펼치지 않고 바로 화면으로 간다. 프로필 그림을 누르면 마이페이지와 로그아웃 메뉴가 펼쳐진다. 지금 보는 메뉴는 갈색 글자와 아래 2px 선으로 표시한다.
+헤더는 화면 폭 전체를 쓴다. 왼쪽에 로고와 메뉴(코스 찾기, 빵집 찾기, 커뮤니티), 오른쪽에 검색, 담은 빵집, 알림, 내 프로필 그림을 둔다. 메뉴는 펼치지 않고 바로 화면으로 간다. 프로필 그림을 누르면 마이페이지와 로그아웃 메뉴가 펼쳐진다. 관리자에게는 "관리자 페이지"와 처리할 신고 수도 보인다. 지금 보는 메뉴는 갈색 글자와 아래 2px 선으로 표시한다.
 
 코스 찾기와 빵집 찾기는 문장으로 조건을 고른다("전국에서 어떻게든 시간 상관없이 다녀올 빵지순례"). 문장 뒤에 배경색을 깔지 않는다. 고른 조건은 주소에 두어 링크로 보낼 수 있게 한다.
 
@@ -155,13 +156,14 @@ components:
 | --- | --- |
 | 화면 제목, 소제목 | `PageHeader`, `SectionTitle`, `BackLink` |
 | 누르기 | `Button`, `ButtonLink`, `IconButton`, `PhotoButton`, `CopyLinkButton`, `LikeButton`, `CommentLikeButton` |
-| 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬), `Dropdown`(펼쳐서 고르기) |
+| 하나 고르기 | `ChipGroup`(알약), `Tabs`(목록 바꾸기), `SortButtons`(정렬, 상태), `RadioList`(이름이 길어 하나씩 읽고 고를 때), `Dropdown`(펼쳐서 고르기) |
 | 여러 개 고르기 | `ChoiceGrid`(빵 종류), `TraitPicker`(특징 태그), `TagInput`(직접 적는 태그) |
 | 입력 | `Field`, `TextField`, `TextArea`, `SearchField` |
 | 보여주기 | `TallyBars`(몇 명이 골랐는지 견주는 막대), `Cover`(사진 또는 식빵), `Avatar`, `Tag`, `HashTags`, `StepNumber`, `ViewLikeCount`, `ResultCount` |
 | 글 쓰고 보기 | `ArticleHead`(상세의 제목과 쓴 사람), `Composer`, `PostItem`, `EditablePost`(내 글이면 수정하고 삭제하기) (댓글과 리뷰) |
-| 상태 | `EmptyState`, `PageStatus` |
-| 지도, 창 | `MapView`, `Modal`, `ConfirmDialog` |
+| 상태 | `EmptyState`, `PageStatus`, `Notice`(화면 위쪽의 안내), `Badge`(상태 알약), `CountBadge`(처리할 일의 수) |
+| 여러 줄 견주기 | `DataTable`, `Pagination` |
+| 지도, 창 | `MapView`, `LocationPicker`(지도에서 한 자리 고르기), `Modal`, `ConfirmDialog` |
 | 조건 고르기 | `Finder`(문장으로 고르기) |
 | 떠 있는 버튼, 더 보기 메뉴 | `FloatingAction`, `MoreMenu` |
 
@@ -247,13 +249,27 @@ components:
 
 ### 댓글과 리뷰
 
-내가 쓴 글에만 오른쪽 위에 `⋯` 메뉴를 두고 그 안에 "수정"과 "삭제"를 넣는다. 삭제는 빨간 글자로 적는다. 고칠 때는 프로필과 이름은 두고 글 자리만 `Composer`로 바꾸며, 고친 글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
+오른쪽 위에 `⋯` 메뉴를 둔다. 내가 쓴 글에는 "수정"과 "삭제", 다른 사람이 쓴 글에는 "신고하기"를 넣는다. 삭제는 빨간 글자로 적는다. 고칠 때는 프로필과 이름은 두고 글 자리만 `Composer`로 바꾸며, 고친 글에는 날짜 옆에 "수정됨"을 적는다. 지울 때는 `ConfirmDialog`로 한 번 더 묻는다.
 
 댓글의 좋아요는 글 아래 왼쪽 선에 맞춘 작은 하트다. 0개면 숫자 대신 "좋아요"라고 적고, 누르면 갈색으로 채운다. 정렬은 댓글 제목의 오른쪽에 둔다.
 
 리뷰는 별점 평균과 분포를 먼저 보여주고 다섯 개씩 편다. 쓰는 칸은 별을 누른 뒤에 펴서 다른 사람의 리뷰를 밀어내지 않게 한다.
 
 리뷰는 한 사람이 빵집마다 하나만 쓴다. 이미 썼으면 쓰는 칸 대신 내 리뷰에서 고칠 수 있다고 알려준다.
+
+### 신고와 숨긴 글
+
+- 신고는 자주 쓰지 않으므로 버튼을 꺼내 두지 않고 `⋯` 메뉴(`ReportMenu`)에 넣는다. 이미 신고했으면 "신고했어요"로 바꾸고 누를 수 없게 한다.
+- 신고 창은 무엇을 신고하는지 먼저 보여준다. 이유를 골라야 보낼 수 있고, "그 밖의 이유"일 때만 내용을 꼭 받는다.
+- 관리자가 숨긴 글은 쓴 사람에게만 보인다. 글과 코스는 `Notice`로, 댓글과 리뷰는 닉네임 옆의 빨간 글자로 숨겨졌다고 알린다.
+- 이용이 제한된 회원에게는 헤더 아래에 기간과 이유를 `Notice`로 보여준다.
+
+### 관리자 페이지
+
+- 헤더 대신 왼쪽 메뉴(`AdminLayout`)를 쓴다. 900px 아래에서는 메뉴가 위로 올라가고 옆으로 밀어서 본다.
+- 목록은 `DataTable`로 그린다. 좁은 화면에서는 표만 옆으로 민다.
+- 글을 지우지 않고 숨긴다. 숨길 때는 늘 `HideDialog`로 이유를 받고, 되돌릴 때는 바로 되돌린다.
+- 되돌릴 수 없는 일(빵집 합치기)과 권한을 바꾸는 일은 `ConfirmDialog`로 한 번 더 묻는다.
 
 ### 로그인
 

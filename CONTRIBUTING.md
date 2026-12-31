@@ -117,6 +117,17 @@ PUBLIC_BAKERY_API_KEY=Decoding 인증키
 - 프랜차이즈도 DB에는 저장하지만 목록에서는 뺍니다. 공공데이터에 프랜차이즈 여부가 없어 `Franchise.java`의 이름 목록으로 구분하며, 빼고 싶은 브랜드는 거기에 추가합니다.
 - 결과는 백엔드 로그의 `빵집 동기화`로 확인합니다.
 
+## 관리자
+
+첫 관리자의 Google 이메일을 프로젝트 루트의 `.env`에 넣습니다. 여러 명이면 쉼표로 나눕니다.
+
+```properties
+CRUMBLY_ADMIN_EMAILS=first@example.com,second@example.com
+```
+
+- 이 이메일로 로그인할 때 관리자 권한을 받습니다. 이미 로그인했다면 로그아웃하고 다시 로그인하세요.
+- 그다음부터는 관리자 페이지(`/admin`)에서 관리자를 추가하고 뺍니다. 환경변수에 적힌 관리자는 화면에서 뺄 수 없습니다.
+
 ## 예상 소요시간과 실제 길
 
 코스의 예상 시간은 외부 API 없이 `TravelTimeEstimator.java`가 좌표로 계산해 DB에 저장합니다. 속력, 우회계수, 빵집마다 머무는 시간은 이 파일에서만 고칩니다. 고친 값은 새로 저장하는 코스에만 쓰이므로, 이미 저장된 코스까지 맞추려면 `V10__recalculate_course_minutes.sql`처럼 새 마이그레이션을 추가합니다. 머무는 시간을 바꾸면 화면 안내 문구인 `describe.ts`의 `ESTIMATE_NOTE`도 함께 고칩니다.
