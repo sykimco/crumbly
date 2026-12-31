@@ -5,7 +5,7 @@ import { coverUrl } from '../../../../shared/api/images'
 import Cover from '../../../../shared/components/Cover/Cover'
 import Icon from '../../../../shared/components/Icon/Icon'
 import Tag from '../../../../shared/components/Tag/Tag'
-import { describeMinutes, describePlaces, TRANSPORT_LABELS } from '../../describe'
+import { describeMinutes, summarizePlaces, TRANSPORT_LABELS } from '../../describe'
 import { TRANSPORT_ICONS } from '../../transportIcons'
 import type { Course } from '../../types'
 import styles from './RouteCard.module.css'
@@ -17,7 +17,7 @@ function RouteCard({ course }: { course: Course }) {
     <Link to={isPublic ? `/course/${courseId}` : `/course/my/${courseId}`} className={styles.card}>
       <Cover imageUrl={coverUrl(coverImageId)} breadSize={130} className={styles.cover} />
       <span className={styles.body}>
-        <span className={styles.place}>{describePlaces(stops)}</span>
+        <span className={styles.place}>{summarizePlaces(stops)}</span>
         <span>
           <strong className={styles.time}>{describeMinutes(estimatedMinutes)}</strong>
           <span className={styles.transport}><Icon src={TRANSPORT_ICONS[transport]} size={18} />{TRANSPORT_LABELS[transport]}</span>

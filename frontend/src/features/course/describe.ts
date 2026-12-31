@@ -20,6 +20,12 @@ export function describePlaces(stops: Pick<CourseBakery, 'region' | 'district'>[
   }).join(' · ')
 }
 
+/** 카드에 적을 짧은 동네. 세 곳부터는 첫 빵집의 동네만 남긴다. 예: "대전 중구 외 3개 지역" */
+export function summarizePlaces(stops: Pick<CourseBakery, 'region' | 'district'>[]) {
+  const places = [...new Set(stops.map(formatPlace))]
+  return places.length > 2 ? `${places[0]} 외 ${places.length - 1}개 지역` : describePlaces(stops)
+}
+
 /** 예상 시간이라 5분 단위로 올려서 적는다. 65 → "약 1시간 5분" */
 export function describeMinutes(minutes: number) {
   const rounded = Math.ceil(minutes / 5) * 5
@@ -40,7 +46,7 @@ export function describePlan(
 
 /** 예: "대전 중구, 동구 · 도보 · 2곳 · 약 1시간 5분" */
 export function describeCourse(course: Pick<Course, 'stops' | 'transport' | 'estimatedMinutes'>) {
-  return `${describePlaces(course.stops)} · ${describePlan(course)}`
+  return `${summarizePlaces(course.stops)} · ${describePlan(course)}`
 }
 
 export function describeWait(waitMinutes: number | null) {
