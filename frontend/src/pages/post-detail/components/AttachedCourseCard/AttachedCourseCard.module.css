@@ -1,0 +1,64 @@
+.card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+/* 세로로 긴 사진이 카드를 늘리지 않고 옆 글의 높이에 맞게 한다. */
+.cover {
+  contain: size;
+  min-height: 180px;
+  border-radius: 0;
+}
+
+.body {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 20px 22px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.summary {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 6px 12px;
+  font-size: 15px;
+}
+
+.stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: var(--color-brand);
+  background-color: var(--color-surface-pill);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

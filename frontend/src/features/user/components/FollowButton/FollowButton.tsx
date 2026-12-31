@@ -27,7 +27,7 @@ function FollowButton({ nickname, following, onChange }: FollowButtonProps) {
   return (
     <>
       <Button
-        variant={following ? 'secondary' : 'primary'}
+        variant={following ? 'text' : 'secondary'}
         className={styles.button}
         aria-label={following ? `${nickname} 님 팔로우 취소` : `${nickname} 님 팔로우`}
         disabled={saving}

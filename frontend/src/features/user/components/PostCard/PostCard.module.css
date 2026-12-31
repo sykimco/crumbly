@@ -1,0 +1,129 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.card:hover {
+  border-color: var(--color-brand);
+}
+
+/* 카드 어디를 눌러도 글이 열린다. 프로필, 코스, 좋아요는 그 위에 놓는다. */
+.open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.nickname,
+.course,
+button.count {
+  position: relative;
+  z-index: 1;
+}
+
+.cover {
+  height: 200px;
+  border-radius: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 8px;
+}
+
+.writer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.nickname {
+  font-weight: 700;
+}
+
+.nickname:hover {
+  color: var(--color-brand);
+}
+
+.date {
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+.title {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 27px;
+  overflow-wrap: anywhere;
+}
+
+.card:hover .title {
+  color: var(--color-brand);
+}
+
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  line-height: 25px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.course {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  color: var(--color-brand);
+  background-color: var(--color-surface-pill);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.course span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  margin-inline: -8px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+button.count:hover,
+.count[aria-pressed='true'] {
+  color: var(--color-brand);
+}

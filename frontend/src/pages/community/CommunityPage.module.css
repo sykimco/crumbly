@@ -1,0 +1,16 @@
+.content {
+  padding-block: 28px 96px;
+}
+
+.toolbar,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.toolbar {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
