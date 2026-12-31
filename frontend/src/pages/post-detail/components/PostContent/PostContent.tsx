@@ -3,7 +3,6 @@ import StoryBody from '../../../../features/editor/components/StoryBody/StoryBod
 import FollowButton from '../../../../features/user/components/FollowButton/FollowButton'
 import type { Post } from '../../../../features/user/types'
 import ArticleHead from '../../../../shared/components/ArticleHead/ArticleHead'
-import CopyLinkButton from '../../../../shared/components/CopyLinkButton/CopyLinkButton'
 import Icon from '../../../../shared/components/Icon/Icon'
 import LikeButton from '../../../../shared/components/LikeButton/LikeButton'
 import MoreMenu from '../../../../shared/components/MoreMenu/MoreMenu'
@@ -50,7 +49,6 @@ function PostContent({
         <p>글이 마음에 들었나요?</p>
         <div className={styles.buttons}>
           <LikeButton liked={liked} count={likeCount} onChange={onLike} />
-          <CopyLinkButton />
         </div>
         {likeFailed && <p className="error-text" role="alert">좋아요를 저장하지 못했어요. 다시 눌러주세요.</p>}
       </div>
