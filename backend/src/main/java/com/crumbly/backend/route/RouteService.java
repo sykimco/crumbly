@@ -16,6 +16,8 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -33,6 +35,7 @@ public class RouteService {
     private final TmapClient tmap;
     private final Clock clock;
     private final Map<Leg, Cached> cache = new ConcurrentHashMap<>();
+    private final Map<Leg, CompletableFuture<Cached>> loading = new ConcurrentHashMap<>();
 
     @Autowired
     public RouteService(BakeryRepository bakeries, TmapClient tmap) {
@@ -53,11 +56,37 @@ public class RouteService {
         var cached = cache.get(leg);
         if (cached != null && clock.instant().isBefore(cached.expiresAt())) return cached.path();
 
-        var from = Coordinate.of(findBakery(fromId));
-        var to = Coordinate.of(findBakery(toId));
-        var path = requestPath(from, to, transport);
-        cache.put(leg, new Cached(path, clock.instant().plus(path.isEmpty() ? RETRY_AFTER : KEEP)));
-        return path;
+        // Only the first requester loads this leg. A separate in-flight map keeps
+        // slow network calls outside ConcurrentHashMap's bucket lock.
+        var pending = new CompletableFuture<Cached>();
+        var currentLoad = loading.putIfAbsent(leg, pending);
+        if (currentLoad != null) {
+            try {
+                return currentLoad.join().path();
+            } catch (CompletionException exception) {
+                if (exception.getCause() instanceof RuntimeException cause) throw cause;
+                if (exception.getCause() instanceof Error cause) throw cause;
+                throw exception;
+            }
+        }
+        try {
+            // A prior load may have finished between the first cache read and putIfAbsent.
+            cached = cache.get(leg);
+            if (cached == null || !clock.instant().isBefore(cached.expiresAt())) {
+                var from = Coordinate.of(findBakery(fromId));
+                var to = Coordinate.of(findBakery(toId));
+                var path = requestPath(from, to, transport);
+                cached = new Cached(path, clock.instant().plus(path.isEmpty() ? RETRY_AFTER : KEEP));
+                cache.put(leg, cached);
+            }
+            pending.complete(cached);
+            return cached.path();
+        } catch (RuntimeException | Error exception) {
+            pending.completeExceptionally(exception);
+            throw exception;
+        } finally {
+            loading.remove(leg, pending);
+        }
     }
 
     @Scheduled(fixedDelay = 60 * 60 * 1000)
