@@ -1,2 +1,5 @@
 .env
-/docs
+/docs/*
+!/docs/performance/
+/docs/performance/*
+!/docs/performance/baseline.md
