@@ -72,6 +72,20 @@ class RouteServiceTest {
         verify(tmap, never()).findWalkingPath(any(), any());
     }
 
+    @Test
+    void walkingAndDrivingUseSeparateCacheEntries() {
+        when(tmap.findWalkingPath(any(), any())).thenReturn(PATH);
+        when(tmap.findDrivingPath(any(), any())).thenReturn(PATH);
+
+        routes.findPath(1, 2, Transport.WALK);
+        routes.findPath(1, 2, Transport.CAR);
+        routes.findPath(1, 2, Transport.WALK);
+        routes.findPath(1, 2, Transport.CAR);
+
+        verify(tmap, times(1)).findWalkingPath(any(), any());
+        verify(tmap, times(1)).findDrivingPath(any(), any());
+    }
+
     private static class MovableClock extends Clock {
         private Instant now = Instant.parse("2026-12-31T00:00:00Z");
 
