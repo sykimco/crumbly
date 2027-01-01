@@ -1,0 +1,13 @@
+metric,sample_count,max,last
+crumbly-perf-backend-1 cpu_percent,43,26.76,3.46
+crumbly-perf-backend-1 memory_mib,43,403.8,403.8
+crumbly-perf-db-1 cpu_percent,43,7.15,3.28
+crumbly-perf-db-1 memory_mib,43,433.2,429.7
+crumbly-perf-k6-run-35385442d67d cpu_percent,43,6.52,1.38
+crumbly-perf-k6-run-35385442d67d memory_mib,43,37.67,37.67
+crumbly-perf-tmap-1 cpu_percent,43,0.22,0.02
+crumbly-perf-tmap-1 memory_mib,43,13.63,12.6
+hikaricp.connections.active,43,1.0,0.0
+hikaricp.connections.pending,43,0.0,0.0
+jvm.gc.pause,43,29.0,29.0
+jvm.memory.used?tag=area:heap,43,118279288.0,114436160.0

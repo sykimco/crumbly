@@ -1,0 +1,353 @@
+{
+    "metrics": {
+        "route_requests": {
+            "count": 340,
+            "rate": 1.13333047098634
+        },
+        "data_received": {
+            "count": 941275957,
+            "rate": 3137578.599043906
+        },
+        "dropped_iterations": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_duration{flow:bakery_search}": {
+            "avg": 84.61250644440945,
+            "med": 11.485544,
+            "p(95)": 705.6378426,
+            "p(99)": 1426.3662259799999,
+            "max": 3269.630207,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:course_comments}": {
+            "p(99)": 1202.20016797,
+            "max": 2199.460973,
+            "avg": 67.02920477663545,
+            "med": 2.4360595,
+            "p(95)": 700.6777869499999,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:auth_me}": {
+            "avg": 77.48633078431372,
+            "med": 3.9334855,
+            "p(95)": 620.918149199999,
+            "p(99)": 1751.05185877,
+            "max": 2764.282261,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_receiving": {
+            "max": 296.353181,
+            "avg": 1.6339540270760575,
+            "med": 0.073931,
+            "p(95)": 1.5837553999999998,
+            "p(99)": 87.71530411
+        },
+        "http_req_duration{flow:community}": {
+            "max": 3174.805587,
+            "avg": 69.69857583762452,
+            "med": 3.02165,
+            "p(95)": 601.0321160000001,
+            "p(99)": 1301.6478638400001,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:bakery_list}": {
+            "avg": 88.06641180449722,
+            "med": 6.278364,
+            "p(95)": 759.578939,
+            "p(99)": 1458.966747,
+            "max": 3269.630207,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:bakery_regions}": {
+            "p(95)": 693.610496,
+            "p(99)": 1394.066037,
+            "max": 2699.120077,
+            "avg": 81.15860108432226,
+            "med": 12.42358,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:course_list}": {
+            "max": 3049.75197,
+            "avg": 103.51750980232886,
+            "med": 11.966777,
+            "p(95)": 883.3686827999999,
+            "p(99)": 1823.3136569999995,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "http_req_blocked": {
+            "p(99)": 0.1985633,
+            "max": 6.807216,
+            "avg": 0.009844333512496601,
+            "med": 0.0038585,
+            "p(95)": 0.010473349999999984
+        },
+        "iterations": {
+            "count": 6465,
+            "rate": 21.549945573313792
+        },
+        "http_req_duration{flow:bakery_detail}": {
+            "max": 4205.322192,
+            "avg": 76.59339278699309,
+            "med": 3.4981575,
+            "p(95)": 675.7585715499961,
+            "p(99)": 1519.363771789992,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 4205.322192,
+            "avg": 80.1252680830423,
+            "med": 7.248391,
+            "p(95)": 697.5858865499998,
+            "p(99)": 1505.30720677
+        },
+        "http_req_duration{endpoint:bakery_detail}": {
+            "p(95)": 595.5143887500001,
+            "p(99)": 1348.8309423999938,
+            "max": 4205.322192,
+            "avg": 69.75895952922589,
+            "med": 3.0878535,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "iteration_duration": {
+            "avg": 184.94171837927314,
+            "med": 17.646195,
+            "p(95)": 1473.248441199993,
+            "p(99)": 3614.7844941199883,
+            "max": 6394.13293
+        },
+        "http_reqs": {
+            "count": 14884,
+            "rate": 49.613208029884376
+        },
+        "http_req_duration{endpoint:post_comments}": {
+            "p(99)": 1496.8849071999996,
+            "max": 2779.987957,
+            "avg": 69.83627692996895,
+            "med": 2.135688,
+            "p(95)": 500.2406125,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_waiting": {
+            "avg": 78.46470707162013,
+            "med": 7.1096260000000004,
+            "p(95)": 694.4436675999999,
+            "p(99)": 1500.292232,
+            "max": 4205.071105
+        },
+        "http_req_duration{endpoint:routes}": {
+            "med": 1.1935639999999998,
+            "p(95)": 21.063681250000037,
+            "p(99)": 79.70536674000002,
+            "max": 93.512812,
+            "avg": 4.431170497058822,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0
+        },
+        "http_req_duration": {
+            "avg": 80.1252680830423,
+            "med": 7.248391,
+            "p(95)": 697.5858865499998,
+            "p(99)": 1505.30720677,
+            "max": 4205.322192
+        },
+        "http_req_duration{endpoint:bakery_reviews}": {
+            "p(99)": 1337.6565775499917,
+            "max": 2200.211929,
+            "avg": 60.46377672985772,
+            "med": 2.1182545,
+            "p(95)": 501.39674675,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "checks": {
+            "passes": 29156,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 72
+        },
+        "data_sent": {
+            "count": 1540642,
+            "rate": 5135.460363180403
+        },
+        "http_req_duration{endpoint:course_detail}": {
+            "avg": 91.56539767757025,
+            "med": 8.627474,
+            "p(95)": 862.1956295,
+            "p(99)": 1518.383625239999,
+            "max": 2988.586759,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:post_list}": {
+            "avg": 77.98406020391339,
+            "med": 6.661953,
+            "p(95)": 705.9160505,
+            "p(99)": 1390.615411599997,
+            "max": 3174.805587,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{flow:route}": {
+            "avg": 4.431170497058822,
+            "med": 1.1935639999999998,
+            "p(95)": 21.063681250000037,
+            "p(99)": 79.70536674000002,
+            "max": 93.512812,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 14884,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "response_validation_failed": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_duration{flow:course_list}": {
+            "avg": 105.9748693316882,
+            "med": 13.403392,
+            "p(95)": 892.5951753999996,
+            "p(99)": 1762.1652766799998,
+            "max": 3049.75197,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_sending": {
+            "avg": 0.026606984345605975,
+            "med": 0.022086,
+            "p(95)": 0.06441349999999998,
+            "p(99)": 0.11001348000000001,
+            "max": 13.575372
+        },
+        "http_req_duration{endpoint:comment_create}": {
+            "avg": 98.38791466176484,
+            "med": 7.538781,
+            "p(95)": 787.1229357499996,
+            "p(99)": 1685.5426396099997,
+            "max": 3789.934529,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{flow:course_detail}": {
+            "avg": 88.15704069158855,
+            "med": 9.307146,
+            "p(95)": 801.6701763499999,
+            "p(99)": 1600.6522311599983,
+            "max": 2988.586759,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{flow:comment_write}": {
+            "avg": 87.93712272303912,
+            "med": 6.564022,
+            "p(95)": 700.6947934999995,
+            "p(99)": 1750.5257051300002,
+            "max": 3789.934529,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_duration{endpoint:post_detail}": {
+            "p(99)": 1196.3696368999995,
+            "max": 2899.937864,
+            "avg": 61.275390378990856,
+            "med": 2.696464,
+            "p(95)": 397.6476645,
+            "thresholds": {
+                "p(99)<600000": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 0.004012727694168236,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0.14031684000000003,
+            "max": 6.755694
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status 200": {
+                    "name": "status 200",
+                    "path": "::status 200",
+                    "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+                    "passes": 14476,
+                    "fails": 0
+                },
+                "JSON response": {
+                    "name": "JSON response",
+                    "path": "::JSON response",
+                    "id": "19281d6ed4176f44d61b51ded161a747",
+                    "passes": 14476,
+                    "fails": 0
+                },
+                "comment created": {
+                    "fails": 0,
+                    "name": "comment created",
+                    "path": "::comment created",
+                    "id": "27bec671213ba77b2b6ac2f0ee72b79f",
+                    "passes": 204
+                }
+            }
+    }
+}

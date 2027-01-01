@@ -1,0 +1,2 @@
+route_requests,mock_calls_including_priming,measured_mock_calls,estimated_hit_rate
+322,1,0,1.0

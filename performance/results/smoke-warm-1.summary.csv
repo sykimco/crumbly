@@ -1,0 +1,13 @@
+metric,count,rate_per_second,p50_ms,p95_ms,p99_ms
+http_reqs,64,1.0661322382082508,,,
+http_req_failed,0,0,,,
+http_req_duration,,,12.0772075,27.0371911,33.47453679999997
+dropped_iterations,0,0,,,
+vus_max,10,,,,
+response_validation_failed,0,0,,,
+http_req_duration{flow:route},,,8.858335,8.858335,8.858335
+http_req_duration{flow:course_detail},,,18.831138,28.78477549999998,38.658843899999994
+http_req_duration{flow:course_list},,,26.902291,28.5962162,28.90326004
+http_req_duration{flow:bakery_detail},,,6.973673,22.727744,26.670420800000002
+http_req_duration{flow:bakery_search},,,14.3157,16.202276349999998,16.88074567
+http_req_duration{flow:community},,,7.497026,14.805843999999997,16.3736432

@@ -1,0 +1,15 @@
+{
+  "commit": "4ad28226d8f663a04495e48dae9485860276645f",
+  "run": "stress-warm-3",
+  "seed": 20261230,
+  "bakeries": 19170,
+  "users": 100,
+  "courses": 300,
+  "reviews": 500,
+  "posts": 200,
+  "target_http_rps": "30",
+  "planned_iterations_per_minute": 776.0,
+  "duration": "5m",
+  "cache": "warm",
+  "date_utc": "2026-12-31T11:33:44.9111058Z"
+}

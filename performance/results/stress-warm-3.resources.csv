@@ -1,0 +1,345 @@
+time,source,name,value
+"2026-12-31T11:34:16.5345604Z",actuator,"jvm.memory.used?tag=area:heap",81394176
+"2026-12-31T11:34:16.5345604Z",actuator,"jvm.gc.pause",2
+"2026-12-31T11:34:16.5345604Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:16.5345604Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:16.5345604Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.01%,25.58MiB / 384MiB"
+"2026-12-31T11:34:16.5345604Z",docker,"crumbly-perf-backend-1","95.75%,391MiB / 768MiB"
+"2026-12-31T11:34:16.5345604Z",docker,"crumbly-perf-tmap-1","0.01%,12.16MiB / 128MiB"
+"2026-12-31T11:34:16.5345604Z",docker,"crumbly-perf-db-1","15.63%,433.4MiB / 1GiB"
+"2026-12-31T11:34:23.8461427Z",actuator,"jvm.memory.used?tag=area:heap",104432528
+"2026-12-31T11:34:23.8461427Z",actuator,"jvm.gc.pause",6
+"2026-12-31T11:34:23.8461427Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:23.8461427Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:23.8461427Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.10%,31.73MiB / 384MiB"
+"2026-12-31T11:34:23.8461427Z",docker,"crumbly-perf-backend-1","43.91%,393.5MiB / 768MiB"
+"2026-12-31T11:34:23.8461427Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:23.8461427Z",docker,"crumbly-perf-db-1","13.37%,433MiB / 1GiB"
+"2026-12-31T11:34:31.0258969Z",actuator,"jvm.memory.used?tag=area:heap",56748176
+"2026-12-31T11:34:31.0258969Z",actuator,"jvm.gc.pause",11
+"2026-12-31T11:34:31.0258969Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:31.0258969Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:31.0258969Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.14%,39.29MiB / 384MiB"
+"2026-12-31T11:34:31.0258969Z",docker,"crumbly-perf-backend-1","24.15%,396.5MiB / 768MiB"
+"2026-12-31T11:34:31.0258969Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:31.0258969Z",docker,"crumbly-perf-db-1","12.46%,432.6MiB / 1GiB"
+"2026-12-31T11:34:38.1924225Z",actuator,"jvm.memory.used?tag=area:heap",106618520
+"2026-12-31T11:34:38.1924225Z",actuator,"jvm.gc.pause",14
+"2026-12-31T11:34:38.1924225Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:38.1924225Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:38.1924225Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.19%,40.78MiB / 384MiB"
+"2026-12-31T11:34:38.1924225Z",docker,"crumbly-perf-backend-1","20.73%,397.3MiB / 768MiB"
+"2026-12-31T11:34:38.1924225Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:38.1924225Z",docker,"crumbly-perf-db-1","17.40%,433.5MiB / 1GiB"
+"2026-12-31T11:34:44.8748172Z",actuator,"jvm.memory.used?tag=area:heap",99291368
+"2026-12-31T11:34:44.8748172Z",actuator,"jvm.gc.pause",18
+"2026-12-31T11:34:44.8748172Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:44.8748172Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:44.8748172Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.35%,43.85MiB / 384MiB"
+"2026-12-31T11:34:44.8748172Z",docker,"crumbly-perf-backend-1","21.47%,399.5MiB / 768MiB"
+"2026-12-31T11:34:44.8748172Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:44.8748172Z",docker,"crumbly-perf-db-1","14.68%,433.7MiB / 1GiB"
+"2026-12-31T11:34:52.0579306Z",actuator,"jvm.memory.used?tag=area:heap",112298944
+"2026-12-31T11:34:52.0579306Z",actuator,"jvm.gc.pause",22
+"2026-12-31T11:34:52.0579306Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:34:52.0579306Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:52.0579306Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.57%,45.93MiB / 384MiB"
+"2026-12-31T11:34:52.0579306Z",docker,"crumbly-perf-backend-1","22.99%,400.1MiB / 768MiB"
+"2026-12-31T11:34:52.0579306Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:52.0579306Z",docker,"crumbly-perf-db-1","11.38%,433.2MiB / 1GiB"
+"2026-12-31T11:34:59.2085503Z",actuator,"jvm.memory.used?tag=area:heap",49668928
+"2026-12-31T11:34:59.2085503Z",actuator,"jvm.gc.pause",27
+"2026-12-31T11:34:59.2085503Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:34:59.2085503Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:34:59.2085503Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.79%,49.44MiB / 384MiB"
+"2026-12-31T11:34:59.2085503Z",docker,"crumbly-perf-backend-1","17.55%,398.3MiB / 768MiB"
+"2026-12-31T11:34:59.2085503Z",docker,"crumbly-perf-tmap-1","0.01%,11.91MiB / 128MiB"
+"2026-12-31T11:34:59.2085503Z",docker,"crumbly-perf-db-1","9.36%,433.4MiB / 1GiB"
+"2026-12-31T11:35:06.3740752Z",actuator,"jvm.memory.used?tag=area:heap",67861440
+"2026-12-31T11:35:06.3740752Z",actuator,"jvm.gc.pause",31
+"2026-12-31T11:35:06.3740752Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:06.3740752Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:06.3740752Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.19%,50.43MiB / 384MiB"
+"2026-12-31T11:35:06.3740752Z",docker,"crumbly-perf-backend-1","18.04%,406.1MiB / 768MiB"
+"2026-12-31T11:35:06.3740752Z",docker,"crumbly-perf-tmap-1","0.02%,11.91MiB / 128MiB"
+"2026-12-31T11:35:06.3740752Z",docker,"crumbly-perf-db-1","9.39%,433.9MiB / 1GiB"
+"2026-12-31T11:35:12.8730185Z",actuator,"jvm.memory.used?tag=area:heap",118882704
+"2026-12-31T11:35:12.8730185Z",actuator,"jvm.gc.pause",34
+"2026-12-31T11:35:12.8730185Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:12.8730185Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:12.8730185Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.07%,52.6MiB / 384MiB"
+"2026-12-31T11:35:12.8730185Z",docker,"crumbly-perf-backend-1","20.43%,410MiB / 768MiB"
+"2026-12-31T11:35:12.8730185Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:35:12.8730185Z",docker,"crumbly-perf-db-1","17.50%,434.4MiB / 1GiB"
+"2026-12-31T11:35:20.0447605Z",actuator,"jvm.memory.used?tag=area:heap",108468224
+"2026-12-31T11:35:20.0447605Z",actuator,"jvm.gc.pause",38
+"2026-12-31T11:35:20.0447605Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:20.0447605Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:20.0447605Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.87%,53.72MiB / 384MiB"
+"2026-12-31T11:35:20.0447605Z",docker,"crumbly-perf-backend-1","13.84%,402.7MiB / 768MiB"
+"2026-12-31T11:35:20.0447605Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:35:20.0447605Z",docker,"crumbly-perf-db-1","13.22%,434.3MiB / 1GiB"
+"2026-12-31T11:35:27.2235504Z",actuator,"jvm.memory.used?tag=area:heap",118456000
+"2026-12-31T11:35:27.2235504Z",actuator,"jvm.gc.pause",42
+"2026-12-31T11:35:27.2235504Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:27.2235504Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:27.2235504Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.63%,54.84MiB / 384MiB"
+"2026-12-31T11:35:27.2235504Z",docker,"crumbly-perf-backend-1","13.85%,404MiB / 768MiB"
+"2026-12-31T11:35:27.2235504Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:35:27.2235504Z",docker,"crumbly-perf-db-1","11.65%,433.6MiB / 1GiB"
+"2026-12-31T11:35:33.8896884Z",actuator,"jvm.memory.used?tag=area:heap",98633920
+"2026-12-31T11:35:33.8896884Z",actuator,"jvm.gc.pause",46
+"2026-12-31T11:35:33.8896884Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:33.8896884Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:33.8896884Z",docker,"crumbly-perf-k6-run-06645085a7d0","8.08%,58.93MiB / 384MiB"
+"2026-12-31T11:35:33.8896884Z",docker,"crumbly-perf-backend-1","16.52%,404.8MiB / 768MiB"
+"2026-12-31T11:35:33.8896884Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:35:33.8896884Z",docker,"crumbly-perf-db-1","10.41%,434MiB / 1GiB"
+"2026-12-31T11:35:41.0420236Z",actuator,"jvm.memory.used?tag=area:heap",95450600
+"2026-12-31T11:35:41.0420236Z",actuator,"jvm.gc.pause",50
+"2026-12-31T11:35:41.0420236Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:35:41.0420236Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:41.0420236Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.04%,59.73MiB / 384MiB"
+"2026-12-31T11:35:41.0420236Z",docker,"crumbly-perf-backend-1","11.13%,405.5MiB / 768MiB"
+"2026-12-31T11:35:41.0420236Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:35:41.0420236Z",docker,"crumbly-perf-db-1","15.15%,433.9MiB / 1GiB"
+"2026-12-31T11:35:48.1889434Z",actuator,"jvm.memory.used?tag=area:heap",101754472
+"2026-12-31T11:35:48.1889434Z",actuator,"jvm.gc.pause",54
+"2026-12-31T11:35:48.1889434Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:48.1889434Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:48.1889434Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.21%,63.27MiB / 384MiB"
+"2026-12-31T11:35:48.1889434Z",docker,"crumbly-perf-backend-1","12.43%,405.4MiB / 768MiB"
+"2026-12-31T11:35:48.1889434Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:35:48.1889434Z",docker,"crumbly-perf-db-1","15.74%,434MiB / 1GiB"
+"2026-12-31T11:35:54.9223984Z",actuator,"jvm.memory.used?tag=area:heap",75970136
+"2026-12-31T11:35:54.9223984Z",actuator,"jvm.gc.pause",58
+"2026-12-31T11:35:54.9223984Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:35:54.9223984Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:35:54.9223984Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.88%,63.37MiB / 384MiB"
+"2026-12-31T11:35:54.9223984Z",docker,"crumbly-perf-backend-1","11.26%,405.9MiB / 768MiB"
+"2026-12-31T11:35:54.9223984Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:35:54.9223984Z",docker,"crumbly-perf-db-1","11.97%,434MiB / 1GiB"
+"2026-12-31T11:36:02.1063721Z",actuator,"jvm.memory.used?tag=area:heap",60960320
+"2026-12-31T11:36:02.1063721Z",actuator,"jvm.gc.pause",62
+"2026-12-31T11:36:02.1063721Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:02.1063721Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:02.1063721Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.54%,64MiB / 384MiB"
+"2026-12-31T11:36:02.1063721Z",docker,"crumbly-perf-backend-1","25.39%,406.1MiB / 768MiB"
+"2026-12-31T11:36:02.1063721Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:02.1063721Z",docker,"crumbly-perf-db-1","10.44%,433.8MiB / 1GiB"
+"2026-12-31T11:36:09.2711975Z",actuator,"jvm.memory.used?tag=area:heap",77138064
+"2026-12-31T11:36:09.2711975Z",actuator,"jvm.gc.pause",66
+"2026-12-31T11:36:09.2711975Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:36:09.2711975Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:09.2711975Z",docker,"crumbly-perf-k6-run-06645085a7d0","7.08%,64.52MiB / 384MiB"
+"2026-12-31T11:36:09.2711975Z",docker,"crumbly-perf-backend-1","16.70%,407.7MiB / 768MiB"
+"2026-12-31T11:36:09.2711975Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:09.2711975Z",docker,"crumbly-perf-db-1","13.43%,433.9MiB / 1GiB"
+"2026-12-31T11:36:16.4221900Z",actuator,"jvm.memory.used?tag=area:heap",57857568
+"2026-12-31T11:36:16.4221900Z",actuator,"jvm.gc.pause",70
+"2026-12-31T11:36:16.4221900Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:16.4221900Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:16.4221900Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.00%,65.24MiB / 384MiB"
+"2026-12-31T11:36:16.4221900Z",docker,"crumbly-perf-backend-1","13.56%,408.3MiB / 768MiB"
+"2026-12-31T11:36:16.4221900Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:16.4221900Z",docker,"crumbly-perf-db-1","12.17%,433.8MiB / 1GiB"
+"2026-12-31T11:36:22.9396510Z",actuator,"jvm.memory.used?tag=area:heap",107381968
+"2026-12-31T11:36:22.9396510Z",actuator,"jvm.gc.pause",73
+"2026-12-31T11:36:22.9396510Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:36:22.9396510Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:22.9396510Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.90%,67.05MiB / 384MiB"
+"2026-12-31T11:36:22.9396510Z",docker,"crumbly-perf-backend-1","22.15%,408.4MiB / 768MiB"
+"2026-12-31T11:36:22.9396510Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:36:22.9396510Z",docker,"crumbly-perf-db-1","16.68%,437.3MiB / 1GiB"
+"2026-12-31T11:36:30.1023664Z",actuator,"jvm.memory.used?tag=area:heap",102904072
+"2026-12-31T11:36:30.1023664Z",actuator,"jvm.gc.pause",77
+"2026-12-31T11:36:30.1023664Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:30.1023664Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:30.1023664Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.65%,71.71MiB / 384MiB"
+"2026-12-31T11:36:30.1023664Z",docker,"crumbly-perf-backend-1","10.34%,409MiB / 768MiB"
+"2026-12-31T11:36:30.1023664Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:30.1023664Z",docker,"crumbly-perf-db-1","10.35%,433.9MiB / 1GiB"
+"2026-12-31T11:36:37.2550887Z",actuator,"jvm.memory.used?tag=area:heap",84588400
+"2026-12-31T11:36:37.2550887Z",actuator,"jvm.gc.pause",81
+"2026-12-31T11:36:37.2550887Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:37.2550887Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:37.2550887Z",docker,"crumbly-perf-k6-run-06645085a7d0","9.55%,72.83MiB / 384MiB"
+"2026-12-31T11:36:37.2550887Z",docker,"crumbly-perf-backend-1","11.99%,425.2MiB / 768MiB"
+"2026-12-31T11:36:37.2550887Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:36:37.2550887Z",docker,"crumbly-perf-db-1","11.38%,433.8MiB / 1GiB"
+"2026-12-31T11:36:43.9703607Z",actuator,"jvm.memory.used?tag=area:heap",64514968
+"2026-12-31T11:36:43.9703607Z",actuator,"jvm.gc.pause",85
+"2026-12-31T11:36:43.9703607Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:43.9703607Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:43.9703607Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.94%,73.29MiB / 384MiB"
+"2026-12-31T11:36:43.9703607Z",docker,"crumbly-perf-backend-1","12.20%,416.1MiB / 768MiB"
+"2026-12-31T11:36:43.9703607Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:43.9703607Z",docker,"crumbly-perf-db-1","15.71%,434.5MiB / 1GiB"
+"2026-12-31T11:36:51.1369614Z",actuator,"jvm.memory.used?tag=area:heap",79323208
+"2026-12-31T11:36:51.1369614Z",actuator,"jvm.gc.pause",89
+"2026-12-31T11:36:51.1369614Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:51.1369614Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:51.1369614Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.71%,75.36MiB / 384MiB"
+"2026-12-31T11:36:51.1369614Z",docker,"crumbly-perf-backend-1","10.80%,404.6MiB / 768MiB"
+"2026-12-31T11:36:51.1369614Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:36:51.1369614Z",docker,"crumbly-perf-db-1","11.72%,434.3MiB / 1GiB"
+"2026-12-31T11:36:58.2876323Z",actuator,"jvm.memory.used?tag=area:heap",72092624
+"2026-12-31T11:36:58.2876323Z",actuator,"jvm.gc.pause",93
+"2026-12-31T11:36:58.2876323Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:36:58.2876323Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:36:58.2876323Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.97%,79.85MiB / 384MiB"
+"2026-12-31T11:36:58.2876323Z",docker,"crumbly-perf-backend-1","11.95%,405.5MiB / 768MiB"
+"2026-12-31T11:36:58.2876323Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:36:58.2876323Z",docker,"crumbly-perf-db-1","11.30%,433.9MiB / 1GiB"
+"2026-12-31T11:37:04.9859604Z",actuator,"jvm.memory.used?tag=area:heap",62220616
+"2026-12-31T11:37:04.9859604Z",actuator,"jvm.gc.pause",97
+"2026-12-31T11:37:04.9859604Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:37:04.9859604Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:04.9859604Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.17%,79.19MiB / 384MiB"
+"2026-12-31T11:37:04.9859604Z",docker,"crumbly-perf-backend-1","16.87%,404.7MiB / 768MiB"
+"2026-12-31T11:37:04.9859604Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:37:04.9859604Z",docker,"crumbly-perf-db-1","11.29%,433.8MiB / 1GiB"
+"2026-12-31T11:37:12.1861071Z",actuator,"jvm.memory.used?tag=area:heap",57050896
+"2026-12-31T11:37:12.1861071Z",actuator,"jvm.gc.pause",101
+"2026-12-31T11:37:12.1861071Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:37:12.1861071Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:12.1861071Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.22%,80.7MiB / 384MiB"
+"2026-12-31T11:37:12.1861071Z",docker,"crumbly-perf-backend-1","14.74%,405.2MiB / 768MiB"
+"2026-12-31T11:37:12.1861071Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:37:12.1861071Z",docker,"crumbly-perf-db-1","10.67%,434.1MiB / 1GiB"
+"2026-12-31T11:37:19.3518985Z",actuator,"jvm.memory.used?tag=area:heap",59788056
+"2026-12-31T11:37:19.3518985Z",actuator,"jvm.gc.pause",105
+"2026-12-31T11:37:19.3518985Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:37:19.3518985Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:19.3518985Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.21%,81.72MiB / 384MiB"
+"2026-12-31T11:37:19.3518985Z",docker,"crumbly-perf-backend-1","10.68%,412.3MiB / 768MiB"
+"2026-12-31T11:37:19.3518985Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:37:19.3518985Z",docker,"crumbly-perf-db-1","15.32%,433.7MiB / 1GiB"
+"2026-12-31T11:37:26.5191279Z",actuator,"jvm.memory.used?tag=area:heap",67521128
+"2026-12-31T11:37:26.5191279Z",actuator,"jvm.gc.pause",109
+"2026-12-31T11:37:26.5191279Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:37:26.5191279Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:26.5191279Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.38%,81.46MiB / 384MiB"
+"2026-12-31T11:37:26.5191279Z",docker,"crumbly-perf-backend-1","11.52%,414.1MiB / 768MiB"
+"2026-12-31T11:37:26.5191279Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:37:26.5191279Z",docker,"crumbly-perf-db-1","11.46%,434.2MiB / 1GiB"
+"2026-12-31T11:37:32.9851474Z",actuator,"jvm.memory.used?tag=area:heap",92103288
+"2026-12-31T11:37:32.9851474Z",actuator,"jvm.gc.pause",112
+"2026-12-31T11:37:32.9851474Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:37:32.9851474Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:32.9851474Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.26%,83.87MiB / 384MiB"
+"2026-12-31T11:37:32.9851474Z",docker,"crumbly-perf-backend-1","11.30%,405.8MiB / 768MiB"
+"2026-12-31T11:37:32.9851474Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:37:32.9851474Z",docker,"crumbly-perf-db-1","13.37%,434.3MiB / 1GiB"
+"2026-12-31T11:37:40.1379941Z",actuator,"jvm.memory.used?tag=area:heap",99880816
+"2026-12-31T11:37:40.1379941Z",actuator,"jvm.gc.pause",116
+"2026-12-31T11:37:40.1379941Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:37:40.1379941Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:40.1379941Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.12%,85.37MiB / 384MiB"
+"2026-12-31T11:37:40.1379941Z",docker,"crumbly-perf-backend-1","13.88%,406.9MiB / 768MiB"
+"2026-12-31T11:37:40.1379941Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:37:40.1379941Z",docker,"crumbly-perf-db-1","11.70%,434.1MiB / 1GiB"
+"2026-12-31T11:37:47.2845737Z",actuator,"jvm.memory.used?tag=area:heap",52292680
+"2026-12-31T11:37:47.2845737Z",actuator,"jvm.gc.pause",121
+"2026-12-31T11:37:47.2845737Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:37:47.2845737Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:47.2845737Z",docker,"crumbly-perf-k6-run-06645085a7d0","7.77%,86.09MiB / 384MiB"
+"2026-12-31T11:37:47.2845737Z",docker,"crumbly-perf-backend-1","10.15%,406.5MiB / 768MiB"
+"2026-12-31T11:37:47.2845737Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:37:47.2845737Z",docker,"crumbly-perf-db-1","11.19%,433.9MiB / 1GiB"
+"2026-12-31T11:37:54.0170524Z",actuator,"jvm.memory.used?tag=area:heap",109558456
+"2026-12-31T11:37:54.0170524Z",actuator,"jvm.gc.pause",124
+"2026-12-31T11:37:54.0170524Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:37:54.0170524Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:37:54.0170524Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.87%,86.04MiB / 384MiB"
+"2026-12-31T11:37:54.0170524Z",docker,"crumbly-perf-backend-1","11.12%,406.5MiB / 768MiB"
+"2026-12-31T11:37:54.0170524Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:37:54.0170524Z",docker,"crumbly-perf-db-1","16.61%,434.6MiB / 1GiB"
+"2026-12-31T11:38:01.1834517Z",actuator,"jvm.memory.used?tag=area:heap",89443384
+"2026-12-31T11:38:01.1834517Z",actuator,"jvm.gc.pause",128
+"2026-12-31T11:38:01.1834517Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:01.1834517Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:01.1834517Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.01%,87.23MiB / 384MiB"
+"2026-12-31T11:38:01.1834517Z",docker,"crumbly-perf-backend-1","10.19%,406.3MiB / 768MiB"
+"2026-12-31T11:38:01.1834517Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:01.1834517Z",docker,"crumbly-perf-db-1","10.68%,434.1MiB / 1GiB"
+"2026-12-31T11:38:08.3507303Z",actuator,"jvm.memory.used?tag=area:heap",107250936
+"2026-12-31T11:38:08.3507303Z",actuator,"jvm.gc.pause",132
+"2026-12-31T11:38:08.3507303Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:08.3507303Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:08.3507303Z",docker,"crumbly-perf-k6-run-06645085a7d0","6.77%,86.88MiB / 384MiB"
+"2026-12-31T11:38:08.3507303Z",docker,"crumbly-perf-backend-1","14.49%,406.6MiB / 768MiB"
+"2026-12-31T11:38:08.3507303Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:08.3507303Z",docker,"crumbly-perf-db-1","11.10%,434MiB / 1GiB"
+"2026-12-31T11:38:15.0504308Z",actuator,"jvm.memory.used?tag=area:heap",91977864
+"2026-12-31T11:38:15.0504308Z",actuator,"jvm.gc.pause",136
+"2026-12-31T11:38:15.0504308Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:15.0504308Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:15.0504308Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.16%,87.32MiB / 384MiB"
+"2026-12-31T11:38:15.0504308Z",docker,"crumbly-perf-backend-1","10.45%,406.5MiB / 768MiB"
+"2026-12-31T11:38:15.0504308Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:15.0504308Z",docker,"crumbly-perf-db-1","13.97%,434.4MiB / 1GiB"
+"2026-12-31T11:38:22.2159871Z",actuator,"jvm.memory.used?tag=area:heap",94283304
+"2026-12-31T11:38:22.2159871Z",actuator,"jvm.gc.pause",140
+"2026-12-31T11:38:22.2159871Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:22.2159871Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:22.2159871Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.71%,88.42MiB / 384MiB"
+"2026-12-31T11:38:22.2159871Z",docker,"crumbly-perf-backend-1","8.83%,406.5MiB / 768MiB"
+"2026-12-31T11:38:22.2159871Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:22.2159871Z",docker,"crumbly-perf-db-1","14.27%,433.4MiB / 1GiB"
+"2026-12-31T11:38:29.3818193Z",actuator,"jvm.memory.used?tag=area:heap",88408552
+"2026-12-31T11:38:29.3818193Z",actuator,"jvm.gc.pause",144
+"2026-12-31T11:38:29.3818193Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:29.3818193Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:29.3818193Z",docker,"crumbly-perf-k6-run-06645085a7d0","8.61%,89.05MiB / 384MiB"
+"2026-12-31T11:38:29.3818193Z",docker,"crumbly-perf-backend-1","11.18%,406.7MiB / 768MiB"
+"2026-12-31T11:38:29.3818193Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:29.3818193Z",docker,"crumbly-perf-db-1","16.20%,434.4MiB / 1GiB"
+"2026-12-31T11:38:36.5325772Z",actuator,"jvm.memory.used?tag=area:heap",91638448
+"2026-12-31T11:38:36.5325772Z",actuator,"jvm.gc.pause",148
+"2026-12-31T11:38:36.5325772Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:36.5325772Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:36.5325772Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.85%,88.88MiB / 384MiB"
+"2026-12-31T11:38:36.5325772Z",docker,"crumbly-perf-backend-1","10.47%,407.2MiB / 768MiB"
+"2026-12-31T11:38:36.5325772Z",docker,"crumbly-perf-tmap-1","0.02%,11.9MiB / 128MiB"
+"2026-12-31T11:38:36.5325772Z",docker,"crumbly-perf-db-1","11.34%,434MiB / 1GiB"
+"2026-12-31T11:38:43.0319650Z",actuator,"jvm.memory.used?tag=area:heap",59986016
+"2026-12-31T11:38:43.0319650Z",actuator,"jvm.gc.pause",152
+"2026-12-31T11:38:43.0319650Z",actuator,"hikaricp.connections.active",1
+"2026-12-31T11:38:43.0319650Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:43.0319650Z",docker,"crumbly-perf-k6-run-06645085a7d0","8.98%,97.03MiB / 384MiB"
+"2026-12-31T11:38:43.0319650Z",docker,"crumbly-perf-backend-1","16.06%,406.5MiB / 768MiB"
+"2026-12-31T11:38:43.0319650Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:43.0319650Z",docker,"crumbly-perf-db-1","13.69%,434.2MiB / 1GiB"
+"2026-12-31T11:38:50.1974300Z",actuator,"jvm.memory.used?tag=area:heap",69460216
+"2026-12-31T11:38:50.1974300Z",actuator,"jvm.gc.pause",156
+"2026-12-31T11:38:50.1974300Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:50.1974300Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:50.1974300Z",docker,"crumbly-perf-k6-run-06645085a7d0","2.92%,96.39MiB / 384MiB"
+"2026-12-31T11:38:50.1974300Z",docker,"crumbly-perf-backend-1","10.33%,406.9MiB / 768MiB"
+"2026-12-31T11:38:50.1974300Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:50.1974300Z",docker,"crumbly-perf-db-1","18.06%,434.1MiB / 1GiB"
+"2026-12-31T11:38:57.3485230Z",actuator,"jvm.memory.used?tag=area:heap",50005224
+"2026-12-31T11:38:57.3485230Z",actuator,"jvm.gc.pause",160
+"2026-12-31T11:38:57.3485230Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:38:57.3485230Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:38:57.3485230Z",docker,"crumbly-perf-k6-run-06645085a7d0","10.17%,99.11MiB / 384MiB"
+"2026-12-31T11:38:57.3485230Z",docker,"crumbly-perf-backend-1","11.50%,406.8MiB / 768MiB"
+"2026-12-31T11:38:57.3485230Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:38:57.3485230Z",docker,"crumbly-perf-db-1","10.11%,434.7MiB / 1GiB"
+"2026-12-31T11:39:04.0473201Z",actuator,"jvm.memory.used?tag=area:heap",88515744
+"2026-12-31T11:39:04.0473201Z",actuator,"jvm.gc.pause",163
+"2026-12-31T11:39:04.0473201Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:39:04.0473201Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:39:04.0473201Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.02%,98.43MiB / 384MiB"
+"2026-12-31T11:39:04.0473201Z",docker,"crumbly-perf-backend-1","12.18%,406.8MiB / 768MiB"
+"2026-12-31T11:39:04.0473201Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:39:04.0473201Z",docker,"crumbly-perf-db-1","12.06%,434.3MiB / 1GiB"
+"2026-12-31T11:39:11.2304584Z",actuator,"jvm.memory.used?tag=area:heap",103038824
+"2026-12-31T11:39:11.2304584Z",actuator,"jvm.gc.pause",167
+"2026-12-31T11:39:11.2304584Z",actuator,"hikaricp.connections.active",0
+"2026-12-31T11:39:11.2304584Z",actuator,"hikaricp.connections.pending",0
+"2026-12-31T11:39:11.2304584Z",docker,"crumbly-perf-k6-run-06645085a7d0","3.01%,100.9MiB / 384MiB"
+"2026-12-31T11:39:11.2304584Z",docker,"crumbly-perf-backend-1","20.60%,406.6MiB / 768MiB"
+"2026-12-31T11:39:11.2304584Z",docker,"crumbly-perf-tmap-1","0.01%,11.9MiB / 128MiB"
+"2026-12-31T11:39:11.2304584Z",docker,"crumbly-perf-db-1","11.35%,434.6MiB / 1GiB"

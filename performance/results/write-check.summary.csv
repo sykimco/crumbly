@@ -1,0 +1,10 @@
+metric,count,rate_per_second,p50_ms,p95_ms,p99_ms
+http_reqs,8,2.665954541332843,,,
+http_req_failed,0,0,,,
+http_req_duration,,,16.165891000000002,165.52232299999991,211.13189819999994
+dropped_iterations,0,0,,,
+vus_max,10,,,,
+response_validation_failed,0,0,,,
+http_req_duration{endpoint:comment_create},,,18.607259,192.48110394999992,216.52365438999993
+http_req_duration{flow:comment_write},,,16.165891000000002,165.52232299999991,211.13189819999994
+http_req_duration{endpoint:auth_me},,,14.524872,53.291054549999984,58.37257251

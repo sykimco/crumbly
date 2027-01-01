@@ -1,0 +1,7 @@
+stage_cache,completed_repeats,median_actual_http_rps,median_p50_ms,median_p95_ms,median_p99_ms,total_failed_requests,total_dropped_iterations
+headroom-warm,3,14.996,10.271,19.346,24.357,0,0
+peak-cold,3,5.016,10.848,21.277,92.63,0,0
+peak-warm,3,5.016,10.991,20.535,24.52,0,0
+smoke-warm,1,1.066,12.077,27.037,33.475,0,0
+stress-warm,3,29.99,7.837,15.525,19.988,0,0
+stressplus-warm,3,49.857,7.164,502.417,1148.431,0,0
