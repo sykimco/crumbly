@@ -1,0 +1,78 @@
+name: crumbly-perf
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: crumbly_perf
+      MYSQL_USER: crumbly_perf
+      MYSQL_PASSWORD: ${PERF_DB_PASSWORD:?Set PERF_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${PERF_DB_PASSWORD:?Set PERF_DB_PASSWORD}
+    volumes:
+      - perf_mysql:/var/lib/mysql
+    cpus: 1.0
+    mem_limit: 1g
+    command: ['mysqld', '--slow_query_log=ON', '--long_query_time=0.2', '--log_output=TABLE']
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  tmap:
+    image: python:3.12-alpine
+    working_dir: /mock
+    command: ['python', 'tmap_mock.py']
+    volumes:
+      - ./tmap_mock.py:/mock/tmap_mock.py:ro
+    environment:
+      TMAP_MOCK_DELAY_MS: ${TMAP_MOCK_DELAY_MS:-80}
+    cpus: 0.25
+    mem_limit: 128m
+  backend:
+    build:
+      context: ../backend
+    ports:
+      - '127.0.0.1:18080:8080'
+    environment:
+      SPRING_PROFILES_ACTIVE: perf
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/crumbly_perf
+      SPRING_DATASOURCE_USERNAME: crumbly_perf
+      SPRING_DATASOURCE_PASSWORD: ${PERF_DB_PASSWORD:?Set PERF_DB_PASSWORD}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '10'
+      SPRING_JPA_SHOW_SQL: 'false'
+      CRUMBLY_PERF_ENABLED: 'true'
+      CRUMBLY_PERF_TOKEN: ${PERF_AUTH_TOKEN:?Set PERF_AUTH_TOKEN}
+      PUBLIC_BAKERY_API_KEY: ''
+      TMAP_APP_KEY: perf-mock-key
+      CRUMBLY_TMAP_BASE_URL: http://tmap:8081
+      JAVA_TOOL_OPTIONS: -Xms256m -Xmx512m
+    depends_on:
+      db:
+        condition: service_healthy
+      tmap:
+        condition: service_started
+    cpus: 1.0
+    mem_limit: 768m
+  k6:
+    image: grafana/k6:0.56.0
+    profiles: [load]
+    volumes:
+      - ./k6:/scripts:ro
+      - ./results:/results
+    environment:
+      BASE_URL: http://backend:8080
+      PERF_AUTH_TOKEN: ${PERF_AUTH_TOKEN:?Set PERF_AUTH_TOKEN}
+      RATE: ${RATE:-1}
+      DURATION: ${DURATION:-1m}
+      CACHE_MODE: ${CACHE_MODE:-warm}
+      BAKERY_COUNT: ${BAKERY_COUNT:-19170}
+      COURSE_COUNT: ${COURSE_COUNT:-300}
+      POST_COUNT: ${POST_COUNT:-200}
+      RUN_ID: ${RUN_ID:-smoke}
+    cpus: 0.5
+    mem_limit: 384m
+    depends_on:
+      - backend
+    command: ['run', '--summary-export', '/results/${RUN_ID:-smoke}.json', '/scripts/baseline.js']
+volumes:
+  perf_mysql:
