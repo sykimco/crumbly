@@ -9,6 +9,7 @@ import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 
@@ -20,6 +21,7 @@ public class GoogleSecurityConfig {
         GoogleAccountService accounts,
         AdminMembers admins,
         AdminAuthorization adminOnly,
+        ObjectProvider<PerfAuthenticationFilter> perfAuthentication,
         ObjectProvider<ClientRegistrationRepository> registrations,
         @Value("${crumbly.frontend-url:http://localhost:5173}") String frontendUrl
     ) {
@@ -50,6 +52,7 @@ public class GoogleSecurityConfig {
                 .defaultSuccessUrl(frontendUrl + "/login", true)
                 .failureUrl(frontendUrl + "/login?error=google"));
         }
+        perfAuthentication.ifAvailable(filter -> http.addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class));
         return http.build();
     }
 }
